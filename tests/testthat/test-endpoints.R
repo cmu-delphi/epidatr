@@ -331,6 +331,7 @@ test_that("fetch_args_list(limit=) is forwarded to the cast-API request and vali
 })
 
 test_that("access_key warns when set on a non-cast (V4) endpoint and is ignored", {
+  withr::local_options(rlib_warning_verbosity = "verbose")
   expect_warning(
     pub_covidcast(
       source = "jhu-csse",
