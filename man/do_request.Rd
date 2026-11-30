@@ -9,7 +9,8 @@ do_request(
   format_type = c("json", "csv", "classic"),
   timeout_seconds,
   fields,
-  http_method = c("GET", "POST")
+  http_method = c("GET", "POST"),
+  access_key = NULL
 )
 }
 \arguments{
@@ -22,6 +23,8 @@ do_request(
 \item{fields}{fields to include in the response, or NULL for all}
 
 \item{http_method}{HTTP method to use}
+
+\item{access_key}{key string to access private sources in Epidata v5}
 }
 \value{
 an \code{httr2_response} object

@@ -99,3 +99,42 @@ save_api_key <- function() {
   }
   cli::cli_inform(c("i" = "Restart R for the change to take effect."))
 }
+
+#' Get access keys
+#'
+#' Access keys are keys (strings) needed to access non-publically accessible data in Epidata v5.
+#' An access key can be passed to a request via the `fetch_args_list` function,
+#' or read from the environment variable `DELPHI_EPIDATA_ACCESS_KEY`.
+#'
+#' You can modify the environment variable at the command line
+#' before/while launching R, or inside an R session with [`Sys.setenv()`],
+#' but these will not persist across sessions.
+#'
+#' If an access key is provided as an environment variable, it is automatically used for all
+#' requests made by functions in this package.
+#'
+#' An API key (`DELPHI_EPIDATA_KEY`) is still required to avoid rate limits.
+#'
+#' @return For `get_access_key()`, returns the current access key as a string, or
+#'   `""` if none is set as an environment variable.
+#'
+#' @references
+#' - [Delphi Epidata access key request
+#'   Form](https://docs.google.com/forms/d/e/1FAIpQLScqgT1fKZr5VWBfsaSp-DNaN03aV6EoZU4YljIzHJ1Wl_zmtg/viewform).
+#'
+#' @export
+get_access_key <- function() {
+  key <- Sys.getenv("DELPHI_EPIDATA_ACCESS_KEY", unset = "")
+  if (key != "") {
+    return(key)
+  }
+
+  cli::cli_warn(
+    c(
+      "No access key found. You will not be able to access private sources"
+    ),
+    .frequency = "regularly",
+    .frequency_id = "delphi.epidata.access.key"
+  )
+  return("")
+}

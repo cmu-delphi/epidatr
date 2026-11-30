@@ -12,6 +12,7 @@
 #' @param timeout_seconds the maximum time to wait for a response
 #' @param fields fields to include in the response, or NULL for all
 #' @param http_method HTTP method to use
+#' @param access_key key string to access private sources in Epidata v5
 #' @return an `httr2_response` object
 #'
 #' @importFrom httr2 req_perform req_timeout req_headers req_user_agent req_retry
@@ -24,7 +25,8 @@ do_request <- function(
   format_type = c("json", "csv", "classic"),
   timeout_seconds,
   fields,
-  http_method = c("GET", "POST")
+  http_method = c("GET", "POST"),
+  access_key = NULL
 ) {
   stopifnot(inherits(epidata_call, "epidata_call"))
   format_type <- rlang::arg_match(format_type)
@@ -42,6 +44,15 @@ do_request <- function(
     } else {
       req <- req %>% httr2::req_auth_basic("epidata", key)
     }
+  }
+
+  if (is.null(access_key) || access_key == "") {
+    # Add access key if it exists in environment variable
+    access_key <- get_access_key()
+  }
+  # Access key only supported for cast api
+  if (!is.null(access_key) && access_key != "" && epidata_call$api_version == "cast") {
+    req <- req %>% httr2::req_headers(Authorization = paste("Bearer", access_key))
   }
 
   # Prepare the request with user agent, headers, timeout, and retry logic.

@@ -12,3 +12,17 @@ testthat::local_mocked_bindings(
   note_frozen_endpoint = function(fn_name) invisible(NULL),
   .env = teardown_env()
 )
+
+# Don't let a developer's own access key leak into requests built by the tests.
+withr::local_envvar(DELPHI_EPIDATA_ACCESS_KEY = "", .local_envir = teardown_env())
+
+# do_request() calls get_access_key() on every request without an explicit
+# access_key, and with no key set that warns once per session -- in whichever
+# test happens to make the first request, breaking its expect_no_warning().
+# Keep reading the env var (so env-var pickup stays testable) but don't warn.
+# The unmocked function stays available to test-auth.R.
+get_access_key_unmocked <- get_access_key
+testthat::local_mocked_bindings(
+  get_access_key = function() Sys.getenv("DELPHI_EPIDATA_ACCESS_KEY", unset = ""),
+  .env = teardown_env()
+)
