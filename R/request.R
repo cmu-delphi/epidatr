@@ -46,7 +46,7 @@ do_request <- function(
     }
   }
 
-  if (is.null(access_key) || access_key = "") {
+  if (is.null(access_key) || access_key == "") {
     # Add access key if it exists in environment variable
     access_key <- get_access_key()
   }

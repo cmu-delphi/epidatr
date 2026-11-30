@@ -10,7 +10,7 @@ do_request(
   timeout_seconds,
   fields,
   http_method = c("GET", "POST"),
-  headers = http_headers
+  access_key = NULL
 )
 }
 \arguments{
@@ -24,7 +24,7 @@ do_request(
 
 \item{http_method}{HTTP method to use}
 
-\item{headers}{HTTP headers to send with the request; defaults to \code{http_headers}}
+\item{access_key}{Key to access ......}
 }
 \value{
 an \code{httr2_response} object
