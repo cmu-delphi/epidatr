@@ -7,8 +7,8 @@
 get_access_key()
 }
 \value{
-For \code{get_api_key()}, returns the current API key as a string, or
-\code{""} if none is set.
+For \code{get_access_key()}, returns the current access key as a string, or
+\code{""} if none is set as an environment variable.
 }
 \description{
 Access keys are keys (strings) needed to access non-publically accessible data in Epidata v5.
@@ -27,6 +27,6 @@ An API key (\code{DELPHI_EPIDATA_KEY}) is still required to avoid rate limits.
 }
 \references{
 \itemize{
-\item \href{https://api.delphi.cmu.edu/epidata/admin/registration_form}{Delphi Epidata access key request Form}.
+\item \href{https://docs.google.com/forms/d/e/1FAIpQLScqgT1fKZr5VWBfsaSp-DNaN03aV6EoZU4YljIzHJ1Wl_zmtg/viewform}{Delphi Epidata access key request Form}.
 }
 }

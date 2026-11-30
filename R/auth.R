@@ -115,12 +115,12 @@ save_api_key <- function() {
 #'
 #' An API key (`DELPHI_EPIDATA_KEY`) is still required to avoid rate limits.
 #'
-#' @return For `get_api_key()`, returns the current API key as a string, or
-#'   `""` if none is set.
+#' @return For `get_access_key()`, returns the current access key as a string, or
+#'   `""` if none is set as an environment variable.
 #'
 #' @references
 #' - [Delphi Epidata access key request
-#'   Form](https://api.delphi.cmu.edu/epidata/admin/registration_form).
+#'   Form](https://docs.google.com/forms/d/e/1FAIpQLScqgT1fKZr5VWBfsaSp-DNaN03aV6EoZU4YljIzHJ1Wl_zmtg/viewform).
 #'
 #' @export
 get_access_key <- function() {

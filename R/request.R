@@ -12,7 +12,7 @@
 #' @param timeout_seconds the maximum time to wait for a response
 #' @param fields fields to include in the response, or NULL for all
 #' @param http_method HTTP method to use
-#' @param access_key Key to access ......
+#' @param access_key key string to access private sources in Epidata v5
 #' @return an `httr2_response` object
 #'
 #' @importFrom httr2 req_perform req_timeout req_headers req_user_agent req_retry

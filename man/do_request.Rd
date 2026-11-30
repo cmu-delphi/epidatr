@@ -24,7 +24,7 @@ do_request(
 
 \item{http_method}{HTTP method to use}
 
-\item{access_key}{Key to access ......}
+\item{access_key}{key string to access private sources in Epidata v5}
 }
 \value{
 an \code{httr2_response} object
