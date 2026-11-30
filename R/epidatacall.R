@@ -463,17 +463,12 @@ request_epidata <- function(
     return(epidata_call)
   }
 
-  # Access key only supported for cast api
-  if (!is.null(fetch_args$access_key) && epidata_call$api_version == "cast") {
-    http_headers[["Authorization"]] <- paste("Bearer", fetch_args$access_key)
-  }
-
   res <- do_request(
     epidata_call,
     format_type = epidata_call$response_format,
     timeout_seconds = fetch_args$timeout_seconds,
     fields = fetch_args$fields,
-    headers = http_headers
+    access_key = fetch_args$access_key
   )
 
   if (epidata_call$response_format == "csv") {
