@@ -112,7 +112,7 @@ save_api_key <- function() {
 #'
 #' If an access key is provided as an environment variable, it is automatically used for all
 #' requests made by functions in this package.
-#' 
+#'
 #' An API key (`DELPHI_EPIDATA_KEY`) is still required to avoid rate limits.
 #'
 #' @return For `get_api_key()`, returns the current API key as a string, or

@@ -71,6 +71,7 @@ reference:
       Also the date types that endpoints accept: `epirange()` and `timeset`.
   - contents:
       - get_api_key
+      - get_access_key
       - epirange
       - timeset
   - title: Control caching behavior
