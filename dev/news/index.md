@@ -6,7 +6,6 @@
 
 - The minimum supported R version is now 4.1.0, matching the
   requirements of our dependencies (e.g. httr2, glue, purrr, readr).
-
 - [`epidata_snapshot()`](https://cmu-delphi.github.io/epidatr/dev/reference/cast_api_queries.md),
   [`epidata_archive()`](https://cmu-delphi.github.io/epidatr/dev/reference/cast_api_queries.md),
   and
@@ -14,11 +13,9 @@
   now filter `geo_values` and `reference_time` server-side via the
   cast-API `geo_value` and `reference_times` parameters
   (cmu-delphi/cast-api#110).
-
 - [`epidata_aux()`](https://cmu-delphi.github.io/epidatr/dev/reference/epidata_aux.md)
   now warns when some rows have no matching aux row (their aux columns
   are `NA`), and hints that `limit` also caps the aux request.
-
 - [`epidata_snapshot()`](https://cmu-delphi.github.io/epidatr/dev/reference/cast_api_queries.md),
   [`epidata_archive()`](https://cmu-delphi.github.io/epidatr/dev/reference/cast_api_queries.md),
   and
@@ -29,34 +26,27 @@
   “Latest” snapshots, open-ended archives (including a `report_time`
   vector with any open-ended condition), and calls with a row `limit`
   are not cached. Previously no V5 query was ever cached.
-
 - `epidata_aux(snapshot_date = "latest")` now uses today’s UTC date, so
   it no longer misses releases made after midnight UTC in time zones
   behind UTC.
-
 - The cache now stores the unparsed API response and parses it on every
   read, so `reference_week_day` and `disable_date_parsing` no longer
   need to be part of the cache key and calls with `fields` can now be
   cached. Existing cache entries are ignored and re-fetched.
-
 - The epidatr version is now part of the cache key, so cache entries
   written by a different epidatr version are never read back.
-
 - A rate limit error (HTTP 429) on a request made without an API key now
   points to
   [`?save_api_key`](https://cmu-delphi.github.io/epidatr/dev/reference/get_api_key.md)
   for registering one
   ([\#294](https://github.com/cmu-delphi/epidatr/issues/294)).
-
 - `print.epidata_call()` now shows `auth=<redacted>` instead of the
   restricted endpoint key
   ([\#386](https://github.com/cmu-delphi/epidatr/issues/386)).
-
 - `fetch_args_list(return_empty = TRUE)` no longer turns truncated
   responses and generic API errors into a warning that returned (and
   cached) partial data. They now always raise an error
   ([\#384](https://github.com/cmu-delphi/epidatr/issues/384)).
-
 - [`epidata_snapshot()`](https://cmu-delphi.github.io/epidatr/dev/reference/cast_api_queries.md)
   and
   [`epidata_archive()`](https://cmu-delphi.github.io/epidatr/dev/reference/cast_api_queries.md)
@@ -65,27 +55,22 @@
   [`epirange()`](https://cmu-delphi.github.io/epidatr/dev/reference/epirange.md)
   and filter the result locally
   ([\#291](https://github.com/cmu-delphi/epidatr/issues/291)).
-
 - [`pub_covidcast()`](https://cmu-delphi.github.io/epidatr/dev/reference/pub_covidcast.md)
   now errors when `time_values` or `issues` don’t match `time_type`
   (e.g. `YYYYMMDD` dates with `time_type = "week"`), which used to
   return no data without explanation
   ([\#286](https://github.com/cmu-delphi/epidatr/issues/286)).
-
 - [`fetch_args_list()`](https://cmu-delphi.github.io/epidatr/dev/reference/fetch_args_list.md)
   now rejects a `reference_week_day` that isn’t an integer from 1 to 7.
-
 - [`cache_info()`](https://cmu-delphi.github.io/epidatr/dev/reference/cache_info.md)
   now also reports `enabled`, `n_entries` and `size_mb`, works when the
   cache is off (inspecting the default directory), and prints a hint
   about
   [`clear_cache()`](https://cmu-delphi.github.io/epidatr/dev/reference/clear_cache.md).
-
 - [`pub_paho_dengue()`](https://cmu-delphi.github.io/epidatr/dev/reference/pub_paho_dengue.md)
   now errors when both `issues` and `lag` are given, like the other
   endpoints that take both
   ([\#397](https://github.com/cmu-delphi/epidatr/issues/397)).
-
 - [`pub_ecdc_ili()`](https://cmu-delphi.github.io/epidatr/dev/reference/pub_ecdc_ili.md),
   [`pub_flusurv()`](https://cmu-delphi.github.io/epidatr/dev/reference/pub_flusurv.md),
   [`pub_fluview_clinical()`](https://cmu-delphi.github.io/epidatr/dev/reference/pub_fluview_clinical.md),
@@ -94,7 +79,6 @@
   no longer error on an explicit `issues = NULL` together with `lag` (or
   vice versa); `NULL` now means “not requested” everywhere
   ([\#398](https://github.com/cmu-delphi/epidatr/issues/398)).
-
 - Timeset arguments now error when a vector mixes day (`YYYYMMDD`) and
   week (`YYYYWW`) values, and
   [`pvt_twitter()`](https://cmu-delphi.github.io/epidatr/dev/reference/pvt_twitter.md)
@@ -102,39 +86,32 @@
   [`pub_wiki()`](https://cmu-delphi.github.io/epidatr/dev/reference/pub_wiki.md)
   error when `time_values` doesn’t match `time_type`
   ([\#400](https://github.com/cmu-delphi/epidatr/issues/400)).
-
 - The 414 (URI too long) fallback to POST now works: it strips the query
   from the URL and sends the parameters in the form body only
   ([\#393](https://github.com/cmu-delphi/epidatr/issues/393)).
-
 - Unknown values in categorical fields now warn (class
   `epidatr__unknown_category`) and are kept as extra factor levels
   instead of silently becoming `NA`
   ([\#392](https://github.com/cmu-delphi/epidatr/issues/392)).
-
 - A 200 response with a missing or non-scalar `result` or `message`, or
   with `result` 1 or 2 but no `epidata`, now raises
   `epidatr__malformed_envelope`; a non-JSON body raises
   `epidatr__unparseable_response` with the request URL
   ([\#389](https://github.com/cmu-delphi/epidatr/issues/389),
   [\#390](https://github.com/cmu-delphi/epidatr/issues/390)).
-
 - Classic (V4) endpoints now warn (class `epidatr__dropped_meta_fields`)
   when the response lacks a column the endpoint promises. `fields` and
   `disable_missing_meta_warning` suppress it
   ([\#391](https://github.com/cmu-delphi/epidatr/issues/391)).
-
 - Endpoints whose `epiweeks` or `issues` parameter only takes weeks
   (e.g.
   [`pub_flusurv()`](https://cmu-delphi.github.io/epidatr/dev/reference/pub_flusurv.md),
   [`pub_fluview()`](https://cmu-delphi.github.io/epidatr/dev/reference/pub_fluview.md))
   now error when given dates, instead of returning an empty result
   ([\#278](https://github.com/cmu-delphi/epidatr/issues/278)).
-
 - The `issues`/`lag`/`as_of` exclusivity check is now shared by all
   endpoints, and its error has class `epidatr__exclusive_args`
   ([\#222](https://github.com/cmu-delphi/epidatr/issues/222)).
-
 - Argument errors that were plain
   [`stop()`](https://rdrr.io/r/base/stop.html) calls (timeset parsing,
   mismatched
@@ -143,11 +120,13 @@
   e.g. `epidatr__invalid_timeset` and
   `epidatr__epirange_format_mismatch`
   ([\#206](https://github.com/cmu-delphi/epidatr/issues/206)).
-
 - The cache now stores the unparsed API response and parses it on every
   read, so `reference_week_day` and `disable_date_parsing` no longer
   need to be part of the cache key and calls with `fields` can now be
   cached. Existing cache entries are ignored and re-fetched.
+- Allow user to provide an access key to fetch restricted sources from
+  the cast API
+  ([\#477](https://github.com/cmu-delphi/epidatr/issues/477)).
 
 ### Documentation
 

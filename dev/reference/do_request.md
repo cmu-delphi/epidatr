@@ -13,7 +13,8 @@ do_request(
   format_type = c("json", "csv", "classic"),
   timeout_seconds,
   fields,
-  http_method = c("GET", "POST")
+  http_method = c("GET", "POST"),
+  access_key = NULL
 )
 ```
 
@@ -38,6 +39,11 @@ do_request(
 - http_method:
 
   HTTP method to use
+
+- access_key:
+
+  key string to access private sources in Epidata v5. Falls back to
+  environment variable `DELPHI_EPIDATA_ACCESS_KEY` if available.
 
 ## Value
 

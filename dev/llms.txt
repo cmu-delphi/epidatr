@@ -295,7 +295,8 @@ and `timeset`.
 
 - [`get_api_key()`](https://cmu-delphi.github.io/epidatr/dev/reference/get_api_key.md)
   [`save_api_key()`](https://cmu-delphi.github.io/epidatr/dev/reference/get_api_key.md)
-  : Get and set API keys
+  [`get_access_key()`](https://cmu-delphi.github.io/epidatr/dev/reference/get_api_key.md)
+  : Get and set API and access keys
 - [`epirange()`](https://cmu-delphi.github.io/epidatr/dev/reference/epirange.md)
   : Specify a range of days or weeks for API requests
 - [`timeset`](https://cmu-delphi.github.io/epidatr/dev/reference/timeset.md)

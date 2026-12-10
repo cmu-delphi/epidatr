@@ -22,7 +22,8 @@ fetch_args_list(
   format_type = lifecycle::deprecated(),
   refresh_cache = FALSE,
   reference_week_day = 1,
-  limit = NULL
+  limit = NULL,
+  access_key = NULL
 )
 ```
 
@@ -106,6 +107,16 @@ fetch_args_list(
   not guarantee the same rows (or even the same count) across repeated
   calls; use it only to preview or debug a query, never as a substitute
   for filtering.
+
+- access_key:
+
+  string. cast-API only
+  ([`epidata_snapshot()`](https://cmu-delphi.github.io/epidatr/dev/reference/cast_api_queries.md),
+  [`epidata_archive()`](https://cmu-delphi.github.io/epidatr/dev/reference/cast_api_queries.md),
+  [`epidata_aux()`](https://cmu-delphi.github.io/epidatr/dev/reference/epidata_aux.md),
+  [`epidata()`](https://cmu-delphi.github.io/epidatr/dev/reference/cast_api_queries.md)):
+  access key of the format "cast\_..." used to access restricted sources
+  and indicators.
 
 ## Value
 

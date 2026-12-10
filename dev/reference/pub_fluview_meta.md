@@ -67,5 +67,5 @@ pub_fluview_meta()
 #> # A tibble: 1 × 3
 #>   latest_update latest_issue table_rows
 #>   <date>        <date>            <dbl>
-#> 1 2026-11-13    2026-11-01      2912717
+#> 1 2026-12-04    2026-11-22      2924818
 ```

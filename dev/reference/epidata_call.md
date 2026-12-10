@@ -89,6 +89,8 @@ call
 
 # Send it and get the data
 fetch(call)
+#> Warning: No access key found. You will not be able to access private sources
+#> This warning is displayed once per session.
 #> # A tibble: 8 × 7
 #>   signal report_time         geo_type geo_value fill_method reference_time value
 #>   <chr>  <dttm>              <chr>    <chr>     <chr>       <date>         <dbl>
