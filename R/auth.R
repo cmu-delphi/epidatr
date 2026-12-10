@@ -133,7 +133,7 @@ get_access_key <- function() {
     c(
       "No access key found. You will not be able to access private sources"
     ),
-    .frequency = "regularly",
+    .frequency = "once",
     .frequency_id = "delphi.epidata.access.key"
   )
   return("")

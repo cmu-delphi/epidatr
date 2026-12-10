@@ -12,7 +12,9 @@
 #' @param timeout_seconds the maximum time to wait for a response
 #' @param fields fields to include in the response, or NULL for all
 #' @param http_method HTTP method to use
-#' @param access_key key string to access private sources in Epidata v5
+#' @param access_key key string to access private sources in Epidata v5.
+#'     Falls back to environment variable `DELPHI_EPIDATA_ACCESS_KEY` if
+#'     available.
 #' @return an `httr2_response` object
 #'
 #' @importFrom httr2 req_perform req_timeout req_headers req_user_agent req_retry
@@ -46,13 +48,15 @@ do_request <- function(
     }
   }
 
-  if (is.null(access_key) || access_key == "") {
-    # Add access key if it exists in environment variable
-    access_key <- get_access_key()
-  }
   # Access key only supported for cast api
-  if (!is.null(access_key) && access_key != "" && epidata_call$api_version == "cast") {
-    req <- req %>% httr2::req_headers(Authorization = paste("Bearer", access_key))
+  if (epidata_call$api_version == "cast") {
+    if (is.null(access_key) || access_key == "") {
+      # Add access key if it exists in environment variable
+      access_key <- get_access_key()
+    }
+    if (!is.null(access_key) && access_key != "") {
+      req <- req %>% httr2::req_headers(Authorization = paste("Bearer", access_key))
+    }
   }
 
   # Prepare the request with user agent, headers, timeout, and retry logic.

@@ -268,7 +268,7 @@ fetch_args_list <- function(
     any.missing = FALSE
   )
   assert_limit_param(limit)
-  assert_character(access_key, null.ok = TRUE, len = 1L)
+  assert_character(access_key, null.ok = TRUE, len = 1L, any.missing = FALSE)
 
   structure(
     list(
