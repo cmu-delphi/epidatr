@@ -1,7 +1,8 @@
-#' Get and set API keys
+#' Get and set API and access keys
 #'
 #' Get and set the API key used to make requests to the Epidata API. Without a
 #' key, requests may be subject to rate limits and other limitations.
+#' An access key is required to be able to access certain non-public indicators.
 #'
 #' We recommend you register for an API key. While most endpoints are available
 #' without one, there are [limits on API usage for anonymous
@@ -40,8 +41,8 @@
 #' @references
 #' - [Delphi Epidata API Keys
 #'   documentation](https://cmu-delphi.github.io/delphi-epidata/api/api_keys.html).
-#' - [Delphi Epidata API Registration
-#'   Form](https://api.delphi.cmu.edu/epidata/admin/registration_form).
+#' - [Delphi Epidata API registration
+#'   form](https://api.delphi.cmu.edu/epidata/admin/registration_form).
 #'
 #' @export
 get_api_key <- function() {
@@ -102,7 +103,7 @@ save_api_key <- function() {
 
 #' Get access keys
 #'
-#' Access keys are keys (strings) needed to access non-publically accessible data in Epidata v5.
+#' @details Access keys are keys (strings) needed to access non-publically accessible data in Epidata v5.
 #' An access key can be passed to a request via the `fetch_args_list` function,
 #' or read from the environment variable `DELPHI_EPIDATA_ACCESS_KEY`.
 #'
@@ -113,15 +114,16 @@ save_api_key <- function() {
 #' If an access key is provided as an environment variable, it is automatically used for all
 #' requests made by functions in this package.
 #'
-#' An API key (`DELPHI_EPIDATA_KEY`) is still required to avoid rate limits.
+#' When using an access key, an API key (`DELPHI_EPIDATA_KEY`) is still required to avoid rate limits.
 #'
 #' @return For `get_access_key()`, returns the current access key as a string, or
 #'   `""` if none is set as an environment variable.
 #'
 #' @references
 #' - [Delphi Epidata access key request
-#'   Form](https://docs.google.com/forms/d/e/1FAIpQLScqgT1fKZr5VWBfsaSp-DNaN03aV6EoZU4YljIzHJ1Wl_zmtg/viewform).
+#'   form](https://docs.google.com/forms/d/e/1FAIpQLScqgT1fKZr5VWBfsaSp-DNaN03aV6EoZU4YljIzHJ1Wl_zmtg/viewform).
 #'
+#' @rdname get_api_key
 #' @export
 get_access_key <- function() {
   key <- Sys.getenv("DELPHI_EPIDATA_ACCESS_KEY", unset = "")

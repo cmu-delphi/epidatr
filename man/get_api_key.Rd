@@ -3,19 +3,26 @@
 \name{get_api_key}
 \alias{get_api_key}
 \alias{save_api_key}
-\title{Get and set API keys}
+\alias{get_access_key}
+\title{Get and set API and access keys}
 \usage{
 get_api_key()
 
 save_api_key()
+
+get_access_key()
 }
 \value{
 For \code{get_api_key()}, returns the current API key as a string, or
 \code{""} if none is set.
+
+For \code{get_access_key()}, returns the current access key as a string, or
+\code{""} if none is set as an environment variable.
 }
 \description{
 Get and set the API key used to make requests to the Epidata API. Without a
 key, requests may be subject to rate limits and other limitations.
+An access key is required to be able to access certain non-public indicators.
 }
 \details{
 We recommend you register for an API key. While most endpoints are available
@@ -46,10 +53,27 @@ such as the \pkg{keyring} package and pass it to \code{\link[=Sys.setenv]{Sys.se
 
 Once an API key is set, it is automatically used for all requests made by
 functions in this package.
+
+Access keys are keys (strings) needed to access non-publically accessible data in Epidata v5.
+An access key can be passed to a request via the \code{fetch_args_list} function,
+or read from the environment variable \code{DELPHI_EPIDATA_ACCESS_KEY}.
+
+You can modify the environment variable at the command line
+before/while launching R, or inside an R session with \code{\link[=Sys.setenv]{Sys.setenv()}},
+but these will not persist across sessions.
+
+If an access key is provided as an environment variable, it is automatically used for all
+requests made by functions in this package.
+
+When using an access key, an API key (\code{DELPHI_EPIDATA_KEY}) is still required to avoid rate limits.
 }
 \references{
 \itemize{
 \item \href{https://cmu-delphi.github.io/delphi-epidata/api/api_keys.html}{Delphi Epidata API Keys documentation}.
-\item \href{https://api.delphi.cmu.edu/epidata/admin/registration_form}{Delphi Epidata API Registration Form}.
+\item \href{https://api.delphi.cmu.edu/epidata/admin/registration_form}{Delphi Epidata API registration form}.
+}
+
+\itemize{
+\item \href{https://docs.google.com/forms/d/e/1FAIpQLScqgT1fKZr5VWBfsaSp-DNaN03aV6EoZU4YljIzHJ1Wl_zmtg/viewform}{Delphi Epidata access key request form}.
 }
 }

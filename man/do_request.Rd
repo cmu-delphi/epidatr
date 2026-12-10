@@ -24,7 +24,9 @@ do_request(
 
 \item{http_method}{HTTP method to use}
 
-\item{access_key}{key string to access private sources in Epidata v5}
+\item{access_key}{key string to access private sources in Epidata v5.
+Falls back to environment variable \code{DELPHI_EPIDATA_ACCESS_KEY} if
+available.}
 }
 \value{
 an \code{httr2_response} object
