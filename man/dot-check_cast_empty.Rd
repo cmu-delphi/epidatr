@@ -2,7 +2,7 @@
 % Please edit documentation in R/utils.R
 \name{.check_cast_empty}
 \alias{.check_cast_empty}
-\title{Diagnose an empty (or partially empty) cast-API result.}
+\title{Diagnose an empty (or partially empty) V5 API result.}
 \usage{
 .check_cast_empty(fetched, source, signals, geo_type, fetch_args)
 }

@@ -128,7 +128,7 @@ filter_by_timeset <- function(df, column, timeset) {
   df[mask, ]
 }
 
-#' Serialize named key filters into the cast-API `key:value` term string.
+#' Serialize named key filters into the V5 API `key:value` term string.
 #'
 #' The backend takes multiple filters per key as repeated `key:value` terms in a
 #' single query param, so `list(pcr_target = c("a", "b"), geo_value = "ca")`
@@ -183,7 +183,7 @@ split_comma_param <- function(name, value) {
   items
 }
 
-#' Format `geo_values` as the cast-API `geo_value` filter.
+#' Format `geo_values` as the V5 API `geo_value` filter.
 #' @keywords internal
 format_geo_values <- function(geo_values) {
   geo_values <- unlist(geo_values)
@@ -194,7 +194,7 @@ format_geo_values <- function(geo_values) {
   paste(geo_values, collapse = ",")
 }
 
-#' Diagnose an empty (or partially empty) cast-API result.
+#' Diagnose an empty (or partially empty) V5 API result.
 #'
 #' On a partial result (some rows returned), warns about the signals/geo_types
 #' that returned nothing, noting any that `epidata_meta()` says don't exist.

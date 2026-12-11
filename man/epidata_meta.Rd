@@ -2,7 +2,7 @@
 % Please edit documentation in R/endpoints.R
 \name{epidata_meta}
 \alias{epidata_meta}
-\title{Get cast-API source metadata}
+\title{Get V5 API source metadata}
 \usage{
 epidata_meta(source = NULL, fetch_args = fetch_args_list())
 }
@@ -19,7 +19,7 @@ list. If \code{source} is \code{NULL}, a named list of source metadata objects.
 If \code{source} is specified, the metadata list for that source.
 }
 \description{
-\code{epidata_meta} returns source-level metadata from the cast-API,
+\code{epidata_meta} returns source-level metadata from the V5 API,
 including \code{report_time} ranges, \code{reference_time} ranges, and lists of
 available signals and geo types.
 }

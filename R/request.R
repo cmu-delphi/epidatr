@@ -48,7 +48,7 @@ do_request <- function(
     }
   }
 
-  # Access key only supported for cast api
+  # Access key only supported for v5 api
   if (epidata_call$api_version == "cast") {
     if (is.null(access_key) || access_key == "") {
       # Add access key if it exists in environment variable

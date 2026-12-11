@@ -2,7 +2,7 @@
 % Please edit documentation in R/utils.R
 \name{.serialize_key_filters}
 \alias{.serialize_key_filters}
-\title{Serialize named key filters into the cast-API \code{key:value} term string.}
+\title{Serialize named key filters into the V5 API \code{key:value} term string.}
 \usage{
 .serialize_key_filters(key_filters, max_vals = 10L)
 }

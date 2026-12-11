@@ -71,7 +71,7 @@ to \code{fetch()}. See \code{fetch_args_list()} for details.}
 A \code{\link[tibble:tibble]{tibble::tibble}}.
 }
 \description{
-Fetch auxiliary data associated with a cast signal.
+Fetch auxiliary data associated with a V5 API signal.
 
 You can pass a source string to fetch the auxiliary data directly. Alternatively,
 you can pass the output of \code{\link[=epidata_snapshot]{epidata_snapshot()}} or \code{\link[=epidata_archive]{epidata_archive()}}. In this

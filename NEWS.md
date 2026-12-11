@@ -5,7 +5,7 @@
 - The minimum supported R version is now 4.1.0, matching the requirements of
   our dependencies (e.g. httr2, glue, purrr, readr).
 - `epidata_snapshot()`, `epidata_archive()`, and `epidata()` now filter
-  `geo_values` and `reference_time` server-side via the cast-API `geo_value`
+  `geo_values` and `reference_time` server-side via the V5 API `geo_value`
   and `reference_times` parameters (cmu-delphi/cast-api#110).
 - `epidata_aux()` now warns when some rows have no matching aux row (their aux
   columns are `NA`), and hints that `limit` also caps the aux request.
@@ -74,10 +74,12 @@
   so `reference_week_day` and `disable_date_parsing` no longer need to be part
   of the cache key and calls with `fields` can now be cached. Existing cache
   entries are ignored and re-fetched.
-- Allow user to provide an access key to fetch restricted sources from the cast API (#477).
+- Allow user to provide an access key to fetch restricted sources from the V5 API (#477).
 
 ## Documentation
 
+- Rename `?cast_api_queries` to `?v5_api_queries` and use "V5 API" consistently
+  across documentation and messages.
 - `?set_cache` now names the `EPIDATR_CACHE_DIR` environment variable and
   `cache_dir` argument correctly (#394); the `?epidata_call` example no
   longer makes a live request (#406); help pages no longer show "See also"
@@ -173,7 +175,7 @@
 
 ## Patches
 
-- API errors now surface the server's actual message for both the V4 (classic) and V5 (cast) APIs.
+- API errors now surface the server's actual message for both the V4 (classic) and V5 APIs.
 
 ## Changes
 - `epidata_snapshot()` and `epidata_archive()` now send multiple `signals` 
@@ -184,7 +186,7 @@
 - `epidata_archive()` and `epidata_aux()`: passing a bare date or the `"="`
   operator to `report_time` now errors. Use a comparison operator (e.g.
   `"<2025-01-01"`) or an `epirange()` instead.
-- The cast-API's `report_time` column and the `report_time_range` in
+- The V5 API's `report_time` column and the `report_time_range` in
   `epidata_meta()` are now UTC timestamps (e.g. `2025-10-16T13:45:00Z`)
   rather than dates, so `report_time` now parses to a `POSIXct`. `report_time` and `snapshot_date` filters also accept a UTC
   timestamp string (with a trailing `Z`) or a `POSIXt`, in addition to a bare
@@ -195,10 +197,10 @@
   for retrieving auxiliary data as it appeared on a specific date. Mutually
   exclusive with `report_time`.
 - `epidata_archive()` and `epidata_aux()`: `epirange()` values for `report_time`
-  are now filtered server-side using the cast-API's inclusive range syntax; the
+  are now filtered server-side using the V5 API's inclusive range syntax; the
   local lower-bound filter has been removed.
 - `fetch_args_list()` gains a `limit` argument, capping the number of rows the
-  cast-API returns for `epidata_snapshot()`, `epidata_archive()`,
+  V5 API returns for `epidata_snapshot()`, `epidata_archive()`,
   `epidata_aux()`, and `epidata()`. Defaults to `NULL` (no limit); `-1` has the
   same effect. The underlying query has no stable sort order, so `limit` does
   not guarantee the same rows (or count) across repeated calls. Use it only to
@@ -228,7 +230,7 @@
   `vignette("migration-guide")` for the full list.
 
 ## Patches
-- `epidata_snapshot()` and `epidata_archive()` now issue one request per signal instead of joining `signals` with a comma, which the cast-API server silently matched against nothing (#354).
+- `epidata_snapshot()` and `epidata_archive()` now issue one request per signal instead of joining `signals` with a comma, which the V5 API server silently matched against nothing (#354).
 - `epidata_archive(report_time = ...)` now sends the `report_time_query` API parameter; the server renamed it from `version_query`, which it now rejects.
 - Add a migration guide vignette (`vignette("migration-guide")`) mapping `pub_covidcast` arguments and columns to the new `epidata_snapshot`/`epidata_archive` functions, and update the README and pkgdown reference to lead with the new API.
 - Parse `ci_lower` and `ci_upper` data columns for some signals.

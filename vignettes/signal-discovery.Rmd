@@ -347,9 +347,9 @@ avail_endpoints()
 
 |Endpoint                          |Description                                                        |
 |:---------------------------------|:------------------------------------------------------------------|
-|cast_api_queries()                |cast-API snapshot and archive queries                              |
+|v5_api_queries()                  |V5 API snapshot and archive queries                                |
 |epidata_aux()                     |Fetch V5 auxiliary data                                            |
-|epidata_meta()                    |Get cast-API source metadata                                       |
+|epidata_meta()                    |Get V5 API source metadata                                         |
 |pub_covid_hosp_facility()         |COVID hospitalizations by facility                                 |
 |pub_covid_hosp_facility_lookup()  |Helper for finding COVID hospitalization facilities                |
 |pub_covid_hosp_state_timeseries() |COVID hospitalizations by state                                    |
@@ -381,7 +381,7 @@ avail_endpoints()
 
 
 
-`cast_api_queries()` groups `epidata_snapshot()`, `epidata_archive()`, and `epidata()`, which share a single documentation page; `epidata_meta()` and `epidata_aux()` each have their own page, so they get their own row.
+`v5_api_queries()` groups `epidata_snapshot()`, `epidata_archive()`, and `epidata()`, which share a single documentation page; `epidata_meta()` and `epidata_aux()` each have their own page, so they get their own row.
 
 ### Examples
 

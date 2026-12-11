@@ -30,7 +30,7 @@ assert_integerish_param <- function(name, value, len = NULL, required = TRUE) {
   )
 }
 
-#' Allows the cast-API `limit` param: NULL (no limit), -1 (no limit), or a
+#' Allows the V5 API `limit` param: NULL (no limit), -1 (no limit), or a
 #' positive integer
 #' @keywords internal
 assert_limit_param <- function(value) {
@@ -84,7 +84,7 @@ assert_report_time_param <- function(name, value, len = NULL, required = TRUE) {
   }
 }
 
-#' Format a report-time-family value the way the cast-API accepts it.
+#' Format a report-time-family value the way the V5 API accepts it.
 #'
 #' Aborts on a value that can't be formatted (such as a timestamp without a
 #' `Z`, or `"latest"`), rather than sending `NA` to the API.
@@ -349,7 +349,7 @@ assert_valid_epiweeks <- function(name, value) {
 # single range plus filtering the result locally is cheaper for everyone.
 max_time_filter_terms <- 128L
 
-#' Format a cast-API time filter (`reference_times` or `report_time_query`).
+#' Format a V5 API time filter (`reference_times` or `report_time_query`).
 #'
 #' Accepts `"*"` or `NULL` (no filter), an [epirange()], plain dates or
 #' epiweeks, and filter expressions (`">=2024-01-01"`,
