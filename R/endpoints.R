@@ -1261,7 +1261,7 @@ pub_covidcast_meta <- function(
 #' )
 #'
 #' @inheritParams .epidatr_shared_params
-#' @param source string. The data source to query (see:
+#' @param source string. The Epidata API source identifier to query (see:
 #'   <https://cmu-delphi.github.io/delphi-epidata/api/covidcast_signals.html>).
 #' @param signals string. The signals to query from a specific source (see:
 #'   <https://cmu-delphi.github.io/delphi-epidata/api/covidcast_signals.html>).
@@ -1394,14 +1394,14 @@ pub_covidcast <- function(
   ) %>%
     fetch(fetch_args = fetch_args)
 }
-#' Get cast-API source metadata
+#' Get V5 API source metadata
 #'
 #' @description
-#' `epidata_meta` returns source-level metadata from the cast-API,
+#' `epidata_meta` returns source-level metadata from the V5 API,
 #' including `report_time` ranges, `reference_time` ranges, and lists of
 #' available signals and geo types.
 #'
-#' @param source string. The data source to query. If `NULL` (default), returns
+#' @param source string. The Epidata API source identifier to query. If `NULL` (default), returns
 #'   metadata for all available sources. If specified, returns metadata for
 #'   the given source.
 #' @inheritParams .epidatr_shared_params
@@ -1424,7 +1424,7 @@ epidata_meta <- function(source = NULL, fetch_args = fetch_args_list()) {
   }
   res
 }
-#' cast-API snapshot and archive queries
+#' V5 API snapshot and archive queries
 #'
 #' @description
 #' - `epidata_snapshot` fetches a snapshot of signals as they appeared at a
@@ -1438,7 +1438,7 @@ epidata_meta <- function(source = NULL, fetch_args = fetch_args_list()) {
 #' e.g. NWSS: <https://cmu-delphi.github.io/delphi-epidata/api/v5-signals/nwss.html>.
 #'
 #' @inheritParams pub_covidcast
-#' @param source string. The data source to query (e.g., `"nssp"`, `"nhsn"`).
+#' @param source string. The Epidata API source identifier to query (e.g., `"nssp"`, `"nhsn"`).
 #'   Use [epidata_meta()] to discover available sources.
 #' @param geo_values Optional. Geographies to return, as a character vector,
 #'   a list, or comma-joined strings (e.g., `"ca,fl"`). `NULL` (default) or
@@ -1446,7 +1446,7 @@ epidata_meta <- function(source = NULL, fetch_args = fetch_args_list()) {
 #' @param signals character vector. One or more signals to query for the given
 #'   source; comma-joined strings (e.g., `"sig1,sig2"`) are also accepted. Use
 #'   [epidata_meta()] to discover available signals. All signals are sent
-#'   comma-joined in a single request per geo type (the cast-API only accepts
+#'   comma-joined in a single request per geo type (the V5 API only accepts
 #'   one geo type per request) and the results are combined.
 #' @param geo_type character vector. One or more geography types to query
 #'   (e.g., `"state"`, `"nation"`, `"county"`); comma-joined strings are also
@@ -1506,9 +1506,9 @@ epidata_meta <- function(source = NULL, fetch_args = fetch_args_list()) {
 #'
 #' @seealso [epidata_meta()], [epirange()], `vignette("signal-discovery")`
 #' @keywords endpoint
-#' @name cast_api_queries
+#' @name v5_api_queries
 NULL
-#' @rdname cast_api_queries
+#' @rdname v5_api_queries
 #' @export
 epidata_snapshot <- function(
   source,
@@ -1560,7 +1560,7 @@ epidata_snapshot <- function(
   # Accept comma-joined signal/geo_type strings.
   signals <- split_comma_param("signals", signals)
   geo_type <- split_comma_param("geo_type", geo_type)
-  # One request per geo_type. The cast-API accepts a single geo_type per query,
+  # One request per geo_type. The V5 API accepts a single geo_type per query,
   # but signals are sent comma-joined in one request each.
   fetched <- lapply(geo_type, function(g) {
     create_epidata_call(
@@ -1606,7 +1606,7 @@ epidata_snapshot <- function(
   .check_cast_empty(res, source, signals, geo_type, fetch_args)
   res
 }
-#' @rdname cast_api_queries
+#' @rdname v5_api_queries
 #' @export
 epidata_archive <- function(
   source,
@@ -1657,7 +1657,7 @@ epidata_archive <- function(
   # Accept comma-joined signal/geo_type strings.
   signals <- split_comma_param("signals", signals)
   geo_type <- split_comma_param("geo_type", geo_type)
-  # One request per geo_type: the cast-API accepts a single geo_type per query,
+  # One request per geo_type: the V5 API accepts a single geo_type per query,
   # but signals are sent comma-joined in one request each.
   fetched <- lapply(geo_type, function(g) {
     create_epidata_call(
@@ -1703,7 +1703,7 @@ epidata_archive <- function(
   .check_cast_empty(res, source, signals, geo_type, fetch_args)
   res
 }
-#' Fetch the declared aux key columns for a source from the cast-API
+#' Fetch the declared aux key columns for a source from the V5 API
 #' `metadata/aux_schema/` endpoint.
 #' @keywords internal
 .aux_key_columns <- function(source, fetch_args) {
@@ -1719,7 +1719,7 @@ epidata_archive <- function(
 #' Fetch V5 auxiliary data
 #'
 #' @description
-#' Fetch auxiliary data associated with a cast signal.
+#' Fetch auxiliary data associated with a V5 API signal.
 #'
 #' You can pass a source string to fetch the auxiliary data directly. Alternatively,
 #' you can pass the output of [epidata_snapshot()] or [epidata_archive()]. In this
@@ -1730,7 +1730,7 @@ epidata_archive <- function(
 #' docs, e.g. NWSS:
 #' <https://cmu-delphi.github.io/delphi-epidata/api/v5-signals/nwss.html>.
 #'
-#' @param source A source string to retrieve auxiliary data directly, or a tibble returned by
+#' @param source An Epidata API source identifier string to retrieve auxiliary data directly, or a tibble returned by
 #'   [epidata_snapshot()] or [epidata_archive()] to merge the data onto (its
 #'   source is recovered automatically).
 #' @param reference_time [`timeset`]. Reference time to return (filters on the
@@ -1883,7 +1883,7 @@ epidata_aux.data.frame <- function(
   if (is.null(src)) {
     cli::cli_abort(
       c(
-        "`source` is a data frame but not a tagged cast-API output",
+        "`source` is a data frame but not a tagged V5 API output",
         ">" = "Pass the result of `epidata_snapshot()` or `epidata_archive()`."
       ),
       class = "epidatr__epidata__untagged_base"
@@ -1988,7 +1988,7 @@ epidata_aux.data.frame <- function(
   base[value_cols] <- vctrs::vec_slice(aux[value_cols], idx)
   base
 }
-#' @rdname cast_api_queries
+#' @rdname v5_api_queries
 #' @export
 epidata <- function(
   source,

@@ -116,7 +116,7 @@ extra_arguments <- function(epidata_call, format_type, fields) {
   stopifnot(is.null(fields) || is.character(fields))
 
   extra_params <- list()
-  # The cast API rejects unknown query params (`extra_forbidden`); response
+  # The V5 API rejects unknown query params (`extra_forbidden`); response
   # format is determined by the endpoint, and `fields` isn't supported.
   if (epidata_call$api_version != "cast") {
     if (format_type != "classic") {
@@ -182,13 +182,13 @@ redact_auth <- function(url) {
 #' @param reference_week_day the day of the week to use as the reference day
 #'   when parsing epiweeks to dates (happens if `disable_date_parsing` is `FALSE`)
 #'   Defaults to 1 Sunday (the first day of the week).
-#' @param limit integer or `NULL`. cast-API only (`epidata_snapshot()`,
+#' @param limit integer or `NULL`. V5 API only (`epidata_snapshot()`,
 #'   `epidata_archive()`, `epidata_aux()`, `epidata()`): maximum number of rows
 #'   to return. `NULL` (default) or `-1` requests no limit. The underlying
 #'   query has no stable sort order, so `limit` does not guarantee the same
 #'   rows (or even the same count) across repeated calls; use it only to
 #'   preview or debug a query, never as a substitute for filtering.
-#' @param access_key string. cast-API only (`epidata_snapshot()`,
+#' @param access_key string. V5 API only (`epidata_snapshot()`,
 #'   `epidata_archive()`, `epidata_aux()`, `epidata()`): access key of the format
 #'   "cast_..." used to access restricted sources and indicators.
 #' @return A `fetch_args` object containing all the specified options
@@ -296,14 +296,14 @@ print.fetch_args <- function(x, ...) {
   cli::cli_dl(x[attr(x, "names")])
 }
 
-#' Warn that `limit` has no effect outside the V5 cast-API endpoints
+#' Warn that `limit` has no effect outside the V5 API endpoints
 #' @keywords internal
 warn_limit_unsupported <- function(epidata_call, fetch_args) {
   if (is.null(fetch_args$limit) || identical(epidata_call$api_version, "cast")) {
     return(invisible())
   }
   cli::cli_warn(
-    "{.arg limit} is only supported by the V5 cast-API endpoints \\
+    "{.arg limit} is only supported by the V5 API endpoints \\
      ({.fn epidata_snapshot}, {.fn epidata_archive}, {.fn epidata_aux}, {.fn epidata}); ignored here.",
     .frequency = "regularly",
     .frequency_id = "epidatr.limit_ignored",
@@ -311,14 +311,14 @@ warn_limit_unsupported <- function(epidata_call, fetch_args) {
   )
 }
 
-#' Warn that `access_key` has no effect outside the V5 cast-API endpoints
+#' Warn that `access_key` has no effect outside the V5 API endpoints
 #' @keywords internal
 warn_access_key_unsupported <- function(epidata_call, fetch_args) {
   if (is.null(fetch_args$access_key) || identical(epidata_call$api_version, "cast")) {
     return(invisible())
   }
   cli::cli_warn(
-    "{.arg access_key} is only supported by the V5 cast-API endpoints \\
+    "{.arg access_key} is only supported by the V5 API endpoints \\
      ({.fn epidata_snapshot}, {.fn epidata_archive}, {.fn epidata_aux}, {.fn epidata}); ignored here.",
     .frequency = "regularly",
     .frequency_id = "epidatr.access_key_ignored",

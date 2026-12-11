@@ -1,10 +1,10 @@
 ---
-title: "V3/V4 to V5 Migration Guide"
+title: "Migration to V5 Guide"
 output:
   rmarkdown::html_vignette:
     code_folding: show
 vignette: >
-  %\VignetteIndexEntry{V3/V4 to V5 Migration Guide}
+  %\VignetteIndexEntry{Migration to V5 Guide}
   %\VignetteEngine{knitr::rmarkdown}
   \usepackage[utf8]{inputenc}
 ---
@@ -20,8 +20,11 @@ library(dplyr)
 
 The Delphi Epidata API has transitioned from its V4 endpoint (`pub_covidcast()`)
 and legacy V3 endpoints (such as `pub_fluview()`, `pub_flusurv()`, and `pvt_quidel()`)
-to a new set of V5 endpoints, served by `epidata_snapshot()`, `epidata_archive()`,
-`epidata_aux()`, and `epidata_meta()`.
+to the [V5 API](https://cmu-delphi.github.io/delphi-epidata/api/v5.html),
+served by `epidata_snapshot()`, `epidata_archive()`, `epidata_aux()`, and
+`epidata_meta()`. V3 covers source-specific endpoints with custom schemas, V4 is
+the unified `covidcast` endpoint, and V5 is the current `/epidata/v5/` API with
+operation-based endpoints and a streamlined schema.
 
 Despite its name, `pub_covidcast()` was not COVID-only: it also served influenza,
 wastewater, and other signals, so use `covidcast_epidata()` or `epidata_meta()`
@@ -70,7 +73,7 @@ below as an example, but consult each endpoint's documentation for details:
 
 | V4 argument (`pub_covidcast`) | V3 (`pub_fluview`) | V5 argument | Notes |
 |---|---|---|---|
-| `source` (`data_source`) | not exposed (identified by function name `pub_fluview()`) | `source` | Identifies the source dataset in V5 (replaces V4 `source` and V3 endpoint names). |
+| `source` (`data_source`) | not exposed (identified by function name `pub_fluview()`) | `source` | Identifies the Epidata API source dataset in V5 (replaces V4 `source` and V3 endpoint names). |
 | `signals` | none (implicit from endpoint) | `signals` | Identifies the specific signal name within the source. |
 | `geo_type` | not exposed (`pub_fluview()` supports only `regions`) | `geo_type` | Specifies geographic resolution (e.g., `state`, `county`, `hhs`, `nation`). |
 | `geo_values` | `regions` for `pub_fluview()` | `geo_values` | Filtered server-side via the `geo_value` API parameter. |
@@ -291,10 +294,10 @@ sources that stopped updating before the transition. Those are listed below.
 
 ## Endpoints kept for historical reference
 
-Not every V4 endpoint is moving to V5. The functions below cover data
-sources whose collection has already ended (e.g. Google Flu Trends, the
+Not every legacy V3 or V4 dataset is moving to V5. The functions below cover
+datasets whose collection has already ended (e.g. Google Flu Trends, the
 Twitter/HealthTweets signal, the various nowcasts). They are not part of the
-V4-to-V5 transition, so they are not deprecated and will keep working. The
+transition to V5, so they are not deprecated and will keep working. The
 historical data they return is frozen and will remain available. They will
 just no longer receive new data.
 

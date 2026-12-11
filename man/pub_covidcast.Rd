@@ -19,7 +19,7 @@ pub_covidcast(
 )
 }
 \arguments{
-\item{source}{string. The data source to query (see:
+\item{source}{string. The Epidata API source identifier to query (see:
 \url{https://cmu-delphi.github.io/delphi-epidata/api/covidcast_signals.html}).}
 
 \item{signals}{string. The signals to query from a specific source (see:

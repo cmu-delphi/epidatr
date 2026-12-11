@@ -32,10 +32,10 @@ home:
 reference:
   - title: Query the new Epidata API (v5)
     desc: >
-      The current API. See `vignette("migration-guide")` for how to update covidcast queries.
+      The current API. See `vignette("migration-guide")` for how to update V3 and V4 queries.
   - contents:
       - epidata_meta
-      - cast_api_queries
+      - v5_api_queries
       - epidata_aux
   - title: Query the covidcast endpoint (v4)
     desc: >
@@ -54,7 +54,7 @@ reference:
       - has_keyword("endpoint")
       - -starts_with("pvt_")
       - -epidata_meta
-      - -cast_api_queries
+      - -v5_api_queries
       - -epidata_aux
       - -pub_covidcast
       - -pub_covidcast_meta

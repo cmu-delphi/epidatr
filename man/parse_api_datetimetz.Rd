@@ -2,13 +2,13 @@
 % Please edit documentation in R/model.R
 \name{parse_api_datetimetz}
 \alias{parse_api_datetimetz}
-\title{Parses a cast-API UTC timestamp string (e.g. "2025-10-16T13:45:00Z") to a
+\title{Parses a V5 API UTC timestamp string (e.g. "2025-10-16T13:45:00Z") to a
 \code{POSIXct}}
 \usage{
 parse_api_datetimetz(value)
 }
 \description{
-Parses a cast-API UTC timestamp string (e.g. "2025-10-16T13:45:00Z") to a
+Parses a V5 API UTC timestamp string (e.g. "2025-10-16T13:45:00Z") to a
 \code{POSIXct}
 }
 \keyword{internal}
