@@ -163,6 +163,6 @@ set_cache(
 )
 #> ! epidatr cache is being used (set env var EPIDATR_USE_CACHE=FALSE if not
 #>   intended).
-#> ℹ Directory: /tmp/RtmpGClaoZ; entries expire after 14 days and the cache is
-#>   pruned above 512 MB. Log: /tmp/RtmpGClaoZ/logs.txt
+#> ℹ Directory: /tmp/Rtmpv6VhPL; entries expire after 14 days and the cache is
+#>   pruned above 512 MB. Log: /tmp/Rtmpv6VhPL/logs.txt
 ```
