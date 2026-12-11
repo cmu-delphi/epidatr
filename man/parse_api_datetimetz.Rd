@@ -2,7 +2,7 @@
 % Please edit documentation in R/model.R
 \name{parse_api_datetimetz}
 \alias{parse_api_datetimetz}
-\title{Parses a cast-API UTC timestamp string to a \code{POSIXct}}
+\title{Parses a V5 API UTC timestamp string to a \code{POSIXct}}
 \usage{
 parse_api_datetimetz(value)
 }

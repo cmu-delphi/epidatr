@@ -2,11 +2,11 @@
 % Please edit documentation in R/utils.R
 \name{format_geo_values}
 \alias{format_geo_values}
-\title{Format \code{geo_values} as the cast-API \code{geo_value} filter.}
+\title{Format \code{geo_values} as the V5 API \code{geo_value} filter.}
 \usage{
 format_geo_values(geo_values)
 }
 \description{
-Format \code{geo_values} as the cast-API \code{geo_value} filter.
+Format \code{geo_values} as the V5 API \code{geo_value} filter.
 }
 \keyword{internal}

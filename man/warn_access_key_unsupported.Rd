@@ -2,11 +2,11 @@
 % Please edit documentation in R/epidatacall.R
 \name{warn_access_key_unsupported}
 \alias{warn_access_key_unsupported}
-\title{Warn that \code{access_key} has no effect outside the V5 cast-API endpoints}
+\title{Warn that \code{access_key} has no effect outside the V5 API endpoints}
 \usage{
 warn_access_key_unsupported(epidata_call, fetch_args)
 }
 \description{
-Warn that \code{access_key} has no effect outside the V5 cast-API endpoints
+Warn that \code{access_key} has no effect outside the V5 API endpoints
 }
 \keyword{internal}

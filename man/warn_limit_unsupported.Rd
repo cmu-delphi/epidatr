@@ -2,11 +2,11 @@
 % Please edit documentation in R/epidatacall.R
 \name{warn_limit_unsupported}
 \alias{warn_limit_unsupported}
-\title{Warn that \code{limit} has no effect outside the V5 cast-API endpoints}
+\title{Warn that \code{limit} has no effect outside the V5 API endpoints}
 \usage{
 warn_limit_unsupported(epidata_call, fetch_args)
 }
 \description{
-Warn that \code{limit} has no effect outside the V5 cast-API endpoints
+Warn that \code{limit} has no effect outside the V5 API endpoints
 }
 \keyword{internal}

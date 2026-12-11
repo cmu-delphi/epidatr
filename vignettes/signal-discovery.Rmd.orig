@@ -206,7 +206,7 @@ suppressMessages(invisible(capture.output(endpts <- avail_endpoints())))
 knitr::kable(endpts)
 ```
 
-`cast_api_queries()` groups `epidata_snapshot()`, `epidata_archive()`, and `epidata()`, which share a single documentation page; `epidata_meta()` and `epidata_aux()` each have their own page, so they get their own row.
+`v5_api_queries()` groups `epidata_snapshot()`, `epidata_archive()`, and `epidata()`, which share a single documentation page; `epidata_meta()` and `epidata_aux()` each have their own page, so they get their own row.
 
 ### Examples
 

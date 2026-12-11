@@ -2,7 +2,7 @@
 % Please edit documentation in R/check.R
 \name{format_time_filter}
 \alias{format_time_filter}
-\title{Format a cast-API time filter (\code{reference_times} or \code{report_time_query}).}
+\title{Format a V5 API time filter (\code{reference_times} or \code{report_time_query}).}
 \usage{
 format_time_filter(value, name, bare_dates = TRUE)
 }
