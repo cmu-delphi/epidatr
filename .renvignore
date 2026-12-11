@@ -1,0 +1,6 @@
+man-roxygen/
+docs/
+inst/doc/
+renv/
+.venv/
+venv/

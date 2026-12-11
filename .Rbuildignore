@@ -32,3 +32,5 @@
 ^\.urlignore$
 ^\.agent-shell$
 ^\.claude$
+^\.renvignore$
+^air\.toml$

@@ -3,15 +3,17 @@
 # Set EPIDATR_CAST_BASE_URL to point at a non-default server, e.g.:
 #   just test-live-cast --cast-url http://localhost:8005/epidata/v5/
 
+# nolint start: commas_linter.
 cast_queries <- tibble::tribble(
-  ~source, ~signal, ~geo_type,
-  "nssp", "pct_ed_visits_influenza", "state",
-  "nssp", "pct_ed_visits_influenza", "county",
-  "nhsn", "confirmed_admissions_flu_ew", "state",
-  "pophive", "flu_pct_ed", "state",
-  "pophive", "flu_n_ed", "nation",
-  "nwss", "covid_avg_conc", "sewershed",
+  ~source   , ~signal                       , ~geo_type   ,
+  "nssp"    , "pct_ed_visits_influenza"     , "state"     ,
+  "nssp"    , "pct_ed_visits_influenza"     , "county"    ,
+  "nhsn"    , "confirmed_admissions_flu_ew" , "state"     ,
+  "pophive" , "flu_pct_ed"                  , "state"     ,
+  "pophive" , "flu_n_ed"                    , "nation"    ,
+  "nwss"    , "covid_avg_conc"              , "sewershed" ,
 )
+# nolint end
 
 test_that("cast versioning args reach the server (snapshot_date, report_time_query)", {
   skip_unless_live()

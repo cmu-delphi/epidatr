@@ -38,11 +38,13 @@ test_that("fetch surfaces http errors", {
   # FastAPI's own validation errors put a list of objects under "detail"
   # rather than a plain string; this must not itself crash while formatting.
   detail_body <- jsonlite::toJSON(
-    list(detail = list(list(
-      type = "literal_error",
-      loc = list("query", "source", 0),
-      msg = "Input should be 'nssp' or 'nwss'"
-    ))),
+    list(
+      detail = list(list(
+        type = "literal_error",
+        loc = list("query", "source", 0),
+        msg = "Input should be 'nssp' or 'nwss'"
+      ))
+    ),
     auto_unbox = TRUE
   )
   with_mocked_response(
@@ -290,7 +292,8 @@ test_that("fetch_args_list validates access_key", {
 test_that("a failed fetch prints no stray timing line", {
   local_mocked_bindings(request_epidata = function(...) stop("boom"))
   call <- epidata_snapshot(
-    "nssp", "sig1",
+    "nssp",
+    "sig1",
     geo_type = "state",
     fetch_args = fetch_args_list(dry_run = TRUE)
   )
@@ -307,7 +310,9 @@ test_that("print.epidata_call hides the endpoint auth key (#386)", {
   expect_identical(redact_auth("https://x/a/?b=1&auth=SECRET"), "https://x/a/?b=1&auth=<redacted>")
   expect_identical(redact_auth("https://x/a/?author=me"), "https://x/a/?author=me")
   call <- pvt_cdc(
-    auth = "SECRETKEY", locations = "fl", epiweeks = epirange(201501, 201601),
+    auth = "SECRETKEY",
+    locations = "fl",
+    epiweeks = epirange(201501, 201601),
     fetch_args = fetch_args_list(dry_run = TRUE)
   )
   out <- paste(cli::cli_fmt(print(call)), collapse = "\n")

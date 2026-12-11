@@ -4,12 +4,16 @@
 
 retry_resp <- function(status, retry_after = NULL, date = NULL, body = NULL) {
   headers <- list("content-type" = "application/json")
-  if (!is.null(retry_after)) headers[["Retry-After"]] <- retry_after
-  if (!is.null(date)) headers[["Date"]] <- date
+  if (!is.null(retry_after)) {
+    headers[["Retry-After"]] <- retry_after
+  }
+  if (!is.null(date)) {
+    headers[["Date"]] <- date
+  }
   if (is.null(body)) {
     body <- '{"detail": "Data temporarily unavailable.", "code": "database_table_unavailable"}'
   }
-  create_mock_response( # nolint: object_usage_linter.
+  create_mock_response(
     body,
     status_code = status,
     headers = headers
@@ -29,7 +33,8 @@ test_that("retry_after_seconds() parses Retry-After and never errors", {
   # An HTTP-date is measured from the response's Date header.
   expect_equal(
     retry_after_seconds(retry_resp(
-      503, "Wed, 21 Oct 2015 07:28:00 GMT",
+      503,
+      "Wed, 21 Oct 2015 07:28:00 GMT",
       date = "Wed, 21 Oct 2015 07:27:00 GMT"
     )),
     60
@@ -37,7 +42,8 @@ test_that("retry_after_seconds() parses Retry-After and never errors", {
   # A date in the past counts as no header.
   expect_identical(
     retry_after_seconds(retry_resp(
-      503, "Wed, 21 Oct 2015 07:28:00 GMT",
+      503,
+      "Wed, 21 Oct 2015 07:28:00 GMT",
       date = "Wed, 21 Oct 2015 08:00:00 GMT"
     )),
     NA_real_
@@ -142,7 +148,9 @@ local_retry_loop <- function(responses, env = parent.frame()) {
 test_that("do_request() fails fast on a long Retry-After instead of sleeping", {
   withr::local_options(epidatr.max_retry_wait = NULL)
   call <- pvt_cdc(
-    auth = "x", epiweeks = epirange(202003, 202304), locations = "ma",
+    auth = "x",
+    epiweeks = epirange(202003, 202304),
+    locations = "ma",
     fetch_args = fetch_args_list(dry_run = TRUE)
   )
   state <- local_retry_loop(list(retry_resp(503, "3600")))
@@ -158,7 +166,9 @@ test_that("do_request() fails fast on a long Retry-After instead of sleeping", {
 test_that("do_request() still retries short Retry-After waits", {
   withr::local_options(epidatr.max_retry_wait = NULL)
   call <- pvt_cdc(
-    auth = "x", epiweeks = epirange(202003, 202304), locations = "ma",
+    auth = "x",
+    epiweeks = epirange(202003, 202304),
+    locations = "ma",
     fetch_args = fetch_args_list(dry_run = TRUE)
   )
   state <- local_retry_loop(list(
@@ -174,7 +184,9 @@ test_that("do_request() still retries short Retry-After waits", {
 test_that("do_request() does not retry a 429 without Retry-After", {
   withr::local_options(epidatr.max_retry_wait = NULL)
   call <- pvt_cdc(
-    auth = "x", epiweeks = epirange(202003, 202304), locations = "ma",
+    auth = "x",
+    epiweeks = epirange(202003, 202304),
+    locations = "ma",
     fetch_args = fetch_args_list(dry_run = TRUE)
   )
   state <- local_retry_loop(list(retry_resp(
@@ -192,7 +204,9 @@ test_that("do_request() does not retry a 429 without Retry-After", {
 test_that("do_request() respects a larger epidatr.max_retry_wait", {
   withr::local_options(epidatr.max_retry_wait = 7200)
   call <- pvt_cdc(
-    auth = "x", epiweeks = epirange(202003, 202304), locations = "ma",
+    auth = "x",
+    epiweeks = epirange(202003, 202304),
+    locations = "ma",
     fetch_args = fetch_args_list(dry_run = TRUE)
   )
   state <- local_retry_loop(list(retry_resp(503, "3600")))
@@ -256,7 +270,9 @@ test_that("HTTP errors say when the server suggests retrying", {
 
 test_that("the retry hint reaches the user-facing error", {
   call <- pvt_cdc(
-    auth = "x", epiweeks = epirange(202003, 202304), locations = "ma",
+    auth = "x",
+    epiweeks = epirange(202003, 202304),
+    locations = "ma",
     fetch_args = fetch_args_list(dry_run = TRUE)
   )
   with_mocked_response(
@@ -281,7 +297,9 @@ test_that("the 414 fallback POSTs with parameters in the body only", {
       }
     },
     suppressWarnings(pvt_cdc(
-      auth = "k", locations = "ma", epiweeks = epirange(202003, 202304),
+      auth = "k",
+      locations = "ma",
+      epiweeks = epirange(202003, 202304),
       fetch_args = fetch_args_list(return_empty = TRUE)
     ))
   )
@@ -300,9 +318,12 @@ test_that("the API key is sent as Basic auth (classic) or a token header (cast)"
   }
 
   withr::local_envvar(DELPHI_EPIDATA_KEY = "secret")
-  with_mock_perform(capture, suppressWarnings(
-    pub_delphi(system = "ec", epiweek = 201501, fetch_args = fetch_args_list(return_empty = TRUE))
-  ))
+  with_mock_perform(
+    capture,
+    suppressWarnings(
+      pub_delphi(system = "ec", epiweek = 201501, fetch_args = fetch_args_list(return_empty = TRUE))
+    )
+  )
   expect_identical(
     hdr(seen)$Authorization,
     paste("Basic", jsonlite::base64_enc(charToRaw("epidata:secret")))
@@ -330,10 +351,13 @@ test_that("an access_key is sent as a Bearer token on cast calls only", {
   withr::local_envvar(DELPHI_EPIDATA_KEY = "")
 
   # cast: Authorization header, alongside the default headers
-  with_mock_perform(capture, try(
-    epidata_meta(fetch_args = fetch_args_list(access_key = "cast_x")),
-    silent = TRUE
-  ))
+  with_mock_perform(
+    capture,
+    try(
+      epidata_meta(fetch_args = fetch_args_list(access_key = "cast_x")),
+      silent = TRUE
+    )
+  )
   expect_identical(hdr(seen)$Authorization, "Bearer cast_x")
   expect_identical(hdr(seen)$`Accept-Encoding`, "gzip")
 
@@ -346,10 +370,14 @@ test_that("an access_key is sent as a Bearer token on cast calls only", {
 
   # classic: the access key is not sent
   seen <- NULL
-  with_mock_perform(capture, suppressWarnings(pub_delphi(
-    system = "ec", epiweek = 201501,
-    fetch_args = fetch_args_list(return_empty = TRUE, access_key = "cast_x")
-  )))
+  with_mock_perform(
+    capture,
+    suppressWarnings(pub_delphi(
+      system = "ec",
+      epiweek = 201501,
+      fetch_args = fetch_args_list(return_empty = TRUE, access_key = "cast_x")
+    ))
+  )
   expect_false(is.null(seen))
   expect_null(hdr(seen)$Authorization)
   expect_identical(hdr(seen)$`Accept-Encoding`, "gzip")
@@ -363,10 +391,13 @@ test_that("an API key and an access_key are both sent on cast calls", {
     "{}"
   }
   withr::local_envvar(DELPHI_EPIDATA_KEY = "secret")
-  with_mock_perform(capture, try(
-    epidata_meta(fetch_args = fetch_args_list(access_key = "cast_x")),
-    silent = TRUE
-  ))
+  with_mock_perform(
+    capture,
+    try(
+      epidata_meta(fetch_args = fetch_args_list(access_key = "cast_x")),
+      silent = TRUE
+    )
+  )
   expect_identical(hdr(seen)$token, "secret")
   expect_identical(hdr(seen)$Authorization, "Bearer cast_x")
 })
@@ -387,26 +418,36 @@ test_that("DELPHI_EPIDATA_ACCESS_KEY is sent as a Bearer token on cast calls onl
 
   # an explicit access_key takes precedence over the env var
   seen <- NULL
-  with_mock_perform(capture, suppressWarnings(try(
-    epidata_meta(fetch_args = fetch_args_list(access_key = "cast_x")),
-    silent = TRUE
-  )))
+  with_mock_perform(
+    capture,
+    suppressWarnings(try(
+      epidata_meta(fetch_args = fetch_args_list(access_key = "cast_x")),
+      silent = TRUE
+    ))
+  )
   expect_identical(hdr(seen)$Authorization, "Bearer cast_x")
 
   # an empty access_key falls back to the env var
   seen <- NULL
-  with_mock_perform(capture, suppressWarnings(try(
-    epidata_meta(fetch_args = fetch_args_list(access_key = "")),
-    silent = TRUE
-  )))
+  with_mock_perform(
+    capture,
+    suppressWarnings(try(
+      epidata_meta(fetch_args = fetch_args_list(access_key = "")),
+      silent = TRUE
+    ))
+  )
   expect_identical(hdr(seen)$Authorization, "Bearer env_x")
 
   # classic: the env var is not sent
   seen <- NULL
-  with_mock_perform(capture, suppressWarnings(pub_delphi(
-    system = "ec", epiweek = 201501,
-    fetch_args = fetch_args_list(return_empty = TRUE)
-  )))
+  with_mock_perform(
+    capture,
+    suppressWarnings(pub_delphi(
+      system = "ec",
+      epiweek = 201501,
+      fetch_args = fetch_args_list(return_empty = TRUE)
+    ))
+  )
   expect_false(is.null(seen))
   expect_null(hdr(seen)$Authorization)
 })
@@ -418,10 +459,13 @@ test_that("the access key is not exposed when a request is printed", {
     "{}"
   }
   withr::local_envvar(DELPHI_EPIDATA_KEY = "")
-  with_mock_perform(capture, try(
-    epidata_meta(fetch_args = fetch_args_list(access_key = "cast_secret")),
-    silent = TRUE
-  ))
+  with_mock_perform(
+    capture,
+    try(
+      epidata_meta(fetch_args = fetch_args_list(access_key = "cast_secret")),
+      silent = TRUE
+    )
+  )
   expect_false(any(grepl("cast_secret", capture.output(print(seen)), fixed = TRUE)))
 })
 

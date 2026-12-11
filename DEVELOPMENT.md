@@ -1,7 +1,13 @@
 ## Setting up the development environment
 
+Two command-line tools are not R packages, so renv and `just install` do not install them:
+
+- [just](https://just.systems) 1.48 or newer (the Justfile uses `set lazy`).
+  Distribution packages are often older; `uv tool install rust-just` gets a current release.
+- [air](https://posit-dev.github.io/air/), the formatter behind `just format`.
+
 ```r
-pak::pkg_install(c('devtools', 'pkgdown', 'lintr')) # install dev dependencies
+install.packages(c('pak', 'devtools', 'pkgdown', 'lintr')) # install dev dependencies
 devtools::install_deps(dependencies = TRUE) # install package dependencies
 pak::local_install_deps(dependencies = "Config/Needs/precompile") # vignette-knitting deps
 devtools::document() # generate package meta data and man files
@@ -10,10 +16,13 @@ devtools::build() # build package
 
 ## Validating the package
 
-```r
-# Format code with `just format` (runs `air format .`; needs the air CLI: https://posit-dev.github.io/air/)
-lintr::lint_package() # lint code
+```bash
+just format # air format .
+just lint   # lintr needs the package loaded, so this runs devtools::load_all() first
+just chores # format, lint, and check
+```
 
+```r
 devtools::test() # test package
 devtools::check() # check package for errors
 ```
