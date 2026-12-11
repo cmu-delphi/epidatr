@@ -68,7 +68,7 @@ Additionally, `epidata_meta()` provides access to system metadata to list availa
 
 ## Basic Usage
 
-To make a request of a particular data source at a specific point in time,
+To make a request for a particular Epidata API source at a specific point in time,
 we'll use `epidata_snapshot()`. This function needs the source name, signal
 name, and a geographic level in order to complete a query.
 

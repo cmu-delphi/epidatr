@@ -32,7 +32,7 @@ home:
 reference:
   - title: Query the new Epidata API (v5)
     desc: >
-      The current API. See `vignette("migration-guide")` for how to update covidcast queries.
+      The current API. See `vignette("migration-guide")` for how to update V3 and V4 queries.
   - contents:
       - epidata_meta
       - v5_api_queries

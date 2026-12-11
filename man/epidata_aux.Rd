@@ -23,7 +23,7 @@ epidata_aux(source, ...)
 \method{epidata_aux}{data.frame}(source, ..., columns = NULL, fetch_args = fetch_args_list())
 }
 \arguments{
-\item{source}{A source string to retrieve auxiliary data directly, or a tibble returned by
+\item{source}{An Epidata API source identifier string to retrieve auxiliary data directly, or a tibble returned by
 \code{\link[=epidata_snapshot]{epidata_snapshot()}} or \code{\link[=epidata_archive]{epidata_archive()}} to merge the data onto (its
 source is recovered automatically).}
 

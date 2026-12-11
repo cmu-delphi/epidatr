@@ -1261,7 +1261,7 @@ pub_covidcast_meta <- function(
 #' )
 #'
 #' @inheritParams .epidatr_shared_params
-#' @param source string. The data source to query (see:
+#' @param source string. The Epidata API source identifier to query (see:
 #'   <https://cmu-delphi.github.io/delphi-epidata/api/covidcast_signals.html>).
 #' @param signals string. The signals to query from a specific source (see:
 #'   <https://cmu-delphi.github.io/delphi-epidata/api/covidcast_signals.html>).
@@ -1401,7 +1401,7 @@ pub_covidcast <- function(
 #' including `report_time` ranges, `reference_time` ranges, and lists of
 #' available signals and geo types.
 #'
-#' @param source string. The data source to query. If `NULL` (default), returns
+#' @param source string. The Epidata API source identifier to query. If `NULL` (default), returns
 #'   metadata for all available sources. If specified, returns metadata for
 #'   the given source.
 #' @inheritParams .epidatr_shared_params
@@ -1438,7 +1438,7 @@ epidata_meta <- function(source = NULL, fetch_args = fetch_args_list()) {
 #' e.g. NWSS: <https://cmu-delphi.github.io/delphi-epidata/api/v5-signals/nwss.html>.
 #'
 #' @inheritParams pub_covidcast
-#' @param source string. The data source to query (e.g., `"nssp"`, `"nhsn"`).
+#' @param source string. The Epidata API source identifier to query (e.g., `"nssp"`, `"nhsn"`).
 #'   Use [epidata_meta()] to discover available sources.
 #' @param geo_values Optional. Geographies to return, as a character vector,
 #'   a list, or comma-joined strings (e.g., `"ca,fl"`). `NULL` (default) or
@@ -1730,7 +1730,7 @@ epidata_archive <- function(
 #' docs, e.g. NWSS:
 #' <https://cmu-delphi.github.io/delphi-epidata/api/v5-signals/nwss.html>.
 #'
-#' @param source A source string to retrieve auxiliary data directly, or a tibble returned by
+#' @param source An Epidata API source identifier string to retrieve auxiliary data directly, or a tibble returned by
 #'   [epidata_snapshot()] or [epidata_archive()] to merge the data onto (its
 #'   source is recovered automatically).
 #' @param reference_time [`timeset`]. Reference time to return (filters on the
