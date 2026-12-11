@@ -7,7 +7,7 @@
 epidata_meta(source = NULL, fetch_args = fetch_args_list())
 }
 \arguments{
-\item{source}{string. The data source to query. If \code{NULL} (default), returns
+\item{source}{string. The Epidata API source identifier to query. If \code{NULL} (default), returns
 metadata for all available sources. If specified, returns metadata for
 the given source.}
 

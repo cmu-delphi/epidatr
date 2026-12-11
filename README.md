@@ -127,7 +127,7 @@ endpoints:
   updated. Some stopped receiving new data on September 22, 2026 when
   active sources moved to V5, while others stopped updating earlier.
 
-If you have existing `pub_covidcast()` code, see
+If you have existing `pub_covidcast()` or legacy V3 endpoint code, see
 `vignette("migration-guide")` for the argument and column mapping to the
 V5 functions.
 
@@ -142,8 +142,8 @@ keep in mind:
   offering better speed, reliability, and broader endpoint support.
 - From V3/V4 endpoints to the V5 API. Within `epidatr`,
   `pub_covidcast()` and other V3/V4 endpoints are deprecated as of
-  September 22, 2026. See the [migration
-  guide](https://cmu-delphi.github.io/epidatr/articles/migration-guide.html)
+  September 22, 2026. See the [Migration to V5
+  Guide](https://cmu-delphi.github.io/epidatr/articles/migration-guide.html)
   (or `vignette("migration-guide")`). New code should use the current V5
   functions (`epidata_snapshot()`, `epidata_archive()`, and
   `epidata_meta()`).

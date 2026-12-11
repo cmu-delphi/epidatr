@@ -52,7 +52,7 @@ epidata(
 )
 }
 \arguments{
-\item{source}{string. The data source to query (e.g., \code{"nssp"}, \code{"nhsn"}).
+\item{source}{string. The Epidata API source identifier to query (e.g., \code{"nssp"}, \code{"nhsn"}).
 Use \code{\link[=epidata_meta]{epidata_meta()}} to discover available sources.}
 
 \item{signals}{character vector. One or more signals to query for the given
