@@ -1,164 +1,95 @@
-# epidatr (development version)
+# epidatr 1.5.0
 
-## Changes
+## Breaking changes
 
-- The minimum supported R version is now 4.1.0, matching the requirements of
-  our dependencies (e.g. httr2, glue, purrr, readr).
-- `epidata_snapshot()`, `epidata_archive()`, and `epidata()` now filter
-  `geo_values` and `reference_time` server-side via the cast-API `geo_value`
-  and `reference_times` parameters (cmu-delphi/cast-api#110).
-- `epidata_aux()` now warns when some rows have no matching aux row (their aux
-  columns are `NA`), and hints that `limit` also caps the aux request.
-- `epidata_snapshot()`, `epidata_archive()`, and `epidata_aux()` results are now
-  cached (when the cache is enabled) for fixed past versions: a `snapshot_date`
-  at least two days ago (UTC), or a `report_time` range or `"<date"` whose end
-  is at least two days ago. "Latest" snapshots, open-ended archives
-  (including a `report_time` vector with any open-ended condition), and calls
-  with a row `limit` are not cached. Previously no V5 query was ever cached.
-- `epidata_aux(snapshot_date = "latest")` now uses today's UTC date, so it no
-  longer misses releases made after midnight UTC in time zones behind UTC.
-- The cache now stores the unparsed API response and parses it on every read,
-  so `reference_week_day` and `disable_date_parsing` no longer need to be part
-  of the cache key and calls with `fields` can now be cached. Existing cache
-  entries are ignored and re-fetched.
-- The epidatr version is now part of the cache key, so cache entries written by
-  a different epidatr version are never read back.
-- A rate limit error (HTTP 429) on a request made without an API key now points
-  to `?save_api_key` for registering one (#294).
-- `print.epidata_call()` now shows `auth=<redacted>` instead of the restricted
-  endpoint key (#386).
-- `fetch_args_list(return_empty = TRUE)` no longer turns truncated responses and
-  generic API errors into a warning that returned (and cached) partial data.
-  They now always raise an error (#384).
-- `epidata_snapshot()` and `epidata_archive()` now error when a `reference_time` or
-  `report_time` filter has more than 128 distinct terms. Use one `epirange()` and
-  filter the result locally (#291).
-- `pub_covidcast()` now errors when `time_values` or `issues` don't match
-  `time_type` (e.g. `YYYYMMDD` dates with `time_type = "week"`), which used to
-  return no data without explanation (#286).
-- `fetch_args_list()` now rejects a `reference_week_day` that isn't an integer
-  from 1 to 7.
-- `cache_info()` now also reports `enabled`, `n_entries` and `size_mb`, works when
-  the cache is off (inspecting the default directory), and prints a hint about
-  `clear_cache()`.
-- `pub_paho_dengue()` now errors when both `issues` and `lag` are given, like
-  the other endpoints that take both (#397).
-- `pub_ecdc_ili()`, `pub_flusurv()`, `pub_fluview_clinical()`, and
-  `pub_kcdc_ili()` no longer error on an explicit `issues = NULL` together with
-  `lag` (or vice versa); `NULL` now means "not requested" everywhere (#398).
-- Timeset arguments now error when a vector mixes day (`YYYYMMDD`) and week
-  (`YYYYWW`) values, and `pvt_twitter()` and `pub_wiki()` error when
-  `time_values` doesn't match `time_type` (#400).
-- The 414 (URI too long) fallback to POST now works: it strips the query from
-  the URL and sends the parameters in the form body only (#393).
-- Unknown values in categorical fields now warn (class
-  `epidatr__unknown_category`) and are kept as extra factor levels instead of
-  silently becoming `NA` (#392).
-- A 200 response with a missing or non-scalar `result` or `message`, or with
-  `result` 1 or 2 but no `epidata`, now raises `epidatr__malformed_envelope`;
-  a non-JSON body raises `epidatr__unparseable_response` with the request URL
-  (#389, #390).
-- Classic (V4) endpoints now warn (class `epidatr__dropped_meta_fields`) when
-  the response lacks a column the endpoint promises. `fields` and
-  `disable_missing_meta_warning` suppress it (#391).
-- Endpoints whose `epiweeks` or `issues` parameter only takes weeks (e.g.
-  `pub_flusurv()`, `pub_fluview()`) now error when given dates, instead of
-  returning an empty result (#278).
-- The `issues`/`lag`/`as_of` exclusivity check is now shared by all endpoints,
-  and its error has class `epidatr__exclusive_args` (#222).
-- Argument errors that were plain `stop()` calls (timeset parsing, mismatched
-  `epirange()` ends, and others) are now `cli` errors with condition classes,
-  e.g. `epidatr__invalid_timeset` and `epidatr__epirange_format_mismatch`
-  (#206).
-- The cache now stores the unparsed API response and parses it on every read,
-  so `reference_week_day` and `disable_date_parsing` no longer need to be part
-  of the cache key and calls with `fields` can now be cached. Existing cache
-  entries are ignored and re-fetched.
-- Allow user to provide an access key to fetch restricted sources from the cast API (#477).
+Several inputs that used to return empty or wrong results without explanation
+now raise an error.
 
-## Documentation
+- R >= 4.1.0 and httr2 >= 1.2.0 are now required.
+- `fetch_args_list(return_empty = TRUE)` now errors on truncated responses and
+  generic API errors instead of returning (and caching) partial data (#384).
+- `epidata_snapshot()` and `epidata_archive()` error on a `reference_time` or
+  `report_time` filter with more than 128 terms. Use one `epirange()` and filter
+  locally (#291).
+- V5 time filters and `pub_covid_hosp_facility()` reject epiweeks that don't
+  exist, such as `202453`, which used to roll over into the next year (#475).
+- `epidata_snapshot()` and `epidata_aux()` error on a `snapshot_date` they can't
+  format, instead of sending `snapshot_date=NA`.
+- Timesets error when they mix day and week values (#400), and week-only
+  parameters such as `epiweeks` in `pub_flusurv()` error on dates (#278).
+- `pub_covidcast()`, `pvt_twitter()`, and `pub_wiki()` error when time values
+  don't match `time_type` (#286, #400).
+- `pub_paho_dengue()` errors when given both `issues` and `lag` (#397).
+- `fetch_args_list()` rejects a `reference_week_day` outside 1 to 7.
 
-- `?set_cache` now names the `EPIDATR_CACHE_DIR` environment variable and
-  `cache_dir` argument correctly (#394); the `?epidata_call` example no
-  longer makes a live request (#406); help pages no longer show "See also"
-  twice.
-- `fill_method` values are `"source"`, `"ave"`, and `"zero"` (previously
-  documented as `"fill_ave"` and `"fill_zero"`).
-- Vignettes: the reporting-lag example now converts `report_time` with
-  `as.Date()` before subtracting `reference_time` (since 1.4.0 the direct
-  subtraction gave a meaningless value and lag filters returned no rows);
-  metadata output is no longer truncated to 4 sources; the
-  `pub_dengue_nowcast()` example uses dates that have data; the revision-history
-  plot now shows the full series as known on each release date (the archive
-  only lists changed values); vignettes and README re-rendered with 1.4.x
-  output, each vignette in a fresh R session.
-- `?timeset` now has examples (#203).
-- `?set_cache` now has a table of the cache environment variables (#198).
-- Every endpoint's `@return` now says what a row of the result represents
-  (#204).
-- The reference page describes the configuration, caching and private-endpoint
-  groups in more detail (#238).
-- `?timeset` no longer says a list of ranges is accepted; the validator never
-  accepted one (#399).
+## New features
+
+- `fetch_args_list()` gains `access_key` (or the `DELPHI_EPIDATA_ACCESS_KEY`
+  environment variable) for restricted sources in the V5 endpoints (#477).
+- `epidata_snapshot()`, `epidata_archive()`, and `epidata()` filter `geo_values`
+  and `reference_time` on the server (cmu-delphi/cast-api#110).
+- New `epidatr.max_retry_wait` option (default 60 seconds). A request the API
+  asks to retry later than this fails right away, instead of hanging for up to
+  two hours during maintenance. A 429 is retried only if the API says when.
+- `cache_info()` reports `enabled`, `n_entries`, and `size_mb`, and works when
+  the cache is off.
+
+## Caching
+
+- V5 queries are now cached for fixed past versions: a `snapshot_date`, or a
+  `report_time` range that ends, at least two days ago. Latest snapshots,
+  open-ended archives, and calls with `limit` are not cached.
+- The cache stores unparsed responses and includes the epidatr version in the
+  key, so calls with `fields` can now be cached. Existing entries are ignored
+  and re-fetched.
+- `set_cache()` rejects a max age or size that isn't positive (#396), turns the
+  cache off when it can't use the directory, and no longer prompts in
+  non-interactive sessions (#401).
+- The `cache_recent_data` warning now fires (#385). `refresh_cache = TRUE`, a
+  non-default `reference_week_day`, and `return_empty = TRUE` no longer write
+  wrong cache entries (#388).
+
+## Errors and warnings
+
+- Argument errors are classed `cli` errors, such as `epidatr__invalid_timeset`
+  and `epidatr__exclusive_args`, instead of plain `stop()` calls (#206, #222).
+- Malformed or non-JSON responses raise `epidatr__malformed_envelope` or
+  `epidatr__unparseable_response` (#389, #390).
+- Classic endpoints warn when a response lacks a column they promise
+  (`epidatr__dropped_meta_fields`, #391).
+- Unknown categorical values warn and become extra factor levels instead of
+  `NA` (#392).
+- `epidata_aux()` warns when rows have no matching aux row.
+- A 429 on a request without an API key points to `?save_api_key` (#294), and
+  `print.epidata_call()` redacts the auth key (#386).
 
 ## Patches
 
-- `epidata_snapshot()`, `epidata_archive()`, `epidata()` and `epidata_aux()`
-  now reject an epiweek that doesn't exist in a `reference_time` or
-  `report_time` filter (class `epidatr__invalid_epiweek`), and so does
-  `pub_covid_hosp_facility()` in `collection_weeks`, which it converts to
-  dates. Previously a week past the end of a year, such as `202453` (2024 has
-  52 epiweeks), silently became the first week of the next year, and week `00`
-  or `54` gave an internal error (#475).
-- An epiweek `reference_time` filter in `epidata_snapshot()`,
-  `epidata_archive()`, or `epidata_aux()`, and an epiweek `report_time` filter,
-  now covers whole weeks, Sunday to Saturday. Previously a range such as `epirange(202501, 202504)` ended on the
-  Sunday that starts its last week, so weekly data (dated by the week's
-  Saturday) lost the last week and archives lost reports made later in it, and a
-  single epiweek such as `202503` matched no weekly data at all.
-- `epidata_snapshot()` and `epidata_aux()` now error on a `snapshot_date` they
-  can't format (such as `"latest"` in `epidata_snapshot()`, or a timestamp
-  without a `Z`) instead of sending `snapshot_date=NA`.
-- Comma-joined `signals` and `geo_type` in `epidata_snapshot()` and
-  `epidata_archive()` now ignore empty items, such as from a trailing comma,
-  and error if no value is left.
-- A failed request no longer prints a stray "Timing stopped at" line.
-- A `set_cache()` call that can't use its directory now turns the cache off,
-  instead of leaving an earlier cache running while saying it couldn't set one.
-  A path that is a regular file is no longer accepted as a cache directory.
-- Requests no longer hang for up to two hours while the API is under
-  maintenance. The API asks clients to retry an hour later while a data table
-  is being rebuilt, and epidatr waited that long, twice, before giving up. Now
-  a request asked to wait longer than the new `epidatr.max_retry_wait` option
-  (default 60 seconds) fails right away with the API's message, and HTTP
-  errors say when the server suggests retrying. Shorter waits are still
-  honoured, and 500, 502, 503 and 504 errors are still retried. A 429 (rate
-  limit) is retried only if the API says when to come back, since the anonymous
-  rate limits are per minute or per hour and every retry counts against them.
-- Caching fixes:
-  - `set_cache()` now rejects a max age or size that isn't a positive number.
-    Previously `EPIDATR_CACHE_MAX_AGE_DAYS=3/24` became `NA` and made every
-    cached fetch fail (#396). An invalid setting at load time turns the cache
-    off with a message rather than stopping the package from loading.
-  - Loading the package with `EPIDATR_USE_CACHE=TRUE` creates a missing cache
-    directory instead of prompting, and `set_cache()` no longer prompts in
-    non-interactive sessions. When the cache can't be set, the message now says
-    so instead of claiming the cache is in use (#401).
-  - The warning about caching recent data versions (class `cache_recent_data`)
-    can now fire; it previously never did (#385).
-  - `refresh_cache = TRUE` no longer writes entries that a default fetch would
-    read back with different parsing, and a non-default `reference_week_day`
-    gets its own cache entry. An API error response that `return_empty = TRUE`
-    turned into an empty result is no longer cached, so a later default call
-    still raises the error (#388).
-- `fetch_args_list(disable_data_frame_parsing = TRUE)` now actually disables
-  data frame parsing again.
-- `report_time` values the API returns as a bare date (`YYYY-MM-DD`) are now
-  parsed as a `Date` instead of `NA`. UTC timestamps are still parsed as
-  `POSIXct`.
-- `epidata_snapshot()`, `epidata_archive()`, and `epidata()` now trim
-  whitespace around comma-joined `signals` and `geo_type` values, so
-  `"sig1, sig2"` works the same as `"sig1,sig2"` (#407).
+- Epiweek `reference_time` and `report_time` filters cover whole weeks, Sunday
+  to Saturday. Ranges used to drop their last week.
+- The 414 (URI too long) fallback to POST works (#393).
+- `issues = NULL` together with `lag`, or the reverse, no longer errors (#398).
+- `epidata_aux(snapshot_date = "latest")` uses today's UTC date.
+- `report_time` values the API returns as a bare date parse as `Date` instead of
+  `NA`.
+- Comma-joined `signals` and `geo_type` ignore surrounding whitespace and empty
+  items (#407).
+- `fetch_args_list(disable_data_frame_parsing = TRUE)` works again.
+- Failed requests no longer print a stray "Timing stopped at" line.
+
+## Documentation
+
+- Vignettes: fixed the reporting-lag example, the `pub_dengue_nowcast()` dates,
+  and the revision-history plot, and re-rendered all of them.
+- `?timeset` has examples and no longer claims a list of ranges works (#203,
+  #399).
+- `?set_cache` has a table of cache environment variables and names them
+  correctly (#198, #394).
+- Each endpoint's `@return` says what a row represents (#204), and the reference
+  page describes its groups in more detail (#238).
+- `fill_method` values are documented as `"source"`, `"ave"`, and `"zero"`.
+- The `?epidata_call` example no longer makes a live request (#406), and help
+  pages no longer show "See also" twice.
 
 # epidatr 1.4.0
 

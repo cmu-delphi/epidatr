@@ -34,3 +34,4 @@
 ^\.claude$
 ^\.renvignore$
 ^air\.toml$
+^tmp$
