@@ -68,7 +68,8 @@
 </ul></div>
 <div class="section level3">
 <h3 id="new-features-1-5-0">New features<a class="anchor" aria-label="anchor" href="#new-features-1-5-0"></a></h3>
-<ul><li>
+<ul><li>New <code><a href="../reference/nowcast_queries.html">epidata_nowcast_snapshot()</a></code>, <code><a href="../reference/nowcast_queries.html">epidata_nowcast_archive()</a></code>, <code><a href="../reference/epidata_nowcast_meta.html">epidata_nowcast_meta()</a></code>, and <code><a href="../reference/epidata_nowcast_meta.html">epidata_nowcast_runs()</a></code> fetch Delphi’s nowcasts and their model registry from the V5 <code>nowcast/</code> endpoints.</li>
+<li>
 <code><a href="../reference/fetch_args_list.html">fetch_args_list()</a></code> gains <code>access_key</code> (or the <code>DELPHI_EPIDATA_ACCESS_KEY</code> environment variable) for restricted sources in the V5 endpoints (<a href="https://github.com/cmu-delphi/epidatr/issues/477" class="external-link">#477</a>).</li>
 <li>
 <code><a href="../reference/cast_api_queries.html">epidata_snapshot()</a></code>, <code><a href="../reference/cast_api_queries.html">epidata_archive()</a></code>, and <code><a href="../reference/cast_api_queries.html">epidata()</a></code> filter <code>geo_values</code> and <code>reference_time</code> on the server (cmu-delphi/cast-api#110).</li>
@@ -78,7 +79,7 @@
 </ul></div>
 <div class="section level3">
 <h3 id="caching-1-5-0">Caching<a class="anchor" aria-label="anchor" href="#caching-1-5-0"></a></h3>
-<ul><li>V5 queries are now cached for fixed past versions: a <code>snapshot_date</code>, or a <code>report_time</code> range that ends, at least two days ago. Latest snapshots, open-ended archives, and calls with <code>limit</code> are not cached.</li>
+<ul><li>V5 queries are now cached for fixed past versions: a <code>snapshot_date</code>, or a <code>report_time</code> range that ends, at least two days ago. Latest snapshots, open-ended archives, calls with <code>limit</code>, and nowcast calls for the <code>"recommended"</code> artifact are not cached.</li>
 <li>The cache stores unparsed responses and includes the epidatr version in the key, so calls with <code>fields</code> can now be cached. Existing entries are ignored and re-fetched.</li>
 <li>
 <code><a href="../reference/set_cache.html">set_cache()</a></code> rejects a max age or size that isn’t positive (<a href="https://github.com/cmu-delphi/epidatr/issues/396" class="external-link">#396</a>), turns the cache off when it can’t use the directory, and no longer prompts in non-interactive sessions (<a href="https://github.com/cmu-delphi/epidatr/issues/401" class="external-link">#401</a>).</li>
@@ -104,6 +105,7 @@
 <code>epidata_aux(snapshot_date = "latest")</code> uses today’s UTC date.</li>
 <li>
 <code>report_time</code> values the API returns as a bare date parse as <code>Date</code> instead of <code>NA</code>.</li>
+<li>V5 timestamps with fractional seconds or a <code>+00</code> offset parse as <code>POSIXct</code> instead of being cut to a <code>Date</code>.</li>
 <li>Comma-joined <code>signals</code> and <code>geo_type</code> ignore surrounding whitespace and empty items (<a href="https://github.com/cmu-delphi/epidatr/issues/407" class="external-link">#407</a>).</li>
 <li>
 <code>fetch_args_list(disable_data_frame_parsing = TRUE)</code> works again.</li>

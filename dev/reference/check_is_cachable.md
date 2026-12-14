@@ -48,4 +48,5 @@ ago (UTC):
   or `"<date"` (not `">date"`, `"*"`, or omitted, which are open-ended)
 
 V5 calls with a row `limit` are never cached, since the rows returned
-are not stable.
+are not stable. Nowcast calls with `artifact_id = "recommended"` are
+never cached either, since the recommended artifact can change.

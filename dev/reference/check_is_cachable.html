@@ -75,7 +75,8 @@ so later reports can't change the result.</p>
 <code><a href="epirange.html">epirange()</a></code> or <code>"&lt;date"</code> (not <code>"&gt;date"</code>, <code>"*"</code>, or omitted, which are
 open-ended)</p></li>
 </ul><p>V5 calls with a row <code>limit</code> are never cached, since the rows returned are
-not stable.</p>
+not stable. Nowcast calls with <code>artifact_id = "recommended"</code> are never
+cached either, since the recommended artifact can change.</p>
     </div>
 
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>

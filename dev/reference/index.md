@@ -15,6 +15,18 @@ for how to update covidcast queries.
 - [`epidata_aux()`](https://cmu-delphi.github.io/epidatr/dev/reference/epidata_aux.md)
   : Fetch V5 auxiliary data
 
+## Query nowcasts (v5)
+
+Delphi’s nowcasts of signals that are still being revised, and the model
+registry behind them.
+
+- [`epidata_nowcast_snapshot()`](https://cmu-delphi.github.io/epidatr/dev/reference/nowcast_queries.md)
+  [`epidata_nowcast_archive()`](https://cmu-delphi.github.io/epidatr/dev/reference/nowcast_queries.md)
+  : Nowcast snapshot and archive queries
+- [`epidata_nowcast_meta()`](https://cmu-delphi.github.io/epidatr/dev/reference/epidata_nowcast_meta.md)
+  [`epidata_nowcast_runs()`](https://cmu-delphi.github.io/epidatr/dev/reference/epidata_nowcast_meta.md)
+  : Nowcast model registry
+
 ## Query the covidcast endpoint (v4)
 
 The previous main endpoint, frozen since September 22, 2026. It still

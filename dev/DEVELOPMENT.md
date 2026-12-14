@@ -10,6 +10,9 @@ not install them:
   `uv tool install rust-just` gets a current release.
 - [air](https://posit-dev.github.io/air/), the formatter behind
   `just format`.
+- [pre-commit](https://pre-commit.com), which runs `just lint` before
+  each commit that changes R code. CI does not lint, so install the hook
+  once per clone with `pre-commit install`.
 
 ``` r
 

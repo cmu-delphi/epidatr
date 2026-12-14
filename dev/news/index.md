@@ -51,6 +51,14 @@ explanation now raise an error.
 
 ### New features
 
+- New
+  [`epidata_nowcast_snapshot()`](https://cmu-delphi.github.io/epidatr/dev/reference/nowcast_queries.md),
+  [`epidata_nowcast_archive()`](https://cmu-delphi.github.io/epidatr/dev/reference/nowcast_queries.md),
+  [`epidata_nowcast_meta()`](https://cmu-delphi.github.io/epidatr/dev/reference/epidata_nowcast_meta.md),
+  and
+  [`epidata_nowcast_runs()`](https://cmu-delphi.github.io/epidatr/dev/reference/epidata_nowcast_meta.md)
+  fetch Delphi’s nowcasts and their model registry from the V5
+  `nowcast/` endpoints.
 - [`fetch_args_list()`](https://cmu-delphi.github.io/epidatr/dev/reference/fetch_args_list.md)
   gains `access_key` (or the `DELPHI_EPIDATA_ACCESS_KEY` environment
   variable) for restricted sources in the V5 endpoints
@@ -73,7 +81,8 @@ explanation now raise an error.
 
 - V5 queries are now cached for fixed past versions: a `snapshot_date`,
   or a `report_time` range that ends, at least two days ago. Latest
-  snapshots, open-ended archives, and calls with `limit` are not cached.
+  snapshots, open-ended archives, calls with `limit`, and nowcast calls
+  for the `"recommended"` artifact are not cached.
 - The cache stores unparsed responses and includes the epidatr version
   in the key, so calls with `fields` can now be cached. Existing entries
   are ignored and re-fetched.
@@ -124,6 +133,8 @@ explanation now raise an error.
 - `epidata_aux(snapshot_date = "latest")` uses today’s UTC date.
 - `report_time` values the API returns as a bare date parse as `Date`
   instead of `NA`.
+- V5 timestamps with fractional seconds or a `+00` offset parse as
+  `POSIXct` instead of being cut to a `Date`.
 - Comma-joined `signals` and `geo_type` ignore surrounding whitespace
   and empty items
   ([\#407](https://github.com/cmu-delphi/epidatr/issues/407)).
