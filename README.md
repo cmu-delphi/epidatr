@@ -148,12 +148,11 @@ keep in mind:
   functions (`epidata_snapshot()`, `epidata_archive()`, and
   `epidata_meta()`).
 
-## Get updates
+## Get help and updates
 
-**You should consider subscribing to the [API mailing
-list](https://lists.andrew.cmu.edu/mailman/listinfo/delphi-covidcast-api)**
-to be notified of package updates, new data sources, corrections, and
-more.
+For questions, bug reports, data source suggestions, API key requests, or to
+join the mailing list, see the [Delphi contact
+page](https://delphi.cmu.edu/contact/).
 
 ## Usage terms and citation
 

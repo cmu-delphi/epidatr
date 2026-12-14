@@ -3,7 +3,3 @@
 
 # Rejects urlchecker requests with 400; curl and browsers get 200.
 https://www.meta.com/about/*
-
-# Server doesn't send its intermediate cert, so clients without it already
-# cached (e.g. curl without AIA fetching) fail the chain; browsers work.
-https://lists.andrew.cmu.edu/*
