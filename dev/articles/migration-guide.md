@@ -469,11 +469,10 @@ All ongoing datasets are now on the V5 API. If
 [`epidata_meta()`](https://cmu-delphi.github.io/epidatr/dev/reference/epidata_meta.md)
 does not recognize a source name, check the [V5 signals
 documentation](https://cmu-delphi.github.io/delphi-epidata/api/v5_signals.html)
-for its current name, or the [API mailing
-list](https://lists.andrew.cmu.edu/mailman/listinfo/delphi-covidcast-api)
-for announcements. A handful of legacy `{pub/pvt}_*` endpoints cover
-data sources that stopped updating before the transition. Those are
-listed below.
+for its current name, or [contact
+Delphi](https://delphi.cmu.edu/contact/) if it is not listed there. A
+handful of legacy `{pub/pvt}_*` endpoints cover data sources that
+stopped updating before the transition. Those are listed below.
 
 ## Endpoints kept for historical reference
 

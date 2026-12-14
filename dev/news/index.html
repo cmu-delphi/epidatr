@@ -7,7 +7,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">epidatr</a>
 
-    <small class="nav-text text-danger me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="In-development version">1.4.26</small>
+    <small class="nav-text text-danger me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="In-development version">1.5.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -46,89 +46,80 @@
     </div>
 
     <div class="section level2">
-<h2 class="pkg-version" data-toc-text="development version" id="epidatr-development-version">epidatr (development version)<a class="anchor" aria-label="anchor" href="#epidatr-development-version"></a></h2>
+<h2 class="pkg-version" data-toc-text="1.5.0" id="epidatr-150">epidatr 1.5.0<a class="anchor" aria-label="anchor" href="#epidatr-150"></a></h2>
 <div class="section level3">
-<h3 id="changes-development-version">Changes<a class="anchor" aria-label="anchor" href="#changes-development-version"></a></h3>
-<ul><li>The minimum supported R version is now 4.1.0, matching the requirements of our dependencies (e.g. httr2, glue, purrr, readr).</li>
+<h3 id="breaking-changes-1-5-0">Breaking changes<a class="anchor" aria-label="anchor" href="#breaking-changes-1-5-0"></a></h3>
+<p>Several inputs that used to return empty or wrong results without explanation now raise an error.</p>
+<ul><li>R &gt;= 4.1.0 and httr2 &gt;= 1.2.0 are now required.</li>
 <li>
-<code><a href="../reference/cast_api_queries.html">epidata_snapshot()</a></code>, <code><a href="../reference/cast_api_queries.html">epidata_archive()</a></code>, and <code><a href="../reference/cast_api_queries.html">epidata()</a></code> now filter <code>geo_values</code> and <code>reference_time</code> server-side via the cast-API <code>geo_value</code> and <code>reference_times</code> parameters (cmu-delphi/cast-api#110).</li>
+<code>fetch_args_list(return_empty = TRUE)</code> now errors on truncated responses and generic API errors instead of returning (and caching) partial data (<a href="https://github.com/cmu-delphi/epidatr/issues/384" class="external-link">#384</a>).</li>
 <li>
-<code><a href="../reference/epidata_aux.html">epidata_aux()</a></code> now warns when some rows have no matching aux row (their aux columns are <code>NA</code>), and hints that <code>limit</code> also caps the aux request.</li>
+<code><a href="../reference/cast_api_queries.html">epidata_snapshot()</a></code> and <code><a href="../reference/cast_api_queries.html">epidata_archive()</a></code> error on a <code>reference_time</code> or <code>report_time</code> filter with more than 128 terms. Use one <code><a href="../reference/epirange.html">epirange()</a></code> and filter locally (<a href="https://github.com/cmu-delphi/epidatr/issues/291" class="external-link">#291</a>).</li>
+<li>V5 time filters and <code><a href="../reference/pub_covid_hosp_facility.html">pub_covid_hosp_facility()</a></code> reject epiweeks that don’t exist, such as <code>202453</code>, which used to roll over into the next year (<a href="https://github.com/cmu-delphi/epidatr/issues/475" class="external-link">#475</a>).</li>
 <li>
-<code><a href="../reference/cast_api_queries.html">epidata_snapshot()</a></code>, <code><a href="../reference/cast_api_queries.html">epidata_archive()</a></code>, and <code><a href="../reference/epidata_aux.html">epidata_aux()</a></code> results are now cached (when the cache is enabled) for fixed past versions: a <code>snapshot_date</code> at least two days ago (UTC), or a <code>report_time</code> range or <code>"&lt;date"</code> whose end is at least two days ago. “Latest” snapshots, open-ended archives (including a <code>report_time</code> vector with any open-ended condition), and calls with a row <code>limit</code> are not cached. Previously no V5 query was ever cached.</li>
+<code><a href="../reference/cast_api_queries.html">epidata_snapshot()</a></code> and <code><a href="../reference/epidata_aux.html">epidata_aux()</a></code> error on a <code>snapshot_date</code> they can’t format, instead of sending <code>snapshot_date=NA</code>.</li>
+<li>Timesets error when they mix day and week values (<a href="https://github.com/cmu-delphi/epidatr/issues/400" class="external-link">#400</a>), and week-only parameters such as <code>epiweeks</code> in <code><a href="../reference/pub_flusurv.html">pub_flusurv()</a></code> error on dates (<a href="https://github.com/cmu-delphi/epidatr/issues/278" class="external-link">#278</a>).</li>
 <li>
-<code>epidata_aux(snapshot_date = "latest")</code> now uses today’s UTC date, so it no longer misses releases made after midnight UTC in time zones behind UTC.</li>
-<li>The cache now stores the unparsed API response and parses it on every read, so <code>reference_week_day</code> and <code>disable_date_parsing</code> no longer need to be part of the cache key and calls with <code>fields</code> can now be cached. Existing cache entries are ignored and re-fetched.</li>
-<li>The epidatr version is now part of the cache key, so cache entries written by a different epidatr version are never read back.</li>
-<li>A rate limit error (HTTP 429) on a request made without an API key now points to <code><a href="../reference/get_api_key.html">?save_api_key</a></code> for registering one (<a href="https://github.com/cmu-delphi/epidatr/issues/294" class="external-link">#294</a>).</li>
+<code><a href="../reference/pub_covidcast.html">pub_covidcast()</a></code>, <code><a href="../reference/pvt_twitter.html">pvt_twitter()</a></code>, and <code><a href="../reference/pub_wiki.html">pub_wiki()</a></code> error when time values don’t match <code>time_type</code> (<a href="https://github.com/cmu-delphi/epidatr/issues/286" class="external-link">#286</a>, <a href="https://github.com/cmu-delphi/epidatr/issues/400" class="external-link">#400</a>).</li>
 <li>
-<code>print.epidata_call()</code> now shows <code>auth=&lt;redacted&gt;</code> instead of the restricted endpoint key (<a href="https://github.com/cmu-delphi/epidatr/issues/386" class="external-link">#386</a>).</li>
+<code><a href="../reference/pub_paho_dengue.html">pub_paho_dengue()</a></code> errors when given both <code>issues</code> and <code>lag</code> (<a href="https://github.com/cmu-delphi/epidatr/issues/397" class="external-link">#397</a>).</li>
 <li>
-<code>fetch_args_list(return_empty = TRUE)</code> no longer turns truncated responses and generic API errors into a warning that returned (and cached) partial data. They now always raise an error (<a href="https://github.com/cmu-delphi/epidatr/issues/384" class="external-link">#384</a>).</li>
-<li>
-<code><a href="../reference/cast_api_queries.html">epidata_snapshot()</a></code> and <code><a href="../reference/cast_api_queries.html">epidata_archive()</a></code> now error when a <code>reference_time</code> or <code>report_time</code> filter has more than 128 distinct terms. Use one <code><a href="../reference/epirange.html">epirange()</a></code> and filter the result locally (<a href="https://github.com/cmu-delphi/epidatr/issues/291" class="external-link">#291</a>).</li>
-<li>
-<code><a href="../reference/pub_covidcast.html">pub_covidcast()</a></code> now errors when <code>time_values</code> or <code>issues</code> don’t match <code>time_type</code> (e.g. <code>YYYYMMDD</code> dates with <code>time_type = "week"</code>), which used to return no data without explanation (<a href="https://github.com/cmu-delphi/epidatr/issues/286" class="external-link">#286</a>).</li>
-<li>
-<code><a href="../reference/fetch_args_list.html">fetch_args_list()</a></code> now rejects a <code>reference_week_day</code> that isn’t an integer from 1 to 7.</li>
-<li>
-<code><a href="../reference/cache_info.html">cache_info()</a></code> now also reports <code>enabled</code>, <code>n_entries</code> and <code>size_mb</code>, works when the cache is off (inspecting the default directory), and prints a hint about <code><a href="../reference/clear_cache.html">clear_cache()</a></code>.</li>
-<li>
-<code><a href="../reference/pub_paho_dengue.html">pub_paho_dengue()</a></code> now errors when both <code>issues</code> and <code>lag</code> are given, like the other endpoints that take both (<a href="https://github.com/cmu-delphi/epidatr/issues/397" class="external-link">#397</a>).</li>
-<li>
-<code><a href="../reference/pub_ecdc_ili.html">pub_ecdc_ili()</a></code>, <code><a href="../reference/pub_flusurv.html">pub_flusurv()</a></code>, <code><a href="../reference/pub_fluview_clinical.html">pub_fluview_clinical()</a></code>, and <code><a href="../reference/pub_kcdc_ili.html">pub_kcdc_ili()</a></code> no longer error on an explicit <code>issues = NULL</code> together with <code>lag</code> (or vice versa); <code>NULL</code> now means “not requested” everywhere (<a href="https://github.com/cmu-delphi/epidatr/issues/398" class="external-link">#398</a>).</li>
-<li>Timeset arguments now error when a vector mixes day (<code>YYYYMMDD</code>) and week (<code>YYYYWW</code>) values, and <code><a href="../reference/pvt_twitter.html">pvt_twitter()</a></code> and <code><a href="../reference/pub_wiki.html">pub_wiki()</a></code> error when <code>time_values</code> doesn’t match <code>time_type</code> (<a href="https://github.com/cmu-delphi/epidatr/issues/400" class="external-link">#400</a>).</li>
-<li>The 414 (URI too long) fallback to POST now works: it strips the query from the URL and sends the parameters in the form body only (<a href="https://github.com/cmu-delphi/epidatr/issues/393" class="external-link">#393</a>).</li>
-<li>Unknown values in categorical fields now warn (class <code>epidatr__unknown_category</code>) and are kept as extra factor levels instead of silently becoming <code>NA</code> (<a href="https://github.com/cmu-delphi/epidatr/issues/392" class="external-link">#392</a>).</li>
-<li>A 200 response with a missing or non-scalar <code>result</code> or <code>message</code>, or with <code>result</code> 1 or 2 but no <code>epidata</code>, now raises <code>epidatr__malformed_envelope</code>; a non-JSON body raises <code>epidatr__unparseable_response</code> with the request URL (<a href="https://github.com/cmu-delphi/epidatr/issues/389" class="external-link">#389</a>, <a href="https://github.com/cmu-delphi/epidatr/issues/390" class="external-link">#390</a>).</li>
-<li>Classic (V4) endpoints now warn (class <code>epidatr__dropped_meta_fields</code>) when the response lacks a column the endpoint promises. <code>fields</code> and <code>disable_missing_meta_warning</code> suppress it (<a href="https://github.com/cmu-delphi/epidatr/issues/391" class="external-link">#391</a>).</li>
-<li>Endpoints whose <code>epiweeks</code> or <code>issues</code> parameter only takes weeks (e.g. <code><a href="../reference/pub_flusurv.html">pub_flusurv()</a></code>, <code><a href="../reference/pub_fluview.html">pub_fluview()</a></code>) now error when given dates, instead of returning an empty result (<a href="https://github.com/cmu-delphi/epidatr/issues/278" class="external-link">#278</a>).</li>
-<li>The <code>issues</code>/<code>lag</code>/<code>as_of</code> exclusivity check is now shared by all endpoints, and its error has class <code>epidatr__exclusive_args</code> (<a href="https://github.com/cmu-delphi/epidatr/issues/222" class="external-link">#222</a>).</li>
-<li>Argument errors that were plain <code><a href="https://rdrr.io/r/base/stop.html" class="external-link">stop()</a></code> calls (timeset parsing, mismatched <code><a href="../reference/epirange.html">epirange()</a></code> ends, and others) are now <code>cli</code> errors with condition classes, e.g. <code>epidatr__invalid_timeset</code> and <code>epidatr__epirange_format_mismatch</code> (<a href="https://github.com/cmu-delphi/epidatr/issues/206" class="external-link">#206</a>).</li>
-<li>The cache now stores the unparsed API response and parses it on every read, so <code>reference_week_day</code> and <code>disable_date_parsing</code> no longer need to be part of the cache key and calls with <code>fields</code> can now be cached. Existing cache entries are ignored and re-fetched.</li>
-<li>Allow user to provide an access key to fetch restricted sources from the cast API (<a href="https://github.com/cmu-delphi/epidatr/issues/477" class="external-link">#477</a>).</li>
+<code><a href="../reference/fetch_args_list.html">fetch_args_list()</a></code> rejects a <code>reference_week_day</code> outside 1 to 7.</li>
 </ul></div>
 <div class="section level3">
-<h3 id="documentation-development-version">Documentation<a class="anchor" aria-label="anchor" href="#documentation-development-version"></a></h3>
+<h3 id="new-features-1-5-0">New features<a class="anchor" aria-label="anchor" href="#new-features-1-5-0"></a></h3>
 <ul><li>
-<code><a href="../reference/set_cache.html">?set_cache</a></code> now names the <code>EPIDATR_CACHE_DIR</code> environment variable and <code>cache_dir</code> argument correctly (<a href="https://github.com/cmu-delphi/epidatr/issues/394" class="external-link">#394</a>); the <code><a href="../reference/epidata_call.html">?epidata_call</a></code> example no longer makes a live request (<a href="https://github.com/cmu-delphi/epidatr/issues/406" class="external-link">#406</a>); help pages no longer show “See also” twice.</li>
+<code><a href="../reference/fetch_args_list.html">fetch_args_list()</a></code> gains <code>access_key</code> (or the <code>DELPHI_EPIDATA_ACCESS_KEY</code> environment variable) for restricted sources in the V5 endpoints (<a href="https://github.com/cmu-delphi/epidatr/issues/477" class="external-link">#477</a>).</li>
 <li>
-<code>fill_method</code> values are <code>"source"</code>, <code>"ave"</code>, and <code>"zero"</code> (previously documented as <code>"fill_ave"</code> and <code>"fill_zero"</code>).</li>
-<li>Vignettes: the reporting-lag example now converts <code>report_time</code> with <code><a href="https://rdrr.io/r/base/as.Date.html" class="external-link">as.Date()</a></code> before subtracting <code>reference_time</code> (since 1.4.0 the direct subtraction gave a meaningless value and lag filters returned no rows); metadata output is no longer truncated to 4 sources; the <code><a href="../reference/pub_dengue_nowcast.html">pub_dengue_nowcast()</a></code> example uses dates that have data; the revision-history plot now shows the full series as known on each release date (the archive only lists changed values); vignettes and README re-rendered with 1.4.x output, each vignette in a fresh R session.</li>
+<code><a href="../reference/cast_api_queries.html">epidata_snapshot()</a></code>, <code><a href="../reference/cast_api_queries.html">epidata_archive()</a></code>, and <code><a href="../reference/cast_api_queries.html">epidata()</a></code> filter <code>geo_values</code> and <code>reference_time</code> on the server (cmu-delphi/cast-api#110).</li>
+<li>New <code>epidatr.max_retry_wait</code> option (default 60 seconds). A request the API asks to retry later than this fails right away, instead of hanging for up to two hours during maintenance. A 429 is retried only if the API says when.</li>
 <li>
-<code><a href="../reference/timeset.html">?timeset</a></code> now has examples (<a href="https://github.com/cmu-delphi/epidatr/issues/203" class="external-link">#203</a>).</li>
-<li>
-<code><a href="../reference/set_cache.html">?set_cache</a></code> now has a table of the cache environment variables (<a href="https://github.com/cmu-delphi/epidatr/issues/198" class="external-link">#198</a>).</li>
-<li>Every endpoint’s <code>@return</code> now says what a row of the result represents (<a href="https://github.com/cmu-delphi/epidatr/issues/204" class="external-link">#204</a>).</li>
-<li>The reference page describes the configuration, caching and private-endpoint groups in more detail (<a href="https://github.com/cmu-delphi/epidatr/issues/238" class="external-link">#238</a>).</li>
-<li>
-<code><a href="../reference/timeset.html">?timeset</a></code> no longer says a list of ranges is accepted; the validator never accepted one (<a href="https://github.com/cmu-delphi/epidatr/issues/399" class="external-link">#399</a>).</li>
+<code><a href="../reference/cache_info.html">cache_info()</a></code> reports <code>enabled</code>, <code>n_entries</code>, and <code>size_mb</code>, and works when the cache is off.</li>
 </ul></div>
 <div class="section level3">
-<h3 id="patches-development-version">Patches<a class="anchor" aria-label="anchor" href="#patches-development-version"></a></h3>
-<ul><li>
-<code><a href="../reference/cast_api_queries.html">epidata_snapshot()</a></code>, <code><a href="../reference/cast_api_queries.html">epidata_archive()</a></code>, <code><a href="../reference/cast_api_queries.html">epidata()</a></code> and <code><a href="../reference/epidata_aux.html">epidata_aux()</a></code> now reject an epiweek that doesn’t exist in a <code>reference_time</code> or <code>report_time</code> filter (class <code>epidatr__invalid_epiweek</code>), and so does <code><a href="../reference/pub_covid_hosp_facility.html">pub_covid_hosp_facility()</a></code> in <code>collection_weeks</code>, which it converts to dates. Previously a week past the end of a year, such as <code>202453</code> (2024 has 52 epiweeks), silently became the first week of the next year, and week <code>00</code> or <code>54</code> gave an internal error (<a href="https://github.com/cmu-delphi/epidatr/issues/475" class="external-link">#475</a>).</li>
-<li>An epiweek <code>reference_time</code> filter in <code><a href="../reference/cast_api_queries.html">epidata_snapshot()</a></code>, <code><a href="../reference/cast_api_queries.html">epidata_archive()</a></code>, or <code><a href="../reference/epidata_aux.html">epidata_aux()</a></code>, and an epiweek <code>report_time</code> filter, now covers whole weeks, Sunday to Saturday. Previously a range such as <code>epirange(202501, 202504)</code> ended on the Sunday that starts its last week, so weekly data (dated by the week’s Saturday) lost the last week and archives lost reports made later in it, and a single epiweek such as <code>202503</code> matched no weekly data at all.</li>
+<h3 id="caching-1-5-0">Caching<a class="anchor" aria-label="anchor" href="#caching-1-5-0"></a></h3>
+<ul><li>V5 queries are now cached for fixed past versions: a <code>snapshot_date</code>, or a <code>report_time</code> range that ends, at least two days ago. Latest snapshots, open-ended archives, and calls with <code>limit</code> are not cached.</li>
+<li>The cache stores unparsed responses and includes the epidatr version in the key, so calls with <code>fields</code> can now be cached. Existing entries are ignored and re-fetched.</li>
 <li>
-<code><a href="../reference/cast_api_queries.html">epidata_snapshot()</a></code> and <code><a href="../reference/epidata_aux.html">epidata_aux()</a></code> now error on a <code>snapshot_date</code> they can’t format (such as <code>"latest"</code> in <code><a href="../reference/cast_api_queries.html">epidata_snapshot()</a></code>, or a timestamp without a <code>Z</code>) instead of sending <code>snapshot_date=NA</code>.</li>
-<li>Comma-joined <code>signals</code> and <code>geo_type</code> in <code><a href="../reference/cast_api_queries.html">epidata_snapshot()</a></code> and <code><a href="../reference/cast_api_queries.html">epidata_archive()</a></code> now ignore empty items, such as from a trailing comma, and error if no value is left.</li>
-<li>A failed request no longer prints a stray “Timing stopped at” line.</li>
-<li>A <code><a href="../reference/set_cache.html">set_cache()</a></code> call that can’t use its directory now turns the cache off, instead of leaving an earlier cache running while saying it couldn’t set one. A path that is a regular file is no longer accepted as a cache directory.</li>
-<li>Requests no longer hang for up to two hours while the API is under maintenance. The API asks clients to retry an hour later while a data table is being rebuilt, and epidatr waited that long, twice, before giving up. Now a request asked to wait longer than the new <code>epidatr.max_retry_wait</code> option (default 60 seconds) fails right away with the API’s message, and HTTP errors say when the server suggests retrying. Shorter waits are still honoured, and 500, 502, 503 and 504 errors are still retried. A 429 (rate limit) is retried only if the API says when to come back, since the anonymous rate limits are per minute or per hour and every retry counts against them.</li>
-<li>Caching fixes:
-<ul><li>
-<code><a href="../reference/set_cache.html">set_cache()</a></code> now rejects a max age or size that isn’t a positive number. Previously <code>EPIDATR_CACHE_MAX_AGE_DAYS=3/24</code> became <code>NA</code> and made every cached fetch fail (<a href="https://github.com/cmu-delphi/epidatr/issues/396" class="external-link">#396</a>). An invalid setting at load time turns the cache off with a message rather than stopping the package from loading.</li>
-<li>Loading the package with <code>EPIDATR_USE_CACHE=TRUE</code> creates a missing cache directory instead of prompting, and <code><a href="../reference/set_cache.html">set_cache()</a></code> no longer prompts in non-interactive sessions. When the cache can’t be set, the message now says so instead of claiming the cache is in use (<a href="https://github.com/cmu-delphi/epidatr/issues/401" class="external-link">#401</a>).</li>
-<li>The warning about caching recent data versions (class <code>cache_recent_data</code>) can now fire; it previously never did (<a href="https://github.com/cmu-delphi/epidatr/issues/385" class="external-link">#385</a>).</li>
+<code><a href="../reference/set_cache.html">set_cache()</a></code> rejects a max age or size that isn’t positive (<a href="https://github.com/cmu-delphi/epidatr/issues/396" class="external-link">#396</a>), turns the cache off when it can’t use the directory, and no longer prompts in non-interactive sessions (<a href="https://github.com/cmu-delphi/epidatr/issues/401" class="external-link">#401</a>).</li>
+<li>The <code>cache_recent_data</code> warning now fires (<a href="https://github.com/cmu-delphi/epidatr/issues/385" class="external-link">#385</a>). <code>refresh_cache = TRUE</code>, a non-default <code>reference_week_day</code>, and <code>return_empty = TRUE</code> no longer write wrong cache entries (<a href="https://github.com/cmu-delphi/epidatr/issues/388" class="external-link">#388</a>).</li>
+</ul></div>
+<div class="section level3">
+<h3 id="errors-and-warnings-1-5-0">Errors and warnings<a class="anchor" aria-label="anchor" href="#errors-and-warnings-1-5-0"></a></h3>
+<ul><li>Argument errors are classed <code>cli</code> errors, such as <code>epidatr__invalid_timeset</code> and <code>epidatr__exclusive_args</code>, instead of plain <code><a href="https://rdrr.io/r/base/stop.html" class="external-link">stop()</a></code> calls (<a href="https://github.com/cmu-delphi/epidatr/issues/206" class="external-link">#206</a>, <a href="https://github.com/cmu-delphi/epidatr/issues/222" class="external-link">#222</a>).</li>
+<li>Malformed or non-JSON responses raise <code>epidatr__malformed_envelope</code> or <code>epidatr__unparseable_response</code> (<a href="https://github.com/cmu-delphi/epidatr/issues/389" class="external-link">#389</a>, <a href="https://github.com/cmu-delphi/epidatr/issues/390" class="external-link">#390</a>).</li>
+<li>Classic endpoints warn when a response lacks a column they promise (<code>epidatr__dropped_meta_fields</code>, <a href="https://github.com/cmu-delphi/epidatr/issues/391" class="external-link">#391</a>).</li>
+<li>Unknown categorical values warn and become extra factor levels instead of <code>NA</code> (<a href="https://github.com/cmu-delphi/epidatr/issues/392" class="external-link">#392</a>).</li>
 <li>
-<code>refresh_cache = TRUE</code> no longer writes entries that a default fetch would read back with different parsing, and a non-default <code>reference_week_day</code> gets its own cache entry. An API error response that <code>return_empty = TRUE</code> turned into an empty result is no longer cached, so a later default call still raises the error (<a href="https://github.com/cmu-delphi/epidatr/issues/388" class="external-link">#388</a>).</li>
-</ul></li>
+<code><a href="../reference/epidata_aux.html">epidata_aux()</a></code> warns when rows have no matching aux row.</li>
+<li>A 429 on a request without an API key points to <code><a href="../reference/get_api_key.html">?save_api_key</a></code> (<a href="https://github.com/cmu-delphi/epidatr/issues/294" class="external-link">#294</a>), and <code>print.epidata_call()</code> redacts the auth key (<a href="https://github.com/cmu-delphi/epidatr/issues/386" class="external-link">#386</a>).</li>
+</ul></div>
+<div class="section level3">
+<h3 id="patches-1-5-0">Patches<a class="anchor" aria-label="anchor" href="#patches-1-5-0"></a></h3>
+<ul><li>Epiweek <code>reference_time</code> and <code>report_time</code> filters cover whole weeks, Sunday to Saturday. Ranges used to drop their last week.</li>
+<li>The 414 (URI too long) fallback to POST works (<a href="https://github.com/cmu-delphi/epidatr/issues/393" class="external-link">#393</a>).</li>
 <li>
-<code>fetch_args_list(disable_data_frame_parsing = TRUE)</code> now actually disables data frame parsing again.</li>
+<code>issues = NULL</code> together with <code>lag</code>, or the reverse, no longer errors (<a href="https://github.com/cmu-delphi/epidatr/issues/398" class="external-link">#398</a>).</li>
 <li>
-<code>report_time</code> values the API returns as a bare date (<code>YYYY-MM-DD</code>) are now parsed as a <code>Date</code> instead of <code>NA</code>. UTC timestamps are still parsed as <code>POSIXct</code>.</li>
+<code>epidata_aux(snapshot_date = "latest")</code> uses today’s UTC date.</li>
 <li>
-<code><a href="../reference/cast_api_queries.html">epidata_snapshot()</a></code>, <code><a href="../reference/cast_api_queries.html">epidata_archive()</a></code>, and <code><a href="../reference/cast_api_queries.html">epidata()</a></code> now trim whitespace around comma-joined <code>signals</code> and <code>geo_type</code> values, so <code>"sig1, sig2"</code> works the same as <code>"sig1,sig2"</code> (<a href="https://github.com/cmu-delphi/epidatr/issues/407" class="external-link">#407</a>).</li>
+<code>report_time</code> values the API returns as a bare date parse as <code>Date</code> instead of <code>NA</code>.</li>
+<li>Comma-joined <code>signals</code> and <code>geo_type</code> ignore surrounding whitespace and empty items (<a href="https://github.com/cmu-delphi/epidatr/issues/407" class="external-link">#407</a>).</li>
+<li>
+<code>fetch_args_list(disable_data_frame_parsing = TRUE)</code> works again.</li>
+<li>Failed requests no longer print a stray “Timing stopped at” line.</li>
+</ul></div>
+<div class="section level3">
+<h3 id="documentation-1-5-0">Documentation<a class="anchor" aria-label="anchor" href="#documentation-1-5-0"></a></h3>
+<ul><li>Vignettes: fixed the reporting-lag example, the <code><a href="../reference/pub_dengue_nowcast.html">pub_dengue_nowcast()</a></code> dates, and the revision-history plot, and re-rendered all of them.</li>
+<li>
+<code><a href="../reference/timeset.html">?timeset</a></code> has examples and no longer claims a list of ranges works (<a href="https://github.com/cmu-delphi/epidatr/issues/203" class="external-link">#203</a>, <a href="https://github.com/cmu-delphi/epidatr/issues/399" class="external-link">#399</a>).</li>
+<li>
+<code><a href="../reference/set_cache.html">?set_cache</a></code> has a table of cache environment variables and names them correctly (<a href="https://github.com/cmu-delphi/epidatr/issues/198" class="external-link">#198</a>, <a href="https://github.com/cmu-delphi/epidatr/issues/394" class="external-link">#394</a>).</li>
+<li>Each endpoint’s <code>@return</code> says what a row represents (<a href="https://github.com/cmu-delphi/epidatr/issues/204" class="external-link">#204</a>), and the reference page describes its groups in more detail (<a href="https://github.com/cmu-delphi/epidatr/issues/238" class="external-link">#238</a>).</li>
+<li>
+<code>fill_method</code> values are documented as <code>"source"</code>, <code>"ave"</code>, and <code>"zero"</code>.</li>
+<li>The <code><a href="../reference/epidata_call.html">?epidata_call</a></code> example no longer makes a live request (<a href="https://github.com/cmu-delphi/epidatr/issues/406" class="external-link">#406</a>), and help pages no longer show “See also” twice.</li>
 </ul></div>
 </div>
     <div class="section level2">
