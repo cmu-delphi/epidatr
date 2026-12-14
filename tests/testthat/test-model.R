@@ -169,6 +169,14 @@ test_that("parse_api_datetimetz parses cast-API UTC timestamp strings", {
   )
   # Missing values
   expect_equal(parse_api_datetimetz(NA), as.POSIXct(NA, tz = "UTC"))
+  # Fractional seconds and the Postgres text form
+  expected <- as.POSIXct("2025-10-16 13:45:00.5", tz = "UTC")
+  expect_equal(parse_api_datetimetz("2025-10-16T13:45:00.5Z"), expected)
+  expect_equal(parse_api_datetimetz("2025-10-16 13:45:00.5+00"), expected)
+  expect_equal(parse_api_datetimetz("2025-10-16 13:45:00.5+00:00"), expected)
+  # Bare dates and other offsets are not timestamps
+  expect_true(is.na(parse_api_datetimetz("2025-10-16")))
+  expect_true(is.na(parse_api_datetimetz("2025-10-16 13:45:00-05")))
 })
 
 test_that("parse_date_or_datetimetz picks the parser per response", {

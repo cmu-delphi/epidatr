@@ -76,6 +76,7 @@ Collate:
     'epidatacall.R'
     'epidatr-package.R'
     'model.R'
+    'nowcast.R'
     'request.R'
     'utils-pipe.R'
     'utils.R'

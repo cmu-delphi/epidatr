@@ -5,6 +5,8 @@ Two command-line tools are not R packages, so renv and `just install` do not ins
 - [just](https://just.systems) 1.48 or newer (the Justfile uses `set lazy`).
   Distribution packages are often older; `uv tool install rust-just` gets a current release.
 - [air](https://posit-dev.github.io/air/), the formatter behind `just format`.
+- [pre-commit](https://pre-commit.com), which runs `just lint` before each commit that changes R code.
+  CI does not lint, so install the hook once per clone with `pre-commit install`.
 
 ```r
 install.packages(c('pak', 'devtools', 'pkgdown', 'lintr')) # install dev dependencies

@@ -2,13 +2,13 @@
 % Please edit documentation in R/model.R
 \name{parse_api_datetimetz}
 \alias{parse_api_datetimetz}
-\title{Parses a cast-API UTC timestamp string (e.g. "2025-10-16T13:45:00Z") to a
-\code{POSIXct}}
+\title{Parses a cast-API UTC timestamp string to a \code{POSIXct}}
 \usage{
 parse_api_datetimetz(value)
 }
 \description{
-Parses a cast-API UTC timestamp string (e.g. "2025-10-16T13:45:00Z") to a
-\code{POSIXct}
+Accepts ISO 8601 (e.g. "2025-10-16T13:45:00Z") and the Postgres text form
+(e.g. "2025-10-16 13:45:00.123456+00"), with or without fractional seconds.
+Values with an offset other than UTC give \code{NA}.
 }
 \keyword{internal}
