@@ -15,42 +15,37 @@ nowcast_data_meta <- list(
   create_epidata_field_info("value", "float")
 )
 
-#' Format `artifact_id` for the nowcast routes.
-#'
-#' `"all"` and `""` both mean every artifact; the API spells that as `""`.
+#' Format `artifact_id` for the nowcast routes, as one comma-separated string.
 #' @keywords internal
 format_artifact_id <- function(artifact_id) {
   assert_character_param("artifact_id", artifact_id)
-  if (identical(artifact_id, "all") || identical(artifact_id, "")) {
-    return("")
-  }
   paste(split_comma_param("artifact_id", artifact_id), collapse = ",")
 }
 
-#' Key of the default artifacts that a nowcast call resolves against.
+#' Key of the recommended artifacts that a nowcast call resolves against.
 #'
-#' For `artifact_id = "recommended"` (or `"default"`), the API uses its current
-#' default artifacts, not the defaults as of the requested version. So a cached
-#' response is valid only while these defaults stay the same.
-#' @return A string, or `NULL` for calls that do not use the defaults.
+#' For `artifact_id = "recommended"`, the API uses its current recommended
+#' artifacts across all nowcasters, not the recommendations as of the requested
+#' version. So a cached response is valid only while these recommendations stay
+#' the same.
+#' @return A string, or `NULL` for calls that do not use the recommendations.
 #' @keywords internal
-nowcast_defaults_key <- function(epidata_call, fetch_args) {
+nowcast_recommended_key <- function(epidata_call, fetch_args) {
   url <- httr2::url_parse(epidata_call$request$url)
-  uses_defaults <- grepl("/nowcast/(snapshot|archive)/$", url$path) &&
-    isTRUE(url$query$artifact_id %in% c("recommended", "default"))
-  if (!uses_defaults) {
+  uses_recommended <- grepl("/nowcast/(snapshot|archive)/$", url$path) &&
+    identical(url$query$artifact_id, "recommended")
+  if (!uses_recommended) {
     return(NULL)
   }
-  defaults <- epidata_nowcast_meta(
+  recommended <- epidata_nowcast_meta(
     url$query$source,
     signals = url$query$signal,
-    artifact_id = "default",
     fetch_args = fetch_args_list(
       timeout_seconds = fetch_args$timeout_seconds,
       access_key = fetch_args$access_key
     )
   )
-  paste(sort(paste(defaults$signal, defaults$geo_type, defaults$artifact_id, sep = "|")), collapse = ",")
+  paste(sort(paste(recommended$signal, recommended$geo_type, recommended$artifact_id, sep = "|")), collapse = ",")
 }
 
 #' Shared request builder for the nowcast snapshot and archive routes.
@@ -124,9 +119,11 @@ nowcast_data_call <- function(
 #'   weeks to match the signal (e.g. `c(0, -1, -2)`). `NULL` (default) returns
 #'   all horizons.
 #' @param artifact_id character vector. Which nowcaster configurations to
-#'   return. `"recommended"` (default), or its alias `"default"`, returns the
-#'   default artifact of each signal and geo type. `"all"` (or `""`) returns
-#'   every artifact. Otherwise, one or more 16-character hex artifact IDs.
+#'   return. `"recommended"` (default) returns the recommended artifact of each
+#'   signal and geo type across all nowcasters. To use another nowcaster, look
+#'   up its artifact IDs with [epidata_nowcast_meta()]. `"all"` returns
+#'   every artifact. Otherwise, one or more 16-character hex artifact
+#'   IDs.
 #' @param columns character vector or `NULL`. Columns to return. `NULL`
 #'   (default) returns all columns.
 #' @return A [`tibble::tibble`] in long format, with columns `artifact_id`,
@@ -134,9 +131,9 @@ nowcast_data_call <- function(
 #'   `geo_value`, `signal`, `output_type`, `output_type_id`, and `value`.
 #'
 #' @section Caching:
-#' The API picks the `"recommended"` artifacts from its current defaults, not
-#' from the defaults as of the requested version.
-#' So a cached call with `artifact_id = "recommended"` stores the defaults it
+#' The API picks the `"recommended"` artifacts from its current
+#' recommendations, not from the recommendations as of the requested version.
+#' So a cached call with `artifact_id = "recommended"` stores the recommendations it
 #' used, and a later read makes one [epidata_nowcast_meta()] request to check
 #' that they are the same before it uses the cache.
 #'
@@ -224,19 +221,22 @@ epidata_nowcast_archive <- function(
 #'
 #' - `epidata_nowcast_meta` returns one row per artifact and recommendation of
 #'   it, aggregated over all its training runs. An artifact recommended for
-#'   two geo types has two rows.
+#'   two geo types has two rows. The API groups the artifacts by model
+#'   (nowcaster and `params`); this flattens them.
 #' - `epidata_nowcast_runs` returns one row per training run.
 #'
 #' @inheritParams nowcast_queries
-#' @param nowcaster string. Nowcaster name (e.g. `"autodelphirf"`).
-#'   `"recommended"` (default) does not filter on the nowcaster.
+#' @param nowcaster string. `"recommended"` (default) returns the recommended
+#'   artifact of each signal across all nowcasters, which the data functions
+#'   use; with it, `artifact_id` must stay `"recommended"`. A nowcaster name
+#'   (e.g. `"autodelphirf"`) returns only that nowcaster's artifacts, and
+#'   `"all"` returns the artifacts of every nowcaster.
 #' @param signals character vector or `NULL`. Signals to return. `NULL`
 #'   (default) returns all signals of the source.
 #' @param artifact_id character vector. `"recommended"` (default) returns the
-#'   recommended artifact of each nowcaster and signal. `"default"` returns
-#'   only the artifacts that the data functions use for `"recommended"`.
-#'   `"all"` (or `""`) returns every artifact. Otherwise, one or more
-#'   16-character hex artifact IDs.
+#'   recommended artifacts of the `nowcaster`: for a name or `"all"`, the
+#'   recommendation of each nowcaster. `"all"` returns every artifact.
+#'   Otherwise, one or more 16-character hex artifact IDs.
 #' @param ... Named filters on keys in the artifact `params`, such as
 #'   `training_days = c(189, 365)`. Each key accepts one or more values
 #'   (matched as OR).
@@ -247,14 +247,16 @@ epidata_nowcast_archive <- function(
 #' @inheritParams .epidatr_shared_params
 #' @return A [`tibble::tibble`]. For `epidata_nowcast_meta`, `geo_type` is the
 #'   geo type that a recommendation applies to (`NA` for all other geo types,
-#'   or for an artifact that is not recommended), `is_default` tells if the
-#'   data functions use it for `"recommended"`, and `params` is a list-column
-#'   of the nowcaster parameters of each artifact.
+#'   or for an artifact that is not recommended), `is_recommended` tells if it
+#'   is recommended across all nowcasters, which the data functions use for
+#'   `"recommended"`, and `params` is a list-column
+#'   of the nowcaster parameters of each artifact, which is the same for the
+#'   artifacts of one model.
 #' @seealso [nowcast_queries]
 #' @examples
 #' \dontrun{
 #' epidata_nowcast_meta("nhsn")
-#' epidata_nowcast_runs("nhsn", artifact_id = "all")
+#' epidata_nowcast_runs("nhsn", nowcaster = "all", artifact_id = "all")
 #' }
 #' @keywords endpoint
 #' @export
@@ -289,7 +291,7 @@ epidata_nowcast_meta <- function(
       create_epidata_field_info("latest_train_data", "date"),
       create_epidata_field_info("run_count", "int"),
       create_epidata_field_info("geo_type", "text"),
-      create_epidata_field_info("is_default", "bool")
+      create_epidata_field_info("is_recommended", "bool")
     ),
     api_version = "cast",
     response_format = "json"
@@ -298,6 +300,7 @@ epidata_nowcast_meta <- function(
   if (fetch_args$dry_run || fetch_args$disable_data_frame_parsing) {
     return(res)
   }
+  records <- nowcast_meta_records(res)
   # Simplifying would spread the nested `params` objects over many columns,
   # so build the scalar columns by hand and keep `params` as a list-column.
   scalar_names <- purrr::map_chr(call$meta, "name")
@@ -305,7 +308,7 @@ epidata_nowcast_meta <- function(
     rlang::set_names(scalar_names),
     function(name) {
       vapply(
-        res,
+        records,
         function(record) if (is.null(record[[name]])) NA_character_ else as.character(record[[name]]),
         character(1)
       )
@@ -318,8 +321,37 @@ epidata_nowcast_meta <- function(
     warn_missing_meta = FALSE
   ) %>%
     tibble::as_tibble()
-  df$params <- purrr::map(res, "params")
+  df$params <- purrr::map(records, "params")
   df
+}
+
+#' Flatten the `nowcast/metadata/` models to one record per artifact and
+#' recommendation of it.
+#'
+#' An artifact that is not recommended gives one record, with no `geo_type`
+#' and `is_recommended` false.
+#' @param models the parsed JSON list of models.
+#' @return A list of records.
+#' @keywords internal
+nowcast_meta_records <- function(models) {
+  not_recommended <- list(list(geo_type = NULL, is_recommended = FALSE))
+  records <- lapply(models, function(model) {
+    lapply(model$artifacts, function(artifact) {
+      recommendations <- if (length(artifact$recommendations) == 0) not_recommended else artifact$recommendations
+      lapply(recommendations, function(recommendation) {
+        c(
+          list(nowcaster = model$nowcaster, source = model$source),
+          artifact[setdiff(names(artifact), "recommendations")],
+          list(
+            geo_type = recommendation$geo_type,
+            is_recommended = recommendation$is_recommended,
+            params = model$params
+          )
+        )
+      })
+    })
+  })
+  unlist(unlist(records, recursive = FALSE), recursive = FALSE)
 }
 
 #' @rdname epidata_nowcast_meta

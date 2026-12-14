@@ -424,8 +424,8 @@ check_is_recent <- function(dates, max_age) {
 #'
 #' V5 calls with a row `limit` are never cached, since the rows returned are
 #' not stable. Nowcast calls with `artifact_id = "recommended"` are cached
-#' together with the default artifacts they used, and a read checks that the
-#' defaults are still the same (see [nowcast_defaults_key()]).
+#' together with the recommended artifacts they used, and a read checks that
+#' the recommendations are still the same (see [nowcast_recommended_key()]).
 #' @keywords internal
 check_is_cachable <- function(epidata_call, fetch_args) {
   params <- httr2::url_parse(epidata_call$request$url)$query

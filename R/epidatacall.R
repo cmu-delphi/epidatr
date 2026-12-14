@@ -361,20 +361,20 @@ fetch <- function(epidata_call, fetch_args = fetch_args_list()) {
   fetch_args_no_refresh$refresh_cache <- FALSE
   should_write_cache <- check_is_cachable(epidata_call, fetch_args_no_refresh)
 
-  defaults_key <- NULL
+  recommended_key <- NULL
   if (should_write_cache) {
     hashed <- openssl::md5(cache_key(epidata_call, fetch_args))
-    # Get the key before the data. If the defaults change in between, the stored
-    # key is old and the next read fetches again. In the other order, it would
-    # store old data under the new key.
-    defaults_key <- nowcast_defaults_key(epidata_call, fetch_args)
+    # Get the key before the data. If the recommendations change in between,
+    # the stored key is old and the next read fetches again. In the other order,
+    # it would store old data under the new key.
+    recommended_key <- nowcast_recommended_key(epidata_call, fetch_args)
   }
 
   if (is_cachable) {
     check_for_cache_warnings(epidata_call, fetch_args)
 
     cached <- cache_environ$epidatr_cache$get(hashed)
-    if (!is.key_missing(cached) && identical(cached[[4]], defaults_key)) {
+    if (!is.key_missing(cached) && identical(cached[[4]], recommended_key)) {
       return(parse_fetched(epidata_call, cached[[1]], fetch_args))
     }
   }
@@ -395,7 +395,7 @@ fetch <- function(epidata_call, fetch_args = fetch_args_list()) {
   # result (#388).
   empty_response <- fetch_args$return_empty && length(response_content) == 0
   if (should_write_cache && !empty_response) {
-    cache_environ$epidatr_cache$set(hashed, list(response_content, Sys.time(), runtime, defaults_key))
+    cache_environ$epidatr_cache$set(hashed, list(response_content, Sys.time(), runtime, recommended_key))
   }
 
   if (empty_response) {

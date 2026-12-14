@@ -432,6 +432,7 @@ endpoint_calls <- function(auth = "test-auth-key") {
       function(fa) {
         epidata_nowcast_runs(
           "nhsn",
+          nowcaster = "all",
           artifact_id = "cd8f21f0af76fe06",
           columns = c("run_id", "created_at"),
           fetch_args = fa

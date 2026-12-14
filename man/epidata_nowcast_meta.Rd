@@ -31,17 +31,19 @@ epidata_nowcast_runs(
 \code{training_days = c(189, 365)}. Each key accepts one or more values
 (matched as OR).}
 
-\item{nowcaster}{string. Nowcaster name (e.g. \code{"autodelphirf"}).
-\code{"recommended"} (default) does not filter on the nowcaster.}
+\item{nowcaster}{string. \code{"recommended"} (default) returns the recommended
+artifact of each signal across all nowcasters, which the data functions
+use; with it, \code{artifact_id} must stay \code{"recommended"}. A nowcaster name
+(e.g. \code{"autodelphirf"}) returns only that nowcaster's artifacts, and
+\code{"all"} returns the artifacts of every nowcaster.}
 
 \item{signals}{character vector or \code{NULL}. Signals to return. \code{NULL}
 (default) returns all signals of the source.}
 
 \item{artifact_id}{character vector. \code{"recommended"} (default) returns the
-recommended artifact of each nowcaster and signal. \code{"default"} returns
-only the artifacts that the data functions use for \code{"recommended"}.
-\code{"all"} (or \code{""}) returns every artifact. Otherwise, one or more
-16-character hex artifact IDs.}
+recommended artifacts of the \code{nowcaster}: for a name or \code{"all"}, the
+recommendation of each nowcaster. \code{"all"} returns every artifact.
+Otherwise, one or more 16-character hex artifact IDs.}
 
 \item{fetch_args}{\code{\link[=fetch_args_list]{fetch_args_list()}}. Additional arguments to pass
 to \code{fetch()}. See \code{fetch_args_list()} for details.}
@@ -54,9 +56,11 @@ to \code{fetch()}. See \code{fetch_args_list()} for details.}
 \value{
 A \code{\link[tibble:tibble]{tibble::tibble}}. For \code{epidata_nowcast_meta}, \code{geo_type} is the
 geo type that a recommendation applies to (\code{NA} for all other geo types,
-or for an artifact that is not recommended), \code{is_default} tells if the
-data functions use it for \code{"recommended"}, and \code{params} is a list-column
-of the nowcaster parameters of each artifact.
+or for an artifact that is not recommended), \code{is_recommended} tells if it
+is recommended across all nowcasters, which the data functions use for
+\code{"recommended"}, and \code{params} is a list-column
+of the nowcaster parameters of each artifact, which is the same for the
+artifacts of one model.
 }
 \description{
 Describe the nowcaster configurations ("artifacts") behind the nowcasts
@@ -64,14 +68,15 @@ returned by \code{\link[=epidata_nowcast_snapshot]{epidata_nowcast_snapshot()}} 
 \itemize{
 \item \code{epidata_nowcast_meta} returns one row per artifact and recommendation of
 it, aggregated over all its training runs. An artifact recommended for
-two geo types has two rows.
+two geo types has two rows. The API groups the artifacts by model
+(nowcaster and \code{params}); this flattens them.
 \item \code{epidata_nowcast_runs} returns one row per training run.
 }
 }
 \examples{
 \dontrun{
 epidata_nowcast_meta("nhsn")
-epidata_nowcast_runs("nhsn", artifact_id = "all")
+epidata_nowcast_runs("nhsn", nowcaster = "all", artifact_id = "all")
 }
 }
 \seealso{

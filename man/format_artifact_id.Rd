@@ -2,11 +2,11 @@
 % Please edit documentation in R/nowcast.R
 \name{format_artifact_id}
 \alias{format_artifact_id}
-\title{Format \code{artifact_id} for the nowcast routes.}
+\title{Format \code{artifact_id} for the nowcast routes, as one comma-separated string.}
 \usage{
 format_artifact_id(artifact_id)
 }
 \description{
-\code{"all"} and \code{""} both mean every artifact; the API spells that as \code{""}.
+Format \code{artifact_id} for the nowcast routes, as one comma-separated string.
 }
 \keyword{internal}
