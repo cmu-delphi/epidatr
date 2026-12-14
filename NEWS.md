@@ -24,6 +24,9 @@ now raise an error.
 
 ## New features
 
+- New `epidata_nowcast_snapshot()`, `epidata_nowcast_archive()`,
+  `epidata_nowcast_meta()`, and `epidata_nowcast_runs()` fetch Delphi's
+  nowcasts and their model registry from the V5 `nowcast/` endpoints.
 - `fetch_args_list()` gains `access_key` (or the `DELPHI_EPIDATA_ACCESS_KEY`
   environment variable) for restricted sources in the V5 endpoints (#477).
 - `epidata_snapshot()`, `epidata_archive()`, and `epidata()` filter `geo_values`
@@ -38,7 +41,8 @@ now raise an error.
 
 - V5 queries are now cached for fixed past versions: a `snapshot_date`, or a
   `report_time` range that ends, at least two days ago. Latest snapshots,
-  open-ended archives, and calls with `limit` are not cached.
+  open-ended archives, calls with `limit`, and nowcast calls for the
+  `"recommended"` artifact are not cached.
 - The cache stores unparsed responses and includes the epidatr version in the
   key, so calls with `fields` can now be cached. Existing entries are ignored
   and re-fetched.
@@ -72,6 +76,8 @@ now raise an error.
 - `epidata_aux(snapshot_date = "latest")` uses today's UTC date.
 - `report_time` values the API returns as a bare date parse as `Date` instead of
   `NA`.
+- V5 timestamps with fractional seconds or a `+00` offset parse as `POSIXct`
+  instead of being cut to a `Date`.
 - Comma-joined `signals` and `geo_type` ignore surrounding whitespace and empty
   items (#407).
 - `fetch_args_list(disable_data_frame_parsing = TRUE)` works again.
