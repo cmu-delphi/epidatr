@@ -41,8 +41,9 @@ now raise an error.
 
 - V5 queries are now cached for fixed past versions: a `snapshot_date`, or a
   `report_time` range that ends, at least two days ago. Latest snapshots,
-  open-ended archives, calls with `limit`, and nowcast calls for the
-  `"recommended"` artifact are not cached.
+  open-ended archives, and calls with `limit` are not cached. A cached nowcast
+  for the `"recommended"` artifact is used only while the API's default
+  artifacts stay the same, which costs one metadata request per read.
 - The cache stores unparsed responses and includes the epidatr version in the
   key, so calls with `fields` can now be cached. Existing entries are ignored
   and re-fetched.

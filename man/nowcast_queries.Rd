@@ -58,9 +58,9 @@ weeks to match the signal (e.g. \code{c(0, -1, -2)}). \code{NULL} (default) retu
 all horizons.}
 
 \item{artifact_id}{character vector. Which nowcaster configurations to
-return. \code{"recommended"} (default) returns the recommended artifact of each
-signal and geo type. \code{"all"} (or \code{""}) returns every artifact. Otherwise,
-one or more 16-character hex artifact IDs.}
+return. \code{"recommended"} (default), or its alias \code{"default"}, returns the
+default artifact of each signal and geo type. \code{"all"} (or \code{""}) returns
+every artifact. Otherwise, one or more 16-character hex artifact IDs.}
 
 \item{snapshot_date}{Date, \code{POSIXt}, UTC timestamp string (e.g.
 \code{"2025-10-16T13:45:00Z"}), or \code{NULL}. The snapshot returns the
@@ -106,8 +106,11 @@ Use \code{\link[=epidata_nowcast_meta]{epidata_nowcast_meta()}} to find the avai
 }
 \section{Caching}{
 
-A call with \code{artifact_id = "recommended"} is never cached, since the
-recommended artifact can change after the data is published.
+The API picks the \code{"recommended"} artifacts from its current defaults, not
+from the defaults as of the requested version.
+So a cached call with \code{artifact_id = "recommended"} stores the defaults it
+used, and a later read makes one \code{\link[=epidata_nowcast_meta]{epidata_nowcast_meta()}} request to check
+that they are the same before it uses the cache.
 }
 
 \examples{

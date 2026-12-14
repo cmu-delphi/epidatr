@@ -398,7 +398,7 @@ test_that("parse settings are applied to the cached response, not cached (#388)"
 
 test_that("cache keys carry a version prefix and include fields", {
   call <- covidcast_call_as_of("2022-01-01")
-  expect_match(cache_key(call, fetch_args_list()), "^epidatr[^:]+:v2:")
+  expect_match(cache_key(call, fetch_args_list()), "^epidatr[^:]+:v3:")
   expect_false(
     cache_key(call, fetch_args_list()) == cache_key(call, fetch_args_list(fields = "value"))
   )
