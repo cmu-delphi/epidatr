@@ -34,6 +34,7 @@ open-ended)
 }
 
 V5 calls with a row \code{limit} are never cached, since the rows returned are
-not stable.
+not stable. Nowcast calls with \code{artifact_id = "recommended"} are never
+cached either, since the recommended artifact can change.
 }
 \keyword{internal}

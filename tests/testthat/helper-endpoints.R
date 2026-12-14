@@ -392,6 +392,54 @@ endpoint_calls <- function(auth = "test-auth-key") {
       live = FALSE
     ),
     row(
+      "epidata_nowcast_snapshot",
+      function(fa) {
+        epidata_nowcast_snapshot(
+          source = "nhsn",
+          signals = "confirmed_admissions_flu_ew",
+          geo_type = "state",
+          geo_values = "pa",
+          horizon = c(0, -1),
+          snapshot_date = "2026-12-01",
+          fetch_args = fa
+        )
+      },
+      live = FALSE
+    ),
+    row(
+      "epidata_nowcast_archive",
+      function(fa) {
+        epidata_nowcast_archive(
+          source = "nhsn",
+          signals = "confirmed_admissions_flu_ew",
+          geo_values = "pa",
+          artifact_id = "all",
+          report_time = "<2026-12-01",
+          fetch_args = fa
+        )
+      },
+      live = FALSE
+    ),
+    row(
+      "epidata_nowcast_meta",
+      function(fa) {
+        epidata_nowcast_meta("nhsn", ref_lag = 28, fetch_args = fa)
+      },
+      live = FALSE
+    ),
+    row(
+      "epidata_nowcast_runs",
+      function(fa) {
+        epidata_nowcast_runs(
+          "nhsn",
+          artifact_id = "cd8f21f0af76fe06",
+          columns = c("run_id", "created_at"),
+          fetch_args = fa
+        )
+      },
+      live = FALSE
+    ),
+    row(
       "epidata dispatcher",
       function(fa) {
         epidata(

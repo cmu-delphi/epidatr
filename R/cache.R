@@ -423,7 +423,8 @@ check_is_recent <- function(dates, max_age) {
 #'   open-ended)
 #'
 #' V5 calls with a row `limit` are never cached, since the rows returned are
-#' not stable.
+#' not stable. Nowcast calls with `artifact_id = "recommended"` are never
+#' cached either, since the recommended artifact can change.
 #' @keywords internal
 check_is_cachable <- function(epidata_call, fetch_args) {
   params <- httr2::url_parse(epidata_call$request$url)$query
@@ -502,6 +503,11 @@ parse_version_token <- function(token) {
 check_is_cachable_v5 <- function(params) {
   # A limited query returns an unstable subset of rows.
   if (!is.null(params$limit) && !identical(params$limit, "-1")) {
+    return(FALSE)
+  }
+  # The API resolves "recommended" against the current registry, not as of the
+  # requested version, so the same URL can return a different artifact later.
+  if (identical(params$artifact_id, "recommended")) {
     return(FALSE)
   }
   if (!is.null(params$snapshot_date)) {

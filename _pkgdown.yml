@@ -37,6 +37,13 @@ reference:
       - epidata_meta
       - cast_api_queries
       - epidata_aux
+  - title: Query nowcasts (v5)
+    desc: >
+      Delphi's nowcasts of signals that are still being revised, and the
+      model registry behind them.
+  - contents:
+      - nowcast_queries
+      - epidata_nowcast_meta
   - title: Query the covidcast endpoint (v4)
     desc: >
       The previous main endpoint, frozen since September 22, 2026. It still
@@ -56,6 +63,8 @@ reference:
       - -epidata_meta
       - -cast_api_queries
       - -epidata_aux
+      - -nowcast_queries
+      - -epidata_nowcast_meta
       - -pub_covidcast
       - -pub_covidcast_meta
   - title: Make API requests
