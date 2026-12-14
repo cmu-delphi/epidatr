@@ -79,7 +79,7 @@
 </ul></div>
 <div class="section level3">
 <h3 id="caching-1-5-0">Caching<a class="anchor" aria-label="anchor" href="#caching-1-5-0"></a></h3>
-<ul><li>V5 queries are now cached for fixed past versions: a <code>snapshot_date</code>, or a <code>report_time</code> range that ends, at least two days ago. Latest snapshots, open-ended archives, calls with <code>limit</code>, and nowcast calls for the <code>"recommended"</code> artifact are not cached.</li>
+<ul><li>V5 queries are now cached for fixed past versions: a <code>snapshot_date</code>, or a <code>report_time</code> range that ends, at least two days ago. Latest snapshots, open-ended archives, and calls with <code>limit</code> are not cached. A cached nowcast for the <code>"recommended"</code> artifact is used only while the API’s default artifacts stay the same, which costs one metadata request per read.</li>
 <li>The cache stores unparsed responses and includes the epidatr version in the key, so calls with <code>fields</code> can now be cached. Existing entries are ignored and re-fetched.</li>
 <li>
 <code><a href="../reference/set_cache.html">set_cache()</a></code> rejects a max age or size that isn’t positive (<a href="https://github.com/cmu-delphi/epidatr/issues/396" class="external-link">#396</a>), turns the cache off when it can’t use the directory, and no longer prompts in non-interactive sessions (<a href="https://github.com/cmu-delphi/epidatr/issues/401" class="external-link">#401</a>).</li>

@@ -1,6 +1,7 @@
-# Format `artifact_id` for the nowcast routes.
+# Format `artifact_id` for the nowcast routes, as one comma-separated string.
 
-`"all"` and `""` both mean every artifact; the API spells that as `""`.
+Format `artifact_id` for the nowcast routes, as one comma-separated
+string.
 
 ## Usage
 

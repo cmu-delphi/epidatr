@@ -152,8 +152,10 @@ all horizons.</p></dd>
 <dt id="arg-artifact-id">artifact_id<a class="anchor" aria-label="anchor" href="#arg-artifact-id"></a></dt>
 <dd><p>character vector. Which nowcaster configurations to
 return. <code>"recommended"</code> (default) returns the recommended artifact of each
-signal and geo type. <code>"all"</code> (or <code>""</code>) returns every artifact. Otherwise,
-one or more 16-character hex artifact IDs.</p></dd>
+signal and geo type across all nowcasters. To use another nowcaster, look
+up its artifact IDs with <code><a href="epidata_nowcast_meta.html">epidata_nowcast_meta()</a></code>. <code>"all"</code> returns
+every artifact. Otherwise, one or more 16-character hex artifact
+IDs.</p></dd>
 
 
 <dt id="arg-snapshot-date">snapshot_date<a class="anchor" aria-label="anchor" href="#arg-snapshot-date"></a></dt>
@@ -196,8 +198,11 @@ parameter.</p></dd>
     <h2 id="caching">Caching<a class="anchor" aria-label="anchor" href="#caching"></a></h2>
 
 
-<p>A call with <code>artifact_id = "recommended"</code> is never cached, since the
-recommended artifact can change after the data is published.</p>
+<p>The API picks the <code>"recommended"</code> artifacts from its current
+recommendations, not from the recommendations as of the requested version.
+So a cached call with <code>artifact_id = "recommended"</code> stores the recommendations it
+used, and a later read makes one <code><a href="epidata_nowcast_meta.html">epidata_nowcast_meta()</a></code> request to check
+that they are the same before it uses the cache.</p>
     </div>
     <div class="section level2">
     <h2 id="see-also">See also<a class="anchor" aria-label="anchor" href="#see-also"></a></h2>

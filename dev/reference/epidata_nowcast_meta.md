@@ -6,8 +6,10 @@ returned by
 and
 [`epidata_nowcast_archive()`](https://cmu-delphi.github.io/epidatr/dev/reference/nowcast_queries.md).
 
-- `epidata_nowcast_meta` returns one row per artifact, aggregated over
-  all its training runs.
+- `epidata_nowcast_meta` returns one row per artifact and recommendation
+  of it, aggregated over all its training runs. An artifact recommended
+  for two geo types has two rows. The API groups the artifacts by model
+  (nowcaster and `params`); this flattens them.
 
 - `epidata_nowcast_runs` returns one row per training run.
 
@@ -48,8 +50,11 @@ epidata_nowcast_runs(
 
 - nowcaster:
 
-  string. Nowcaster name (e.g. `"autodelphirf"`). `"recommended"`
-  (default) does not filter on the nowcaster.
+  string. `"recommended"` (default) returns the recommended artifact of
+  each signal across all nowcasters, which the data functions use; with
+  it, `artifact_id` must stay `"recommended"`. A nowcaster name (e.g.
+  `"autodelphirf"`) returns only that nowcaster's artifacts, and `"all"`
+  returns the artifacts of every nowcaster.
 
 - signals:
 
@@ -59,8 +64,9 @@ epidata_nowcast_runs(
 - artifact_id:
 
   character vector. `"recommended"` (default) returns the recommended
-  artifact of each nowcaster and signal. `"all"` (or `""`) returns every
-  artifact. Otherwise, one or more 16-character hex artifact IDs.
+  artifacts of the `nowcaster`: for a name or `"all"`, the
+  recommendation of each nowcaster. `"all"` returns every artifact.
+  Otherwise, one or more 16-character hex artifact IDs.
 
 - fetch_args:
 
@@ -82,8 +88,13 @@ epidata_nowcast_runs(
 
 A
 [`tibble::tibble`](https://tibble.tidyverse.org/reference/tibble.html).
-For `epidata_nowcast_meta`, `params` is a list-column of the nowcaster
-parameters of each artifact.
+For `epidata_nowcast_meta`, `geo_type` is the geo type that a
+recommendation applies to (`NA` for all other geo types, or for an
+artifact that is not recommended), `is_recommended` tells if it is
+recommended across all nowcasters, which the data functions use for
+`"recommended"`, and `params` is a list-column of the nowcaster
+parameters of each artifact, which is the same for the artifacts of one
+model.
 
 ## See also
 
@@ -94,6 +105,6 @@ parameters of each artifact.
 ``` r
 if (FALSE) { # \dontrun{
 epidata_nowcast_meta("nhsn")
-epidata_nowcast_runs("nhsn", artifact_id = "all")
+epidata_nowcast_runs("nhsn", nowcaster = "all", artifact_id = "all")
 } # }
 ```

@@ -92,8 +92,11 @@ epidata_nowcast_archive(
 
   character vector. Which nowcaster configurations to return.
   `"recommended"` (default) returns the recommended artifact of each
-  signal and geo type. `"all"` (or `""`) returns every artifact.
-  Otherwise, one or more 16-character hex artifact IDs.
+  signal and geo type across all nowcasters. To use another nowcaster,
+  look up its artifact IDs with
+  [`epidata_nowcast_meta()`](https://cmu-delphi.github.io/epidatr/dev/reference/epidata_nowcast_meta.md).
+  `"all"` returns every artifact. Otherwise, one or more 16-character
+  hex artifact IDs.
 
 - snapshot_date:
 
@@ -140,8 +143,12 @@ in long format, with columns `artifact_id`, `nowcaster`, `report_time`,
 
 ## Caching
 
-A call with `artifact_id = "recommended"` is never cached, since the
-recommended artifact can change after the data is published.
+The API picks the `"recommended"` artifacts from its current
+recommendations, not from the recommendations as of the requested
+version. So a cached call with `artifact_id = "recommended"` stores the
+recommendations it used, and a later read makes one
+[`epidata_nowcast_meta()`](https://cmu-delphi.github.io/epidatr/dev/reference/epidata_nowcast_meta.md)
+request to check that they are the same before it uses the cache.
 
 ## See also
 

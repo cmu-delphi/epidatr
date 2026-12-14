@@ -49,4 +49,6 @@ ago (UTC):
 
 V5 calls with a row `limit` are never cached, since the rows returned
 are not stable. Nowcast calls with `artifact_id = "recommended"` are
-never cached either, since the recommended artifact can change.
+cached together with the recommended artifacts they used, and a read
+checks that the recommendations are still the same (see
+[`nowcast_recommended_key()`](https://cmu-delphi.github.io/epidatr/dev/reference/nowcast_recommended_key.md)).
