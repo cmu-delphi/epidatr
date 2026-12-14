@@ -17,6 +17,7 @@
 ^\.bumpversion\.cfg$
 ^\.editorconfig$
 ^\.lintr$
+^\.pre-commit-config\.yaml$
 ^Justfile$
 ^venv$
 ^.venv$

@@ -27,7 +27,7 @@ install:
 
 [group("develop")]
 lint:
-    Rscript -e "devtools::load_all();lintr::lint_package()"
+    LINTR_ERROR_ON_LINT=true Rscript -e "devtools::load_all();lintr::lint_package()"
 
 [group("develop")]
 format:

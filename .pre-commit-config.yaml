@@ -1,0 +1,11 @@
+# Install the hooks once per clone with `pre-commit install`.
+repos:
+  - repo: local
+    hooks:
+      - id: lintr
+        name: lintr
+        # lint_package() needs the package loaded, so this runs `just lint`.
+        entry: just lint
+        language: system
+        files: \.(R|Rmd)$
+        pass_filenames: false
