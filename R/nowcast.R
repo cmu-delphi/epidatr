@@ -39,7 +39,7 @@ nowcast_recommended_key <- function(epidata_call, fetch_args) {
   }
   recommended <- epidata_nowcast_meta(
     url$query$source,
-    indicators = url$query$indicator,
+    indicators = url$query[[api_indicator_param]],
     fetch_args = fetch_args_list(
       timeout_seconds = fetch_args$timeout_seconds,
       access_key = fetch_args$access_key
@@ -72,9 +72,9 @@ nowcast_data_call <- function(
   create_epidata_call(
     endpoint = endpoint,
     params = c(
-      list(
+      rlang::list2(
         source = source,
-        indicator = split_comma_param("indicators", indicators),
+        !!api_indicator_param := split_comma_param("indicators", indicators),
         geo_type = geo_type,
         geo_value = format_geo_values(geo_values),
         reference_times = format_time_filter(reference_time, "reference_time"),
@@ -168,12 +168,13 @@ epidata_nowcast_snapshot <- function(
   signals = lifecycle::deprecated(),
   fetch_args = fetch_args_list()
 ) {
-  if (lifecycle::is_present(signals)) {
+  legacy_signals <- lifecycle::is_present(signals)
+  if (legacy_signals) {
     lifecycle::deprecate_warn("1.5.0", "epidata_nowcast_snapshot(signals)", "epidata_nowcast_snapshot(indicators)")
     indicators <- signals
   }
   assert_report_time_param("snapshot_date", snapshot_date, len = 1, required = FALSE)
-  nowcast_data_call(
+  res <- nowcast_data_call(
     endpoint = "nowcast/snapshot/",
     version_params = list(snapshot_date = format_report_time_bound(snapshot_date)),
     source = source,
@@ -186,6 +187,7 @@ epidata_nowcast_snapshot <- function(
     columns = columns,
     fetch_args = fetch_args
   )
+  if (legacy_signals) indicator_to_signal(res) else res
 }
 
 #' @rdname nowcast_queries
@@ -203,11 +205,12 @@ epidata_nowcast_archive <- function(
   signals = lifecycle::deprecated(),
   fetch_args = fetch_args_list()
 ) {
-  if (lifecycle::is_present(signals)) {
+  legacy_signals <- lifecycle::is_present(signals)
+  if (legacy_signals) {
     lifecycle::deprecate_warn("1.5.0", "epidata_nowcast_archive(signals)", "epidata_nowcast_archive(indicators)")
     indicators <- signals
   }
-  nowcast_data_call(
+  res <- nowcast_data_call(
     endpoint = "nowcast/archive/",
     version_params = list(
       report_time_query = format_time_filter(report_time, "report_time", bare_dates = FALSE)
@@ -222,6 +225,7 @@ epidata_nowcast_archive <- function(
     columns = columns,
     fetch_args = fetch_args
   )
+  if (legacy_signals) indicator_to_signal(res) else res
 }
 
 #' Nowcast model registry
@@ -280,7 +284,8 @@ epidata_nowcast_meta <- function(
   signals = lifecycle::deprecated(),
   fetch_args = fetch_args_list()
 ) {
-  if (lifecycle::is_present(signals)) {
+  legacy_signals <- lifecycle::is_present(signals)
+  if (legacy_signals) {
     lifecycle::deprecate_warn("1.5.0", "epidata_nowcast_meta(signals)", "epidata_nowcast_meta(indicators)")
     indicators <- signals
   }
@@ -289,10 +294,10 @@ epidata_nowcast_meta <- function(
   assert_character_param("indicators", indicators, required = FALSE)
   call <- create_epidata_call(
     endpoint = "nowcast/metadata/",
-    params = list(
+    params = rlang::list2(
       source = source,
       nowcaster = nowcaster,
-      indicator = if (!is.null(indicators)) split_comma_param("indicators", indicators),
+      !!api_indicator_param := if (!is.null(indicators)) split_comma_param("indicators", indicators),
       artifact_id = format_artifact_id(artifact_id),
       param_keys = .serialize_key_filters(rlang::list2(...))
     ),
@@ -338,7 +343,7 @@ epidata_nowcast_meta <- function(
   ) %>%
     tibble::as_tibble()
   df$params <- purrr::map(records, "params")
-  df
+  if (legacy_signals) indicator_to_signal(df) else df
 }
 
 #' Flatten the `nowcast/metadata/` models to one record per artifact and
@@ -367,7 +372,9 @@ nowcast_meta_records <- function(models) {
       })
     })
   })
-  unlist(unlist(records, recursive = FALSE), recursive = FALSE)
+  records <- unlist(unlist(records, recursive = FALSE), recursive = FALSE)
+  # The API may name this field `signal` or `indicator`; we use `indicator`.
+  lapply(records, rename_if_present, from = "signal", to = "indicator")
 }
 
 #' @rdname epidata_nowcast_meta

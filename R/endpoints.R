@@ -1415,8 +1415,14 @@ epidata_meta <- function(source = NULL, fetch_args = fetch_args_list()) {
     response_format = "json"
   ) %>%
     request_epidata(fetch_args = fetch_args)
-  if (!is.null(source) && is.list(res) && !isTRUE(fetch_args$dry_run) && source %in% names(res)) {
-    res <- res[[source]]
+  if (is.list(res) && !inherits(res, "epidata_call")) {
+    res <- if (is.null(source)) {
+      lapply(res, normalize_cast_source_meta)
+    } else if (source %in% names(res)) {
+      normalize_cast_source_meta(res[[source]])
+    } else {
+      res
+    }
   }
   res
 }
@@ -1521,9 +1527,11 @@ epidata_snapshot <- function(
   signals = lifecycle::deprecated(),
   fetch_args = fetch_args_list()
 ) {
+  legacy_signals <- FALSE
   if (lifecycle::is_present(signals)) {
     lifecycle::deprecate_warn("1.5.0", "epidata_snapshot(signals)", "epidata_snapshot(indicators)")
     indicators <- signals
+    legacy_signals <- TRUE
   }
   if (missing(source) || missing(indicators) || missing(geo_type)) {
     cli::cli_abort(
@@ -1567,9 +1575,9 @@ epidata_snapshot <- function(
   fetched <- lapply(geo_type, function(g) {
     create_epidata_call(
       endpoint = "snapshot/",
-      params = list(
+      params = rlang::list2(
         source = source,
-        indicator = indicators,
+        !!api_indicator_param := indicators,
         geo_type = g,
         geo_value = format_geo_values(geo_values),
         reference_times = format_time_filter(reference_time, "reference_time"),
@@ -1606,7 +1614,7 @@ epidata_snapshot <- function(
   attr(res, "cast_source") <- source # lets epidata_aux() recover the source
   attr(res, "cast_kind") <- "snapshot" # single-version view -> uniform aux merge
   .check_cast_empty(res, source, indicators, geo_type, fetch_args)
-  res
+  if (legacy_signals) indicator_to_signal(res) else res
 }
 #' @rdname cast_api_queries
 #' @export
@@ -1624,9 +1632,11 @@ epidata_archive <- function(
   signals = lifecycle::deprecated(),
   fetch_args = fetch_args_list()
 ) {
+  legacy_signals <- FALSE
   if (lifecycle::is_present(signals)) {
     lifecycle::deprecate_warn("1.5.0", "epidata_archive(signals)", "epidata_archive(indicators)")
     indicators <- signals
+    legacy_signals <- TRUE
   }
   if (missing(source) || missing(indicators) || missing(geo_type)) {
     cli::cli_abort(
@@ -1669,9 +1679,9 @@ epidata_archive <- function(
   fetched <- lapply(geo_type, function(g) {
     create_epidata_call(
       endpoint = "archive/",
-      params = list(
+      params = rlang::list2(
         source = source,
-        indicator = indicators,
+        !!api_indicator_param := indicators,
         geo_type = g,
         geo_value = format_geo_values(geo_values),
         reference_times = format_time_filter(reference_time, "reference_time"),
@@ -1708,7 +1718,7 @@ epidata_archive <- function(
   attr(res, "cast_source") <- source # lets epidata_aux() recover the source
   attr(res, "cast_kind") <- "archive" # per-row revision history -> as-of aux merge
   .check_cast_empty(res, source, indicators, geo_type, fetch_args)
-  res
+  if (legacy_signals) indicator_to_signal(res) else res
 }
 #' Fetch the declared aux key columns for a source from the cast-API
 #' `metadata/aux_schema/` endpoint.
@@ -1721,7 +1731,7 @@ epidata_archive <- function(
     response_format = "json"
   ) %>%
     request_epidata(fetch_args = fetch_args)
-  schema[[source]]$key_columns
+  normalize_cast_source_meta(schema[[source]])$key_columns
 }
 #' Fetch V5 auxiliary data
 #'
@@ -1886,6 +1896,11 @@ epidata_aux.data.frame <- function(
     )
   }
   base <- source
+  # Output from `signals =` calls carries `signal`; merge as `indicator`, then restore.
+  legacy_signals <- "signal" %in% names(base) && !"indicator" %in% names(base)
+  if (legacy_signals) {
+    base <- rename_if_present(base, "signal", "indicator")
+  }
   src <- attr(base, "cast_source")
   if (is.null(src)) {
     cli::cli_abort(
@@ -1897,7 +1912,7 @@ epidata_aux.data.frame <- function(
     )
   }
   if (nrow(base) == 0L) {
-    return(base)
+    return(if (legacy_signals) indicator_to_signal(base) else base)
   }
   # Aux key columns from the schema endpoint
   keys_schema <- if (!fetch_args$dry_run) {
@@ -1993,7 +2008,7 @@ epidata_aux.data.frame <- function(
   }
   value_cols <- setdiff(names(aux), c(names(base), ver))
   base[value_cols] <- vctrs::vec_slice(aux[value_cols], idx)
-  base
+  if (legacy_signals) indicator_to_signal(base) else base
 }
 #' @rdname cast_api_queries
 #' @export
@@ -2013,7 +2028,8 @@ epidata <- function(
   signals = lifecycle::deprecated(),
   fetch_args = fetch_args_list()
 ) {
-  if (lifecycle::is_present(signals)) {
+  legacy_signals <- lifecycle::is_present(signals)
+  if (legacy_signals) {
     lifecycle::deprecate_warn("1.5.0", "epidata(signals)", "epidata(indicators)")
     indicators <- signals
   }
@@ -2032,7 +2048,7 @@ epidata <- function(
       identical(snapshot_date, "*") ||
       identical(as_of, "*")
   ) {
-    epidata_archive(
+    res <- epidata_archive(
       source = source,
       indicators = indicators,
       geo_type = geo_type,
@@ -2046,7 +2062,7 @@ epidata <- function(
       fetch_args = fetch_args
     )
   } else {
-    epidata_snapshot(
+    res <- epidata_snapshot(
       source = source,
       indicators = indicators,
       geo_type = geo_type,
@@ -2060,6 +2076,7 @@ epidata <- function(
       fetch_args = fetch_args
     )
   }
+  if (legacy_signals) indicator_to_signal(res) else res
 }
 #' Delphi's ILINet outpatient doctor visits forecasts
 #'

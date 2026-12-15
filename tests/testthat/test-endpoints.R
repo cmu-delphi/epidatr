@@ -299,9 +299,9 @@ test_that("comma-joined indicators and geo_types ignore empty items", {
   url <- function(call) utils::URLdecode(call$request$url)
   snap <- epidata_snapshot("nssp", "sig1, sig2, ", geo_type = "state, ", fetch_args = fa)
   expect_s3_class(snap, "epidata_call")
-  expect_match(url(snap), "indicator=sig1,sig2&", fixed = TRUE)
+  expect_match(url(snap), "signal=sig1,sig2&", fixed = TRUE)
   arch <- epidata_archive("nssp", c("sig1", ""), geo_type = " state ", fetch_args = fa)
-  expect_match(url(arch), "indicator=sig1&geo_type=state($|&)")
+  expect_match(url(arch), "signal=sig1&geo_type=state($|&)")
   expect_error(
     epidata_snapshot("nssp", " , ", geo_type = "state", fetch_args = fa),
     class = "epidatr__empty_param"
@@ -494,8 +494,8 @@ test_that("cast `signals` is a deprecated alias of `indicators`", {
   fa <- fetch_args_list(dry_run = TRUE)
   for (fn in list(epidata, epidata_snapshot, epidata_archive)) {
     expected <- fn("nssp", "sig1,sig2", "state", fetch_args = fa)$request$url
-    expect_match(expected, "indicator=sig1%2Csig2", fixed = TRUE)
-    expect_no_match(expected, "signal=", fixed = TRUE)
+    expect_match(expected, "signal=sig1%2Csig2", fixed = TRUE)
+    expect_no_match(expected, "indicator=", fixed = TRUE)
     lifecycle::expect_deprecated(
       deprecated <- fn(source = "nssp", signals = "sig1,sig2", geo_type = "state", fetch_args = fa),
       regexp = "indicators"
@@ -564,7 +564,7 @@ test_that("epidata_snapshot sends multiple indicators comma-joined in a single r
     expect_equal(nrow(res), 2)
   })
   expect_length(seen_urls, 1)
-  expect_match(seen_urls, "indicator=sig1%2Csig2")
+  expect_match(seen_urls, "signal=sig1%2Csig2")
 })
 
 test_that("epidata_snapshot/epidata_archive dry_run returns one call per geo_type, indicators comma-joined", {
@@ -576,7 +576,7 @@ test_that("epidata_snapshot/epidata_archive dry_run returns one call per geo_typ
     fetch_args = fetch_args_list(dry_run = TRUE)
   )
   expect_s3_class(single, "epidata_call")
-  expect_match(single$request$url, "indicator=sig1%2Csig2")
+  expect_match(single$request$url, "signal=sig1%2Csig2")
 
   # multiple geo_types: one call per geo_type, each with all indicators comma-joined
   calls <- epidata_snapshot(
@@ -589,7 +589,7 @@ test_that("epidata_snapshot/epidata_archive dry_run returns one call per geo_typ
   expect_length(calls, 2)
   expect_s3_class(calls[[1]], "epidata_call")
   expect_s3_class(calls[[2]], "epidata_call")
-  expect_true(all(vapply(calls, function(call) grepl("indicator=sig1%2Csig2", call$request$url), logical(1))))
+  expect_true(all(vapply(calls, function(call) grepl("signal=sig1%2Csig2", call$request$url), logical(1))))
   expect_match(calls[[1]]$request$url, "geo_type=state")
   expect_match(calls[[2]]$request$url, "geo_type=nation")
 
@@ -611,7 +611,7 @@ test_that("epidata_snapshot splits comma-joined geo_type strings but keeps indic
     fetch_args = fetch_args_list(dry_run = TRUE)
   )
   expect_s3_class(calls, "epidata_call")
-  expect_match(calls$request$url, "indicator=sig1%2Csig2")
+  expect_match(calls$request$url, "signal=sig1%2Csig2")
 
   arch_calls <- epidata_archive(
     source = "nssp",
@@ -621,7 +621,7 @@ test_that("epidata_snapshot splits comma-joined geo_type strings but keeps indic
   )
   expect_length(arch_calls, 2)
   urls <- vapply(arch_calls, function(call) call$request$url, character(1))
-  expect_true(all(grepl("indicator=sig1%2Csig2", urls)))
+  expect_true(all(grepl("signal=sig1%2Csig2", urls)))
   for (g in c("state", "nation")) {
     expect_length(grep(sprintf("geo_type=%s", g), urls), 1)
   }
@@ -757,7 +757,7 @@ test_that("partial results with an invalid indicator or geo_type warn instead of
   handler <- function(req) {
     if (grepl("metadata/", req$url)) {
       as.character(meta_json)
-    } else if (grepl("indicator=sig1", req$url) && grepl("geo_type=state", req$url)) {
+    } else if (grepl("signal=sig1", req$url) && grepl("geo_type=state", req$url)) {
       "indicator,geo_type,geo_value,reference_time,value\nsig1,state,ca,2024-01-01,1.0"
     } else {
       "indicator,geo_type,geo_value,reference_time,value\n"
@@ -1030,8 +1030,8 @@ test_that("comma-joined indicators and geo_types are trimmed of whitespace (#407
   expect_equal(
     urls(snap),
     c(
-      "https://delphi.cmu.edu/epidata/v5/snapshot/?source=nssp&indicator=sig1%2Csig2&geo_type=state",
-      "https://delphi.cmu.edu/epidata/v5/snapshot/?source=nssp&indicator=sig1%2Csig2&geo_type=nation"
+      "https://delphi.cmu.edu/epidata/v5/snapshot/?source=nssp&signal=sig1%2Csig2&geo_type=state",
+      "https://delphi.cmu.edu/epidata/v5/snapshot/?source=nssp&signal=sig1%2Csig2&geo_type=nation"
     )
   )
   arch <- epidata_archive(
@@ -1041,5 +1041,36 @@ test_that("comma-joined indicators and geo_types are trimmed of whitespace (#407
     fetch_args = fetch_args_list(dry_run = TRUE)
   )
   expect_no_match(urls(arch), "%20", fixed = TRUE)
-  expect_match(urls(arch), "indicator=sig1%2Csig2", fixed = TRUE)
+  expect_match(urls(arch), "signal=sig1%2Csig2", fixed = TRUE)
+})
+
+test_that("API `signal` columns and metadata are translated to `indicator`", {
+  csv <- "signal,report_time,geo_type,geo_value,fill_method,reference_time,value\nsig1,2024-12-27T00:00:00Z,nation,us,source,2022-10-01,0.5\n"
+  fa <- fetch_args_list(disable_missing_meta_warning = TRUE)
+  res <- with_mocked_response(csv, epidata_snapshot("nssp", "sig1", "nation", fetch_args = fa))
+  expect_true("indicator" %in% names(res))
+  expect_false("signal" %in% names(res))
+
+  json <- '{"nssp":{"signals":["sig1"],"geo_types":["nation"],"key_columns":["signal","geo_value"]}}'
+  meta <- with_mocked_response(json, epidata_meta("nssp"))
+  expect_identical(meta$indicators, "sig1")
+  expect_identical(meta$key_columns, c("indicator", "geo_value"))
+})
+
+test_that("`signals =` callers get a `signal` column whichever name the API uses", {
+  fa <- fetch_args_list(disable_missing_meta_warning = TRUE)
+  for (col in c("signal", "indicator")) {
+    csv <- sprintf(
+      "%s,report_time,geo_type,geo_value,fill_method,reference_time,value\nsig1,2024-12-27T00:00:00Z,nation,us,source,2022-10-01,0.5\n",
+      col
+    )
+    for (fn in list(epidata, epidata_snapshot)) {
+      res <- suppressWarnings(with_mocked_response(
+        csv,
+        fn(source = "nssp", signals = "sig1", geo_type = "nation", fetch_args = fa)
+      ))
+      expect_true("signal" %in% names(res))
+      expect_false("indicator" %in% names(res))
+    }
+  }
 })

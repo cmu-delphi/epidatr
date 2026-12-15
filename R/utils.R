@@ -305,3 +305,44 @@ format_geo_values <- function(geo_values) {
   cli::cli_warn(msg, class = "epidatr__empty_result")
   invisible(NULL)
 }
+
+#' Rename a name in a list or data frame, unless the new name is already taken.
+#' @keywords internal
+#' @noRd
+rename_if_present <- function(x, from, to) {
+  nm <- names(x)
+  if (from %in% nm && !to %in% nm) {
+    names(x)[nm == from] <- to
+  }
+  x
+}
+
+#' Show the `indicator` column as `signal`, for callers that still use `signals`.
+#'
+#' Does nothing to dry-run calls or unparsed responses.
+#' @keywords internal
+#' @noRd
+indicator_to_signal <- function(x) {
+  if (is.data.frame(x)) rename_if_present(x, "indicator", "signal") else x
+}
+
+#' Translate cast-API source metadata to the `indicator` vocabulary.
+#'
+#' The API may call these `signal` or `indicator`. Both are accepted, so the
+#' client and the API can change names in either order.
+#' @param x one source's metadata list
+#' @keywords internal
+#' @noRd
+normalize_cast_source_meta <- function(x) {
+  if (!is.list(x)) {
+    return(x)
+  }
+  x <- rename_if_present(x, "signals", "indicators")
+  if (!is.null(x$key_columns)) {
+    x$key_columns <- sub("^signal$", "indicator", x$key_columns)
+  }
+  if (is.list(x$column_types)) {
+    x$column_types <- rename_if_present(x$column_types, "signal", "indicator")
+  }
+  x
+}

@@ -22,8 +22,8 @@ test_that("nowcast `signals` is a deprecated alias of `indicators`", {
   fa <- fetch_args_list(dry_run = TRUE)
   for (fn in list(epidata_nowcast_snapshot, epidata_nowcast_archive, epidata_nowcast_meta)) {
     expected <- fn("nhsn", indicators = "confirmed_admissions_flu_ew", fetch_args = fa)$request$url
-    expect_match(expected, "indicator=confirmed_admissions_flu_ew", fixed = TRUE)
-    expect_no_match(expected, "signal=", fixed = TRUE)
+    expect_match(expected, "signal=confirmed_admissions_flu_ew", fixed = TRUE)
+    expect_no_match(expected, "indicator=", fixed = TRUE)
     lifecycle::expect_deprecated(
       deprecated <- fn("nhsn", signals = "confirmed_admissions_flu_ew", fetch_args = fa),
       regexp = "indicators"
@@ -58,7 +58,7 @@ mock_nowcast_server <- function(env, recommended) {
       env$meta_requests <- env$meta_requests + 1
       expect_match(epidata_call$request$url, "nowcaster=recommended", fixed = TRUE)
       expect_match(epidata_call$request$url, "artifact_id=recommended", fixed = TRUE)
-      expect_match(epidata_call$request$url, "indicator=confirmed_admissions_flu_ew", fixed = TRUE)
+      expect_match(epidata_call$request$url, "signal=confirmed_admissions_flu_ew", fixed = TRUE)
       return(env$recommended)
     }
     env$data_requests <- env$data_requests + 1

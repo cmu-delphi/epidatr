@@ -310,6 +310,10 @@ parse_data_frame <- function(
   }
 
   meta_field_names <- map_chr(meta, "name")
+  # The API may name this column `signal` or `indicator`; we use `indicator`.
+  if ("indicator" %in% meta_field_names && !"signal" %in% meta_field_names) {
+    df <- rename_if_present(df, "signal", "indicator")
+  }
   missing_fields <- setdiff(names(df), meta_field_names)
   if (warn_missing_meta && length(missing_fields) != 0) {
     cli::cli_warn(
