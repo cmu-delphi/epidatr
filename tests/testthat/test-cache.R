@@ -472,7 +472,7 @@ test_that("a repeated V5 snapshot is served from the cache", {
   expect_message(test_set_cache(cache_dir = withr::local_tempdir()))
   withr::defer(disable_cache())
   csv <- data.frame(
-    signal = "pct_ed_visits_influenza",
+    indicator = "pct_ed_visits_influenza",
     report_time = "2024-12-27T12:00:00Z",
     geo_type = "state",
     geo_value = c("ca", "pa"),
@@ -531,7 +531,7 @@ test_that("V5 CSV responses are cached raw and parsed on every read", {
     function(req) {
       requests <<- requests + 1
       paste(
-        "signal,geo_type,geo_value,reference_time,report_time,value",
+        "indicator,geo_type,geo_value,reference_time,report_time,value",
         "sig1,state,ca,2024-12-01,2024-12-05T00:00:00Z,1.5",
         "sig1,state,ny,2024-12-01,2024-12-05T00:00:00Z,2.5",
         sep = "\n"

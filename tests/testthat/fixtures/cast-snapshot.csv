@@ -1,4 +1,4 @@
-signal,report_time,geo_type,geo_value,fill_method,reference_time,value
+indicator,report_time,geo_type,geo_value,fill_method,reference_time,value
 pct_ed_visits_influenza,2024-12-27T00:00:00Z,nation,us,source,2022-10-01,0.47999998927116394
 pct_ed_visits_influenza,2024-12-27T00:00:00Z,nation,us,source,2022-10-08,0.6700000166893005
 pct_ed_visits_influenza,2024-12-27T00:00:00Z,nation,us,source,2022-10-15,0.8999999761581421

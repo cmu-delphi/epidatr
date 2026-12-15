@@ -1395,7 +1395,7 @@ pub_covidcast <- function(
 #' @description
 #' `epidata_meta` returns source-level metadata from the cast-API,
 #' including `report_time` ranges, `reference_time` ranges, and lists of
-#' available signals and geo types.
+#' available indicators and geo types.
 #'
 #' @param source string. The data source to query. If `NULL` (default), returns
 #'   metadata for all available sources. If specified, returns metadata for
@@ -1423,14 +1423,14 @@ epidata_meta <- function(source = NULL, fetch_args = fetch_args_list()) {
 #' cast-API snapshot and archive queries
 #'
 #' @description
-#' - `epidata_snapshot` fetches a snapshot of signals as they appeared at a
+#' - `epidata_snapshot` fetches a snapshot of indicators as they appeared at a
 #'   specific date (or the latest available if `snapshot_date` is omitted).
-#' - `epidata_archive` fetches the full version history of signals across all
+#' - `epidata_archive` fetches the full version history of indicators across all
 #'   available issues.
 #' - `epidata` is a wrapper that routes to one of the above based
 #'   on which versioning argument is supplied.
 #'
-#' For a source's signals, geo types, and extra key columns, see its API docs,
+#' For a source's indicators, geo types, and extra key columns, see its API docs,
 #' e.g. NWSS: <https://cmu-delphi.github.io/delphi-epidata/api/v5-signals/nwss.html>.
 #'
 #' @inheritParams pub_covidcast
@@ -1439,15 +1439,16 @@ epidata_meta <- function(source = NULL, fetch_args = fetch_args_list()) {
 #' @param geo_values Optional. Geographies to return, as a character vector,
 #'   a list, or comma-joined strings (e.g., `"ca,fl"`). `NULL` (default) or
 #'   `"*"` returns all geographies for the `geo_type`.
-#' @param signals character vector. One or more signals to query for the given
-#'   source; comma-joined strings (e.g., `"sig1,sig2"`) are also accepted. Use
-#'   [epidata_meta()] to discover available signals. All signals are sent
-#'   comma-joined in a single request per geo type (the cast-API only accepts
-#'   one geo type per request) and the results are combined.
+#' @param indicators character vector. One or more indicators to query for the
+#'   given source; comma-joined strings (e.g., `"ind1,ind2"`) are also accepted.
+#'   Use [epidata_meta()] to discover available indicators. All indicators are
+#'   sent comma-joined in a single request per geo type (the cast-API only
+#'   accepts one geo type per request) and the results are combined.
+#' @param signals `r lifecycle::badge("deprecated")` Use `indicators` instead.
 #' @param geo_type character vector. One or more geography types to query
 #'   (e.g., `"state"`, `"nation"`, `"county"`); comma-joined strings are also
 #'   accepted. Use [epidata_meta()] to discover available geo types for a given
-#'   source and signal.
+#'   source and indicator.
 #' @param reference_time [`timeset`]. Reference time to return (filters on the
 #'   `reference_time` column). Supports individual dates, [`epirange()`], or
 #'   filter expressions like `">=2024-01-01"`, `"2024-01-01:2024-03-31"`,
@@ -1455,7 +1456,7 @@ epidata_meta <- function(source = NULL, fetch_args = fetch_args_list()) {
 #'   128 distinct values; for more, request one `epirange()` and filter the
 #'   result. `NULL` (default) or `"*"` returns all reference times.
 #' @param fill_method string. Optional filter to an imputation method.
-#'   The API provides alternatives of the same signal differing in how
+#'   The API provides alternatives of the same indicator differing in how
 #'   nulls were handled during geographic aggregation: `"source"` means no
 #'   imputation or aggregation (raw source data), `"ave"` fills nulls with
 #'   the average of neighboring values, and `"zero"` fills nulls with zero.
@@ -1491,12 +1492,12 @@ epidata_meta <- function(source = NULL, fetch_args = fetch_args_list()) {
 #' supplied, `epidata` returns the latest available snapshot.
 #'
 #' @section Empty results:
-#' An invalid `geo_type` or `signals` value for the given `source` raises an
+#' An invalid `geo_type` or `indicators` value for the given `source` raises an
 #' error (class `epidatr__epidata__invalid_geo_type` or
-#' `epidatr__epidata__invalid_signals` respectively), looked up via
+#' `epidatr__epidata__invalid_indicators` respectively), looked up via
 #' [epidata_meta()]. Otherwise, an empty result warns rather than failing
-#' silently: a warning of class `epidatr__empty_signals` if only some of the
-#' requested signals returned no data, or `epidatr__empty_result` if the whole
+#' silently: a warning of class `epidatr__empty_indicators` if only some of the
+#' requested indicators returned no data, or `epidatr__empty_result` if the whole
 #' query came back empty. Pass `fetch_args_list(return_empty = TRUE)` to
 #' suppress these errors and warnings and get an empty tibble back instead.
 #'
@@ -1508,7 +1509,7 @@ NULL
 #' @export
 epidata_snapshot <- function(
   source,
-  signals,
+  indicators,
   geo_type,
   geo_values = NULL,
   reference_time = NULL,
@@ -1517,11 +1518,16 @@ epidata_snapshot <- function(
   fill_method = NULL,
   snapshot_date = NULL,
   as_of = lifecycle::deprecated(),
+  signals = lifecycle::deprecated(),
   fetch_args = fetch_args_list()
 ) {
-  if (missing(source) || missing(signals) || missing(geo_type)) {
+  if (lifecycle::is_present(signals)) {
+    lifecycle::deprecate_warn("1.5.0", "epidata_snapshot(signals)", "epidata_snapshot(indicators)")
+    indicators <- signals
+  }
+  if (missing(source) || missing(indicators) || missing(geo_type)) {
     cli::cli_abort(
-      "`source`, `signals`, and `geo_type` are all required",
+      "`source`, `indicators`, and `geo_type` are all required",
       class = "epidatr__epidata__missing_required_args"
     )
   }
@@ -1549,21 +1555,21 @@ epidata_snapshot <- function(
     reference_time <- time_values
   }
   assert_character_param("source", source, len = 1)
-  assert_character_param("signals", signals)
+  assert_character_param("indicators", indicators)
   assert_character_param("geo_type", geo_type)
   assert_character_param("fill_method", fill_method, len = 1, required = FALSE)
   assert_report_time_param("snapshot_date", snapshot_date, len = 1, required = FALSE)
-  # Accept comma-joined signal/geo_type strings.
-  signals <- split_comma_param("signals", signals)
+  # Accept comma-joined indicator/geo_type strings.
+  indicators <- split_comma_param("indicators", indicators)
   geo_type <- split_comma_param("geo_type", geo_type)
   # One request per geo_type. The cast-API accepts a single geo_type per query,
-  # but signals are sent comma-joined in one request each.
+  # but indicators are sent comma-joined in one request each.
   fetched <- lapply(geo_type, function(g) {
     create_epidata_call(
       endpoint = "snapshot/",
       params = list(
         source = source,
-        signal = signals,
+        indicator = indicators,
         geo_type = g,
         geo_value = format_geo_values(geo_values),
         reference_times = format_time_filter(reference_time, "reference_time"),
@@ -1573,7 +1579,7 @@ epidata_snapshot <- function(
         limit = fetch_args$limit
       ),
       meta = list(
-        create_epidata_field_info("signal", "text"),
+        create_epidata_field_info("indicator", "text"),
         create_epidata_field_info("report_time", "datetimetz"),
         create_epidata_field_info("geo_type", "text"),
         create_epidata_field_info("geo_value", "text"),
@@ -1599,14 +1605,14 @@ epidata_snapshot <- function(
   res <- vctrs::vec_rbind(!!!fetched)
   attr(res, "cast_source") <- source # lets epidata_aux() recover the source
   attr(res, "cast_kind") <- "snapshot" # single-version view -> uniform aux merge
-  .check_cast_empty(res, source, signals, geo_type, fetch_args)
+  .check_cast_empty(res, source, indicators, geo_type, fetch_args)
   res
 }
 #' @rdname cast_api_queries
 #' @export
 epidata_archive <- function(
   source,
-  signals,
+  indicators,
   geo_type,
   geo_values = NULL,
   reference_time = NULL,
@@ -1615,17 +1621,22 @@ epidata_archive <- function(
   fill_method = NULL,
   report_time = "*",
   issues = lifecycle::deprecated(),
+  signals = lifecycle::deprecated(),
   fetch_args = fetch_args_list()
 ) {
-  if (missing(source) || missing(signals) || missing(geo_type)) {
+  if (lifecycle::is_present(signals)) {
+    lifecycle::deprecate_warn("1.5.0", "epidata_archive(signals)", "epidata_archive(indicators)")
+    indicators <- signals
+  }
+  if (missing(source) || missing(indicators) || missing(geo_type)) {
     cli::cli_abort(
-      "`source`, `signals`, and `geo_type` are all required",
+      "`source`, `indicators`, and `geo_type` are all required",
       class = "epidatr__epidata__missing_required_args"
     )
   }
   extra_keys <- .serialize_key_filters(rlang::list2(...))
   assert_character_param("source", source, len = 1)
-  assert_character_param("signals", signals)
+  assert_character_param("indicators", indicators)
   assert_character_param("geo_type", geo_type)
   assert_character_param("fill_method", fill_method, len = 1, required = FALSE)
   if (lifecycle::is_present(time_values)) {
@@ -1650,17 +1661,17 @@ epidata_archive <- function(
     )
     report_time <- issues
   }
-  # Accept comma-joined signal/geo_type strings.
-  signals <- split_comma_param("signals", signals)
+  # Accept comma-joined indicator/geo_type strings.
+  indicators <- split_comma_param("indicators", indicators)
   geo_type <- split_comma_param("geo_type", geo_type)
   # One request per geo_type: the cast-API accepts a single geo_type per query,
-  # but signals are sent comma-joined in one request each.
+  # but indicators are sent comma-joined in one request each.
   fetched <- lapply(geo_type, function(g) {
     create_epidata_call(
       endpoint = "archive/",
       params = list(
         source = source,
-        signal = signals,
+        indicator = indicators,
         geo_type = g,
         geo_value = format_geo_values(geo_values),
         reference_times = format_time_filter(reference_time, "reference_time"),
@@ -1670,7 +1681,7 @@ epidata_archive <- function(
         limit = fetch_args$limit
       ),
       meta = list(
-        create_epidata_field_info("signal", "text"),
+        create_epidata_field_info("indicator", "text"),
         create_epidata_field_info("report_time", "datetimetz"),
         create_epidata_field_info("geo_type", "text"),
         create_epidata_field_info("geo_value", "text"),
@@ -1696,7 +1707,7 @@ epidata_archive <- function(
   res <- vctrs::vec_rbind(!!!fetched)
   attr(res, "cast_source") <- source # lets epidata_aux() recover the source
   attr(res, "cast_kind") <- "archive" # per-row revision history -> as-of aux merge
-  .check_cast_empty(res, source, signals, geo_type, fetch_args)
+  .check_cast_empty(res, source, indicators, geo_type, fetch_args)
   res
 }
 #' Fetch the declared aux key columns for a source from the cast-API
@@ -1715,7 +1726,7 @@ epidata_archive <- function(
 #' Fetch V5 auxiliary data
 #'
 #' @description
-#' Fetch auxiliary data associated with a cast signal.
+#' Fetch auxiliary data associated with a cast indicator.
 #'
 #' You can pass a source string to fetch the auxiliary data directly. Alternatively,
 #' you can pass the output of [epidata_snapshot()] or [epidata_archive()]. In this
@@ -1988,7 +1999,7 @@ epidata_aux.data.frame <- function(
 #' @export
 epidata <- function(
   source,
-  signals,
+  indicators,
   geo_type,
   geo_values = NULL,
   reference_time = NULL,
@@ -1999,8 +2010,13 @@ epidata <- function(
   as_of = lifecycle::deprecated(),
   report_time = NULL,
   issues = lifecycle::deprecated(),
+  signals = lifecycle::deprecated(),
   fetch_args = fetch_args_list()
 ) {
+  if (lifecycle::is_present(signals)) {
+    lifecycle::deprecate_warn("1.5.0", "epidata(signals)", "epidata(indicators)")
+    indicators <- signals
+  }
   if (
     (!is.null(report_time) || lifecycle::is_present(issues)) &&
       (!is.null(snapshot_date) || lifecycle::is_present(as_of))
@@ -2018,7 +2034,7 @@ epidata <- function(
   ) {
     epidata_archive(
       source = source,
-      signals = signals,
+      indicators = indicators,
       geo_type = geo_type,
       geo_values = geo_values,
       reference_time = reference_time,
@@ -2032,7 +2048,7 @@ epidata <- function(
   } else {
     epidata_snapshot(
       source = source,
-      signals = signals,
+      indicators = indicators,
       geo_type = geo_type,
       geo_values = geo_values,
       reference_time = reference_time,

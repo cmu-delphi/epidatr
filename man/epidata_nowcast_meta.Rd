@@ -9,8 +9,9 @@ epidata_nowcast_meta(
   source,
   ...,
   nowcaster = "recommended",
-  signals = NULL,
+  indicators = NULL,
   artifact_id = "recommended",
+  signals = lifecycle::deprecated(),
   fetch_args = fetch_args_list()
 )
 
@@ -32,24 +33,26 @@ epidata_nowcast_runs(
 (matched as OR).}
 
 \item{nowcaster}{string. \code{"recommended"} (default) returns the recommended
-artifact of each signal across all nowcasters, which the data functions
+artifact of each indicator across all nowcasters, which the data functions
 use; with it, \code{artifact_id} must stay \code{"recommended"}. A nowcaster name
 (e.g. \code{"autodelphirf"}) returns only that nowcaster's artifacts, and
 \code{"all"} returns the artifacts of every nowcaster.}
 
-\item{signals}{character vector or \code{NULL}. Signals to return. \code{NULL}
-(default) returns all signals of the source.}
+\item{indicators}{character vector or \code{NULL}. Indicators to return. \code{NULL}
+(default) returns all indicators of the source.}
 
 \item{artifact_id}{character vector. \code{"recommended"} (default) returns the
 recommended artifacts of the \code{nowcaster}: for a name or \code{"all"}, the
 recommendation of each nowcaster. \code{"all"} returns every artifact.
 Otherwise, one or more 16-character hex artifact IDs.}
 
+\item{signals}{\ifelse{html}{\href{https://lifecycle.r-lib.org/articles/stages.html#deprecated}{\figure{lifecycle-deprecated.svg}{options: alt='[Deprecated]'}}}{\strong{[Deprecated]}} Use \code{indicators} instead.}
+
 \item{fetch_args}{\code{\link[=fetch_args_list]{fetch_args_list()}}. Additional arguments to pass
 to \code{fetch()}. See \code{fetch_args_list()} for details.}
 
 \item{columns}{character vector or \code{NULL}. Columns to return. \code{NULL}
-(default) returns \code{nowcaster}, \code{source}, \code{signal}, \code{artifact_id},
+(default) returns \code{nowcaster}, \code{source}, \code{indicator}, \code{artifact_id},
 \code{created_at}, \code{obsolete_at}, \code{train_data_start}, and \code{train_data_end}.
 \code{run_id}, \code{params} (a JSON string), and \code{data_hash} are also available.}
 }

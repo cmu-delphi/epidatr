@@ -8,7 +8,7 @@ nowcast_data_call(
   endpoint,
   version_params,
   source,
-  signals,
+  indicators,
   geo_type,
   geo_values,
   reference_time,

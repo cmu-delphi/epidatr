@@ -42,7 +42,7 @@ skip_if_custom_cast_url <- function() {
 fetch_snapshot <- function(...) {
   epidata_snapshot(
     source = "nhsn",
-    signals = "confirmed_admissions_flu_ew",
+    indicators = "confirmed_admissions_flu_ew",
     geo_type = "state",
     snapshot_date = "2025-06-01",
     fetch_args = fetch_args_list(limit = -1L, ...)
@@ -52,7 +52,7 @@ fetch_snapshot <- function(...) {
 fetch_archive <- function(...) {
   epidata_archive(
     source = "nhsn",
-    signals = "confirmed_admissions_flu_ew",
+    indicators = "confirmed_admissions_flu_ew",
     geo_type = "state",
     report_time = "<2025-06-01",
     fetch_args = fetch_args_list(limit = -1L, ...)
@@ -118,14 +118,14 @@ test_that("queries without a fixed past version or with a row limit are not cach
 
   epidata_snapshot(
     source = "nhsn",
-    signals = "confirmed_admissions_flu_ew",
+    indicators = "confirmed_admissions_flu_ew",
     geo_type = "state",
     geo_values = "ca",
     fetch_args = fetch_args_list(limit = -1L)
   )
   fetch_snapshot_limited <- epidata_snapshot(
     source = "nhsn",
-    signals = "confirmed_admissions_flu_ew",
+    indicators = "confirmed_admissions_flu_ew",
     geo_type = "state",
     snapshot_date = "2025-06-01",
     fetch_args = fetch_args_list(limit = 10L)

@@ -23,7 +23,7 @@
 #' # Build the request without sending it
 #' call <- epidata_snapshot(
 #'   source = "nssp",
-#'   signals = "pct_ed_visits_influenza",
+#'   indicators = "pct_ed_visits_influenza",
 #'   geo_type = "state",
 #'   geo_values = c("pa", "ca"),
 #'   reference_time = epirange("2024-12-01", "2024-12-31"),

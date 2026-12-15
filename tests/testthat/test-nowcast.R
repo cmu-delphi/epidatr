@@ -18,6 +18,20 @@ test_that("artifact_id = 'all' sends 'all'", {
   expect_identical(httr2::url_parse(call$request$url)$query$artifact_id, "all")
 })
 
+test_that("nowcast `signals` is a deprecated alias of `indicators`", {
+  fa <- fetch_args_list(dry_run = TRUE)
+  for (fn in list(epidata_nowcast_snapshot, epidata_nowcast_archive, epidata_nowcast_meta)) {
+    expected <- fn("nhsn", indicators = "confirmed_admissions_flu_ew", fetch_args = fa)$request$url
+    expect_match(expected, "indicator=confirmed_admissions_flu_ew", fixed = TRUE)
+    expect_no_match(expected, "signal=", fixed = TRUE)
+    lifecycle::expect_deprecated(
+      deprecated <- fn("nhsn", signals = "confirmed_admissions_flu_ew", fetch_args = fa),
+      regexp = "indicators"
+    )
+    expect_identical(deprecated$request$url, expected)
+  }
+})
+
 test_that("nowcast_recommended_key applies only to calls for the recommended artifacts", {
   dry <- fetch_args_list(dry_run = TRUE)
   snap <- function(...) epidata_nowcast_snapshot("nhsn", "confirmed_admissions_flu_ew", ..., fetch_args = dry)
@@ -44,6 +58,7 @@ mock_nowcast_server <- function(env, recommended) {
       env$meta_requests <- env$meta_requests + 1
       expect_match(epidata_call$request$url, "nowcaster=recommended", fixed = TRUE)
       expect_match(epidata_call$request$url, "artifact_id=recommended", fixed = TRUE)
+      expect_match(epidata_call$request$url, "indicator=confirmed_admissions_flu_ew", fixed = TRUE)
       return(env$recommended)
     }
     env$data_requests <- env$data_requests + 1
@@ -54,7 +69,7 @@ mock_nowcast_server <- function(env, recommended) {
       horizon = "-2",
       geo_type = "state",
       geo_value = "pa",
-      signal = "confirmed_admissions_flu_ew",
+      indicator = "confirmed_admissions_flu_ew",
       output_type = "quantile",
       output_type_id = "0.5",
       value = "10"
@@ -69,7 +84,7 @@ recommended_model <- function(artifact_id, geo_types = list(NULL)) {
     nowcaster = "autodelphirf",
     source = "nhsn",
     artifacts = list(list(
-      signal = "confirmed_admissions_flu_ew",
+      indicator = "confirmed_admissions_flu_ew",
       artifact_id = artifact_id,
       first_run_time = "2026-12-09T17:30:15Z",
       latest_run_time = "2026-12-11T14:03:46Z",
@@ -143,7 +158,7 @@ test_that("nowcast snapshot parses column types", {
   csv <- paste(
     paste0(
       "artifact_id,nowcaster,report_time,reference_time,horizon,",
-      "geo_type,geo_value,signal,output_type,output_type_id,value"
+      "geo_type,geo_value,indicator,output_type,output_type_id,value"
     ),
     "cd8f21f0af76fe06,autodelphirf,2026-12-11,2026-11-11,-4,state,pa,confirmed_admissions_flu_ew,quantile,0.05,771.9",
     "cd8f21f0af76fe06,autodelphirf,2026-12-11,2026-11-11,-4,state,pa,confirmed_admissions_flu_ew,mean,,772.0",
@@ -163,7 +178,7 @@ test_that("nowcast snapshot parses column types", {
 
 test_that("epidata_nowcast_meta keeps params as a list-column", {
   json <- paste0(
-    '[{"nowcaster":"autodelphirf","source":"nhsn","artifacts":[{"signal":"confirmed_admissions_flu_ew",',
+    '[{"nowcaster":"autodelphirf","source":"nhsn","artifacts":[{"indicator":"confirmed_admissions_flu_ew",',
     '"artifact_id":"cd8f21f0af76fe06","first_run_time":"2026-12-09T17:30:15.316562Z",',
     '"latest_run_time":"2026-12-11T14:03:46.598040Z","first_train_data":"2024-11-19",',
     '"latest_train_data":"2026-12-11","run_count":205,"recommendations":[]}],',
@@ -181,20 +196,27 @@ test_that("epidata_nowcast_meta keeps params as a list-column", {
 })
 
 test_that("epidata_nowcast_meta flattens models to one row per recommendation", {
-  # One model on two signals; the flu artifact is recommended for two geo types,
+  # One model on two indicators; the flu artifact is recommended for two geo types,
   # and the covid artifact is not recommended.
-  artifact <- function(signal, artifact_id, recommendations) {
+  artifact <- function(indicator, artifact_id, recommendations) {
     paste0(
-      '{"signal":"', signal, '","artifact_id":"', artifact_id, '",',
+      '{"indicator":"',
+      indicator,
+      '","artifact_id":"',
+      artifact_id,
+      '",',
       '"first_run_time":"2026-12-09T17:30:15Z","latest_run_time":"2026-12-11T14:03:46Z",',
       '"first_train_data":"2024-11-19","latest_train_data":"2026-12-11","run_count":1,',
-      '"recommendations":', recommendations, "}"
+      '"recommendations":',
+      recommendations,
+      "}"
     )
   }
   json <- paste0(
     '[{"nowcaster":"a","source":"nhsn","artifacts":[',
     artifact(
-      "flu", "cd8f21f0af76fe06",
+      "flu",
+      "cd8f21f0af76fe06",
       '[{"geo_type":null,"is_recommended":true},{"geo_type":"nation","is_recommended":false}]'
     ),
     ",",
@@ -203,7 +225,7 @@ test_that("epidata_nowcast_meta flattens models to one row per recommendation", 
   )
   res <- with_mocked_response(json, epidata_nowcast_meta("nhsn"))
   expect_identical(res$artifact_id, c("cd8f21f0af76fe06", "cd8f21f0af76fe06", "0b0208814f077a77"))
-  expect_identical(res$signal, c("flu", "flu", "covid"))
+  expect_identical(res$indicator, c("flu", "flu", "covid"))
   expect_identical(res$geo_type, c(NA, "nation", NA))
   expect_identical(res$is_recommended, c(TRUE, FALSE, FALSE))
   expect_identical(res$nowcaster, rep("a", 3))
