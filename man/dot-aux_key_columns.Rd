@@ -2,13 +2,13 @@
 % Please edit documentation in R/endpoints.R
 \name{.aux_key_columns}
 \alias{.aux_key_columns}
-\title{Fetch the declared aux key columns for a source from the cast-API
+\title{Fetch the declared aux key columns for a source from the V5 API
 \verb{metadata/aux_schema/} endpoint.}
 \usage{
 .aux_key_columns(source, fetch_args)
 }
 \description{
-Fetch the declared aux key columns for a source from the cast-API
+Fetch the declared aux key columns for a source from the V5 API
 \verb{metadata/aux_schema/} endpoint.
 }
 \keyword{internal}

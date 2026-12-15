@@ -26,7 +26,7 @@ skip_unless_pvt <- function() {
   }
 }
 
-# Returns fetch_args_list() for cast-API calls, optionally overriding the
+# Returns fetch_args_list() for V5 API calls, optionally overriding the
 # base URL via EPIDATR_CAST_BASE_URL (e.g. to point at the dev server).
 live_cast_fetch_args <- function(...) {
   url <- Sys.getenv("EPIDATR_CAST_BASE_URL", unset = NA_character_)

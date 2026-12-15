@@ -309,7 +309,7 @@ test_that("the 414 fallback POSTs with parameters in the body only", {
   expect_named(seen[[2]]$body$data, c("auth", "locations", "epiweeks"), ignore.order = TRUE)
 })
 
-test_that("the API key is sent as Basic auth (classic) or a token header (cast)", {
+test_that("the API key is sent as Basic auth (classic) or a token header (V5 API)", {
   hdr <- function(req) httr2::req_get_headers(req, redacted = "reveal")
   seen <- NULL
   capture <- function(req) {
@@ -341,7 +341,7 @@ test_that("the API key is sent as Basic auth (classic) or a token header (cast)"
   expect_null(hdr(seen)$token)
 })
 
-test_that("an access_key is sent as a Bearer token on cast calls only", {
+test_that("an access_key is sent as a Bearer token on V5 API calls only", {
   hdr <- function(req) httr2::req_get_headers(req, redacted = "reveal")
   seen <- NULL
   capture <- function(req) {
@@ -350,7 +350,7 @@ test_that("an access_key is sent as a Bearer token on cast calls only", {
   }
   withr::local_envvar(DELPHI_EPIDATA_KEY = "")
 
-  # cast: Authorization header, alongside the default headers
+  # V5 API: Authorization header, alongside the default headers
   with_mock_perform(
     capture,
     try(
@@ -361,7 +361,7 @@ test_that("an access_key is sent as a Bearer token on cast calls only", {
   expect_identical(hdr(seen)$Authorization, "Bearer cast_x")
   expect_identical(hdr(seen)$`Accept-Encoding`, "gzip")
 
-  # cast without a key: default headers only
+  # V5 API without a key: default headers only
   seen <- NULL
   with_mock_perform(capture, try(epidata_meta(), silent = TRUE))
   expect_false(is.null(seen))
@@ -383,7 +383,7 @@ test_that("an access_key is sent as a Bearer token on cast calls only", {
   expect_identical(hdr(seen)$`Accept-Encoding`, "gzip")
 })
 
-test_that("an API key and an access_key are both sent on cast calls", {
+test_that("an API key and an access_key are both sent on V5 API calls", {
   hdr <- function(req) httr2::req_get_headers(req, redacted = "reveal")
   seen <- NULL
   capture <- function(req) {
@@ -402,7 +402,7 @@ test_that("an API key and an access_key are both sent on cast calls", {
   expect_identical(hdr(seen)$Authorization, "Bearer cast_x")
 })
 
-test_that("DELPHI_EPIDATA_ACCESS_KEY is sent as a Bearer token on cast calls only", {
+test_that("DELPHI_EPIDATA_ACCESS_KEY is sent as a Bearer token on V5 API calls only", {
   hdr <- function(req) httr2::req_get_headers(req, redacted = "reveal")
   seen <- NULL
   capture <- function(req) {
@@ -411,7 +411,7 @@ test_that("DELPHI_EPIDATA_ACCESS_KEY is sent as a Bearer token on cast calls onl
   }
   withr::local_envvar(DELPHI_EPIDATA_KEY = "", DELPHI_EPIDATA_ACCESS_KEY = "env_x")
 
-  # cast, no access_key argument: the env var is used
+  # V5 API, no access_key argument: the env var is used
   with_mock_perform(capture, suppressWarnings(try(epidata_meta(), silent = TRUE)))
   expect_false(is.null(seen))
   expect_identical(hdr(seen)$Authorization, "Bearer env_x")

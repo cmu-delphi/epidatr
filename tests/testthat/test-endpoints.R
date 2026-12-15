@@ -219,7 +219,7 @@ test_that("epidata* and epidata_meta work as expected", {
   expect_no_match(call_as_of_wildcard$request$url, "snapshot_date=")
 })
 
-test_that("geo_values and reference_time are sent as cast-API query params", {
+test_that("geo_values and reference_time are sent as V5 API query params", {
   fa <- fetch_args_list(dry_run = TRUE)
   for (f in list(epidata_snapshot, epidata_archive)) {
     url <- f(
@@ -252,7 +252,7 @@ test_that("format_geo_values() accepts vectors, lists, and comma-joined strings"
   expect_error(format_geo_values(list(1, 2)))
 })
 
-test_that("format_time_filter() maps timesets onto the cast-API grammar", {
+test_that("format_time_filter() maps timesets onto the V5 API grammar", {
   ref <- function(x) format_time_filter(x, "reference_time")
   expect_null(ref("*"))
   # No equality operator in the API: single dates become one-day ranges, OR'd
@@ -328,7 +328,7 @@ test_that("an unusable snapshot_date is an error, not snapshot_date=NA", {
   expect_s3_class(epidata_aux("nwss", snapshot_date = "latest", fetch_args = fa), "epidata_call")
 })
 
-test_that("fetch_args_list(limit=) is forwarded to the cast-API request and validated", {
+test_that("fetch_args_list(limit=) is forwarded to the V5 API request and validated", {
   fa <- fetch_args_list(limit = 100, dry_run = TRUE)
   calls <- list(
     epidata_snapshot(source = "nssp", signals = "sig1", geo_type = "state", fetch_args = fa),
@@ -353,7 +353,7 @@ test_that("fetch_args_list(limit=) is forwarded to the cast-API request and vali
   expect_error(fetch_args_list(limit = -2), class = "epidatr__invalid_limit")
 })
 
-test_that("access_key warns when set on a non-cast (V4) endpoint and is ignored", {
+test_that("access_key warns when set on a V4 endpoint and is ignored", {
   withr::local_options(rlib_warning_verbosity = "verbose")
   expect_warning(
     pub_covidcast(
@@ -378,7 +378,7 @@ test_that("access_key warns when set on a non-cast (V4) endpoint and is ignored"
   )
 })
 
-test_that("limit warns when set on a non-cast (V4) endpoint and is silently ignored", {
+test_that("limit warns when set on a V4 endpoint and is silently ignored", {
   expect_warning(
     pub_covidcast(
       source = "jhu-csse",
@@ -692,7 +692,7 @@ test_that("epidata_snapshot warns generically on a valid-but-empty query", {
   })
 })
 
-test_that("fetch_args_list(return_empty = TRUE) suppresses cast-API empty errors/warnings", {
+test_that("fetch_args_list(return_empty = TRUE) suppresses V5 API empty errors/warnings", {
   handler <- function(req) {
     if (grepl("metadata/", req$url)) {
       stop("metadata endpoint should not be requested when return_empty is TRUE")

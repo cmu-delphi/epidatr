@@ -157,7 +157,7 @@ test_that("parse_api_timestamp_to_datetime works on timestamps", {
   expect_identical(parse_api_timestamp_to_datetime(NA), as.POSIXct(NA))
 })
 
-test_that("parse_api_datetimetz parses cast-API UTC timestamp strings", {
+test_that("parse_api_datetimetz parses V5 API UTC timestamp strings", {
   expect_equal(
     parse_api_datetimetz("2025-10-16T13:45:00Z"),
     as.POSIXct("2025-10-16 13:45:00", tz = "UTC")
@@ -180,7 +180,7 @@ test_that("parse_api_datetimetz parses cast-API UTC timestamp strings", {
 })
 
 test_that("parse_date_or_datetimetz picks the parser per response", {
-  # What the cast-API serves now: date-stamped releases at noon UTC and real
+  # What the V5 API serves now: date-stamped releases at noon UTC and real
   # pull times as-is
   timestamps <- c(NA, "2025-10-03T12:00:00Z", "2025-10-16T13:45:00Z")
   expected <- as.POSIXct(

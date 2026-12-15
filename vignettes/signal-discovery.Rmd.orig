@@ -25,7 +25,7 @@ The V5 API is the primary interface for active epidemiological surveillance data
 
 ### Online documentation and EpiPortal
 
-The online documentation lists all data sources and signals available through the [Delphi V5 API](https://cmu-delphi.github.io/delphi-epidata/api/v5_signals.html).
+The online documentation lists all Epidata API sources and signals available through the [Delphi V5 API](https://cmu-delphi.github.io/delphi-epidata/api/v5_signals.html). In the Epidata API, a source is Delphi's standardized dataset identifier (for example, `nssp` or `fluview_ilinet`), which is distinct from the original data provider that supplies the underlying data (such as the CDC).
 
 For an interactive visual exploration, the [Delphi EpiPortal](https://delphi.cmu.edu/epiportal/) lets you filter sources and signals by disease, pathogen, geography, and date range, view live preview charts, and copy query code.
 
@@ -135,7 +135,7 @@ Datasets that originated in the legacy API like `pub_covidcast()`, `pub_covidcas
 
 ### Exploring legacy COVIDcast sources with `covidcast_epidata()`
 
-For datasets still queried through the legacy `pub_covidcast()` function, `covidcast_epidata()` describes all available COVIDcast data sources and signals:
+For datasets still queried through the legacy V4 `pub_covidcast()` function, `covidcast_epidata()` describes all available COVIDcast API sources and signals:
 
 ```{r}
 covid_sources <- covidcast_epidata()
@@ -206,7 +206,7 @@ suppressMessages(invisible(capture.output(endpts <- avail_endpoints())))
 knitr::kable(endpts)
 ```
 
-`cast_api_queries()` groups `epidata_snapshot()`, `epidata_archive()`, and `epidata()`, which share a single documentation page; `epidata_meta()` and `epidata_aux()` each have their own page, so they get their own row.
+`v5_api_queries()` groups `epidata_snapshot()`, `epidata_archive()`, and `epidata()`, which share a single documentation page; `epidata_meta()` and `epidata_aux()` each have their own page, so they get their own row.
 
 ### Examples
 

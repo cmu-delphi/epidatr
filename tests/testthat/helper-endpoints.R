@@ -2,7 +2,7 @@
 # a thunk taking `fetch_args`, so the same table drives:
 #   - request-URL snapshot tests (test-endpoint-urls.R, dry_run, no network)
 #   - live fetch + parse checks (test-live.R, real requests)
-# Rows with `live = FALSE` are URL-snapshot only (the cast API already has
+# Rows with `live = FALSE` are URL-snapshot only (the V5 API already has
 # dedicated live coverage in test-live.R's cast_queries loop).
 #
 # To cover a new endpoint, add a row here: it gets URL and live coverage.

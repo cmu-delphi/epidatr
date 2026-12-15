@@ -386,7 +386,7 @@ parse_api_timestamp_to_datetime <- function(value) {
   as.POSIXct(as.numeric(value), origin = "1970-01-01")
 }
 
-#' Parses a cast-API UTC timestamp string to a `POSIXct`
+#' Parses a V5 API UTC timestamp string to a `POSIXct`
 #'
 #' Accepts ISO 8601 (e.g. "2025-10-16T13:45:00Z") and the Postgres text form
 #' (e.g. "2025-10-16 13:45:00.123456+00"), with or without fractional seconds.
@@ -398,7 +398,7 @@ parse_api_datetimetz <- function(value) {
   as.POSIXct(value, format = "%Y-%m-%dT%H:%M:%OSZ", tz = "UTC")
 }
 
-#' Parses a cast-API report time, which is either a UTC timestamp or a bare
+#' Parses a V5 API report time, which is either a UTC timestamp or a bare
 #' date
 #'
 #' Timestamps go through [parse_api_datetimetz()] to a UTC `POSIXct`. Anything

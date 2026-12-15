@@ -2,7 +2,7 @@
 % Please edit documentation in R/check.R
 \name{format_report_time_bound}
 \alias{format_report_time_bound}
-\title{Format a report-time-family value the way the cast-API accepts it.}
+\title{Format a report-time-family value the way the V5 API accepts it.}
 \usage{
 format_report_time_bound(value, name = "snapshot_date")
 }

@@ -35,7 +35,7 @@ fixture_specs <- function() {
     spec("classic-delphi.json", "application/json", function(fa) {
       pub_delphi(system = "ec", epiweek = 201501, fetch_args = fa)
     }),
-    # cast CSV, snapshot endpoint (pinned snapshot_date keeps the pull stable)
+    # V5 API CSV, snapshot endpoint (pinned snapshot_date keeps the pull stable)
     spec("cast-snapshot.csv", "text/csv", function(fa) {
       epidata_snapshot(
         source = "nssp",
@@ -45,7 +45,7 @@ fixture_specs <- function() {
         fetch_args = fa
       )
     }),
-    # cast CSV, archive endpoint (single-day range for one version slice)
+    # V5 API CSV, archive endpoint (single-day range for one version slice)
     spec("cast-archive.csv", "text/csv", function(fa) {
       epidata_archive(
         source = "nssp",
@@ -55,11 +55,11 @@ fixture_specs <- function() {
         fetch_args = fa
       )
     }),
-    # cast metadata JSON
+    # V5 API metadata JSON
     spec("cast-meta.json", "application/json", function(fa) {
       epidata_meta(source = "nssp", fetch_args = fa)
     }),
-    # cast aux_data CSV (base-pull mode); nwss aux only has recent report_times
+    # V5 API aux_data CSV (base-pull mode); nwss aux only has recent report_times
     # and sewershed geo_values are numeric ids
     spec("aux-data.csv", "text/csv", function(fa) {
       epidata_aux(

@@ -57,7 +57,7 @@ test_that("assert_report_time_param", {
 test_that("format_report_time_bound", {
   cases <- list(
     # Already-formatted UTC timestamps pass through unchanged, including the
-    # cast-API's optional seconds and optional fractional seconds
+    # V5 API's optional seconds and optional fractional seconds
     list("2025-10-16T13:45:00Z", "2025-10-16T13:45:00Z"),
     list("2025-10-16T13:45Z", "2025-10-16T13:45Z"),
     list("2025-10-16T13:45:00.123456Z", "2025-10-16T13:45:00.123456Z"),

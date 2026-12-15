@@ -2,13 +2,13 @@
 % Please edit documentation in R/check.R
 \name{assert_limit_param}
 \alias{assert_limit_param}
-\title{Allows the cast-API \code{limit} param: NULL (no limit), -1 (no limit), or a
+\title{Allows the V5 API \code{limit} param: NULL (no limit), -1 (no limit), or a
 positive integer}
 \usage{
 assert_limit_param(value)
 }
 \description{
-Allows the cast-API \code{limit} param: NULL (no limit), -1 (no limit), or a
+Allows the V5 API \code{limit} param: NULL (no limit), -1 (no limit), or a
 positive integer
 }
 \keyword{internal}

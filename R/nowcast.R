@@ -1,4 +1,4 @@
-# Wrappers for the cast-API (v5) nowcast routes under `nowcast/`.
+# Wrappers for the V5 API nowcast routes under `nowcast/`.
 
 nowcast_data_meta <- list(
   create_epidata_field_info("artifact_id", "text"),
@@ -96,7 +96,7 @@ nowcast_data_call <- function(
 #'
 #' @description
 #' Fetch Delphi's nowcasts of signals that are still being revised, from the
-#' cast-API (v5).
+#' V5 API.
 #' Each row is one output (such as a quantile) of one nowcast, made on
 #' `report_time` for `reference_time`, with `horizon` the offset between them.
 #'
@@ -108,7 +108,7 @@ nowcast_data_call <- function(
 #' Each nowcaster configuration has an `artifact_id`.
 #' Use [epidata_nowcast_meta()] to find the available signals and artifacts.
 #'
-#' @inheritParams cast_api_queries
+#' @inheritParams v5_api_queries
 #' @param source string. The nowcast source, one of `"nhsn"`, `"nssp"`,
 #'   `"claims_inpatient"`, or `"claims_outpatient"`.
 #' @param signals character vector. One or more signals to query; comma-joined

@@ -1,4 +1,4 @@
-# Live integration tests for the cast (v5) API endpoints.
+# Live integration tests for the V5 API endpoints.
 # Runs under `just test-live-cast` (sets EPIDATR_LIVE_TEST=TRUE).
 # Set EPIDATR_CAST_BASE_URL to point at a non-default server, e.g.:
 #   just test-live-cast --cast-url http://localhost:8005/epidata/v5/
@@ -15,7 +15,7 @@ cast_queries <- tibble::tribble(
 )
 # nolint end
 
-test_that("cast versioning args reach the server (snapshot_date, report_time_query)", {
+test_that("V5 API versioning args reach the server (snapshot_date, report_time_query)", {
   skip_unless_live()
   fa <- live_cast_fetch_args()
   snap <- epidata_snapshot(
@@ -65,7 +65,7 @@ test_that("cast versioning args reach the server (snapshot_date, report_time_que
   expect_true(all(as.Date(arch_range$report_time, tz = "UTC") <= as.Date("2025-06-01")))
 })
 
-test_that("epidata_meta returns signals + geo_types for each cast source", {
+test_that("epidata_meta returns signals + geo_types for each V5 API source", {
   skip_unless_live()
   fa <- live_cast_fetch_args()
   for (src in unique(cast_queries$source)) {

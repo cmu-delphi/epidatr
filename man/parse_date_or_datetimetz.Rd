@@ -2,7 +2,7 @@
 % Please edit documentation in R/model.R
 \name{parse_date_or_datetimetz}
 \alias{parse_date_or_datetimetz}
-\title{Parses a cast-API report time, which is either a UTC timestamp or a bare
+\title{Parses a V5 API report time, which is either a UTC timestamp or a bare
 date}
 \usage{
 parse_date_or_datetimetz(value)

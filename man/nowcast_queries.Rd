@@ -93,7 +93,7 @@ A \code{\link[tibble:tibble]{tibble::tibble}} in long format, with columns \code
 }
 \description{
 Fetch Delphi's nowcasts of signals that are still being revised, from the
-cast-API (v5).
+V5 API.
 Each row is one output (such as a quantile) of one nowcast, made on
 \code{report_time} for \code{reference_time}, with \code{horizon} the offset between them.
 \itemize{
