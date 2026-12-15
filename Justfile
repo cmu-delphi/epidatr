@@ -81,14 +81,14 @@ min-r:
 test:
     Rscript -e "devtools::test()"
 
-# Run the live API tests. --pvt adds pvt_* endpoints (needs a key with private access); --cast-url points cast tests at another server.
+# Run the live API tests. --pvt adds pvt_* endpoints (needs a key with private access); --cast-url points V5 API tests at another server.
 [arg("pvt", long, value="TRUE")]
 [arg("cast_url", long="cast-url")]
 [group("test")]
 test-live pvt="FALSE" cast_url="":
     EPIDATR_LIVE_TEST=TRUE EPIDATR_TEST_PVT={{ pvt }} EPIDATR_CAST_BASE_URL={{ quote(cast_url) }} Rscript -e "devtools::test(filter = 'live')"
 
-# Run only the live cast-API tests, e.g. `just test-live-cast --cast-url http://localhost:8005/epidata/v5/`.
+# Run only the live V5 API tests, e.g. `just test-live-cast --cast-url http://localhost:8005/epidata/v5/`.
 [arg("cast_url", long="cast-url")]
 [group("test")]
 test-live-cast cast_url="":
