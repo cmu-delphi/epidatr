@@ -216,7 +216,9 @@ format_geo_values <- function(geo_values) {
     return(invisible(NULL))
   }
 
-  empty_indicators <- setdiff(indicators, fetched[["indicator"]])
+  # Unparsed responses can still carry the API's `signal` column name.
+  returned <- if ("indicator" %in% names(fetched)) fetched[["indicator"]] else fetched[["signal"]]
+  empty_indicators <- setdiff(indicators, returned)
   empty_geo_types <- if ("geo_type" %in% names(fetched)) {
     setdiff(geo_type, fetched[["geo_type"]])
   } else if (nrow(fetched) == 0) {
