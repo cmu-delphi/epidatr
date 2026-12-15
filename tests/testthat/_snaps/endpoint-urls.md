@@ -112,19 +112,19 @@
       pub_wiki day wildcard
         https://api.delphi.cmu.edu/epidata/wiki/?articles=avian_influenza&dates=10000101-30000101&language=en
       epidata_snapshot
-        https://delphi.cmu.edu/epidata/v5/snapshot/?source=nssp&indicator=pct_ed_visits_influenza&geo_type=state&geo_value=pa&snapshot_date=2025-01-01
+        https://delphi.cmu.edu/epidata/v5/snapshot/?source=nssp&signal=pct_ed_visits_influenza&geo_type=state&geo_value=pa&snapshot_date=2025-01-01
       epidata_archive
-        https://delphi.cmu.edu/epidata/v5/archive/?source=nssp&indicator=pct_ed_visits_influenza&geo_type=state&geo_value=pa&report_time_query=%3C2025-06-01
+        https://delphi.cmu.edu/epidata/v5/archive/?source=nssp&signal=pct_ed_visits_influenza&geo_type=state&geo_value=pa&report_time_query=%3C2025-06-01
       epidata_aux
         https://delphi.cmu.edu/epidata/v5/aux_data/?source=nwss&report_time_query=%3C2025-06-01&filtered_keys=pcr_target%3Asars-cov-2&columns=geo_value%2Cpopulation_served
       epidata_nowcast_snapshot
-        https://delphi.cmu.edu/epidata/v5/nowcast/snapshot/?source=nhsn&indicator=confirmed_admissions_flu_ew&geo_type=state&geo_value=pa&horizon=0%2C-1&artifact_id=recommended&snapshot_date=2026-12-01
+        https://delphi.cmu.edu/epidata/v5/nowcast/snapshot/?source=nhsn&signal=confirmed_admissions_flu_ew&geo_type=state&geo_value=pa&horizon=0%2C-1&artifact_id=recommended&snapshot_date=2026-12-01
       epidata_nowcast_archive
-        https://delphi.cmu.edu/epidata/v5/nowcast/archive/?source=nhsn&indicator=confirmed_admissions_flu_ew&geo_value=pa&artifact_id=all&report_time_query=%3C2026-12-01
+        https://delphi.cmu.edu/epidata/v5/nowcast/archive/?source=nhsn&signal=confirmed_admissions_flu_ew&geo_value=pa&artifact_id=all&report_time_query=%3C2026-12-01
       epidata_nowcast_meta
         https://delphi.cmu.edu/epidata/v5/nowcast/metadata/?source=nhsn&nowcaster=recommended&artifact_id=recommended&param_keys=ref_lag%3A28
       epidata_nowcast_runs
         https://delphi.cmu.edu/epidata/v5/nowcast/metadata/runs/?source=nhsn&nowcaster=all&artifact_id=cd8f21f0af76fe06&columns=run_id%2Ccreated_at
       epidata dispatcher
-        https://delphi.cmu.edu/epidata/v5/archive/?source=nssp&indicator=pct_ed_visits_influenza&geo_type=state&geo_value=pa
+        https://delphi.cmu.edu/epidata/v5/archive/?source=nssp&signal=pct_ed_visits_influenza&geo_type=state&geo_value=pa
 
