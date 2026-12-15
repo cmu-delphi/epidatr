@@ -8,7 +8,7 @@ nowcast_data_meta <- list(
   create_epidata_field_info("horizon", "int"),
   create_epidata_field_info("geo_type", "text"),
   create_epidata_field_info("geo_value", "text"),
-  create_epidata_field_info("signal", "text"),
+  create_epidata_field_info("indicator", "text"),
   create_epidata_field_info("output_type", "text"),
   # Quantile levels, or empty for point outputs such as "mean".
   create_epidata_field_info("output_type_id", "text"),
@@ -39,13 +39,13 @@ nowcast_recommended_key <- function(epidata_call, fetch_args) {
   }
   recommended <- epidata_nowcast_meta(
     url$query$source,
-    signals = url$query$signal,
+    indicators = url$query$indicator,
     fetch_args = fetch_args_list(
       timeout_seconds = fetch_args$timeout_seconds,
       access_key = fetch_args$access_key
     )
   )
-  paste(sort(paste(recommended$signal, recommended$geo_type, recommended$artifact_id, sep = "|")), collapse = ",")
+  paste(sort(paste(recommended$indicator, recommended$geo_type, recommended$artifact_id, sep = "|")), collapse = ",")
 }
 
 #' Shared request builder for the nowcast snapshot and archive routes.
@@ -55,7 +55,7 @@ nowcast_data_call <- function(
   endpoint,
   version_params,
   source,
-  signals,
+  indicators,
   geo_type,
   geo_values,
   reference_time,
@@ -65,7 +65,7 @@ nowcast_data_call <- function(
   fetch_args
 ) {
   assert_character_param("source", source, len = 1)
-  assert_character_param("signals", signals)
+  assert_character_param("indicators", indicators)
   assert_character_param("geo_type", geo_type, len = 1, required = FALSE)
   assert_integerish_param("horizon", horizon, required = FALSE)
   assert_character_param("columns", columns, required = FALSE)
@@ -74,7 +74,7 @@ nowcast_data_call <- function(
     params = c(
       list(
         source = source,
-        signal = split_comma_param("signals", signals),
+        indicator = split_comma_param("indicators", indicators),
         geo_type = geo_type,
         geo_value = format_geo_values(geo_values),
         reference_times = format_time_filter(reference_time, "reference_time"),
@@ -95,7 +95,7 @@ nowcast_data_call <- function(
 #' Nowcast snapshot and archive queries
 #'
 #' @description
-#' Fetch Delphi's nowcasts of signals that are still being revised, from the
+#' Fetch Delphi's nowcasts of indicators that are still being revised, from the
 #' cast-API (v5).
 #' Each row is one output (such as a quantile) of one nowcast, made on
 #' `report_time` for `reference_time`, with `horizon` the offset between them.
@@ -106,21 +106,22 @@ nowcast_data_call <- function(
 #'   `report_time`.
 #'
 #' Each nowcaster configuration has an `artifact_id`.
-#' Use [epidata_nowcast_meta()] to find the available signals and artifacts.
+#' Use [epidata_nowcast_meta()] to find the available indicators and artifacts.
 #'
 #' @inheritParams cast_api_queries
 #' @param source string. The nowcast source, one of `"nhsn"`, `"nssp"`,
 #'   `"claims_inpatient"`, or `"claims_outpatient"`.
-#' @param signals character vector. One or more signals to query; comma-joined
-#'   strings are also accepted.
+#' @param indicators character vector. One or more indicators to query;
+#'   comma-joined strings are also accepted.
+#' @param signals `r lifecycle::badge("deprecated")` Use `indicators` instead.
 #' @param geo_type string or `NULL`. One geography type (e.g. `"state"`).
 #'   `NULL` (default) returns all geography types.
 #' @param horizon integer vector or `NULL`. Horizons to return, in days or
-#'   weeks to match the signal (e.g. `c(0, -1, -2)`). `NULL` (default) returns
+#'   weeks to match the indicator (e.g. `c(0, -1, -2)`). `NULL` (default) returns
 #'   all horizons.
 #' @param artifact_id character vector. Which nowcaster configurations to
 #'   return. `"recommended"` (default) returns the recommended artifact of each
-#'   signal and geo type across all nowcasters. To use another nowcaster, look
+#'   indicator and geo type across all nowcasters. To use another nowcaster, look
 #'   up its artifact IDs with [epidata_nowcast_meta()]. `"all"` returns
 #'   every artifact. Otherwise, one or more 16-character hex artifact
 #'   IDs.
@@ -128,7 +129,7 @@ nowcast_data_call <- function(
 #'   (default) returns all columns.
 #' @return A [`tibble::tibble`] in long format, with columns `artifact_id`,
 #'   `nowcaster`, `report_time`, `reference_time`, `horizon`, `geo_type`,
-#'   `geo_value`, `signal`, `output_type`, `output_type_id`, and `value`.
+#'   `geo_value`, `indicator`, `output_type`, `output_type_id`, and `value`.
 #'
 #' @section Caching:
 #' The API picks the `"recommended"` artifacts from its current
@@ -142,7 +143,7 @@ nowcast_data_call <- function(
 #' \dontrun{
 #' epidata_nowcast_snapshot(
 #'   source = "nhsn",
-#'   signals = "confirmed_admissions_flu_ew",
+#'   indicators = "confirmed_admissions_flu_ew",
 #'   geo_type = "state",
 #'   geo_values = "pa",
 #'   horizon = c(0, -1)
@@ -156,7 +157,7 @@ NULL
 #' @export
 epidata_nowcast_snapshot <- function(
   source,
-  signals,
+  indicators,
   geo_type = NULL,
   geo_values = NULL,
   reference_time = NULL,
@@ -164,14 +165,19 @@ epidata_nowcast_snapshot <- function(
   artifact_id = "recommended",
   snapshot_date = NULL,
   columns = NULL,
+  signals = lifecycle::deprecated(),
   fetch_args = fetch_args_list()
 ) {
+  if (lifecycle::is_present(signals)) {
+    lifecycle::deprecate_warn("1.5.0", "epidata_nowcast_snapshot(signals)", "epidata_nowcast_snapshot(indicators)")
+    indicators <- signals
+  }
   assert_report_time_param("snapshot_date", snapshot_date, len = 1, required = FALSE)
   nowcast_data_call(
     endpoint = "nowcast/snapshot/",
     version_params = list(snapshot_date = format_report_time_bound(snapshot_date)),
     source = source,
-    signals = signals,
+    indicators = indicators,
     geo_type = geo_type,
     geo_values = geo_values,
     reference_time = reference_time,
@@ -186,7 +192,7 @@ epidata_nowcast_snapshot <- function(
 #' @export
 epidata_nowcast_archive <- function(
   source,
-  signals,
+  indicators,
   geo_type = NULL,
   geo_values = NULL,
   reference_time = NULL,
@@ -194,15 +200,20 @@ epidata_nowcast_archive <- function(
   artifact_id = "recommended",
   report_time = "*",
   columns = NULL,
+  signals = lifecycle::deprecated(),
   fetch_args = fetch_args_list()
 ) {
+  if (lifecycle::is_present(signals)) {
+    lifecycle::deprecate_warn("1.5.0", "epidata_nowcast_archive(signals)", "epidata_nowcast_archive(indicators)")
+    indicators <- signals
+  }
   nowcast_data_call(
     endpoint = "nowcast/archive/",
     version_params = list(
       report_time_query = format_time_filter(report_time, "report_time", bare_dates = FALSE)
     ),
     source = source,
-    signals = signals,
+    indicators = indicators,
     geo_type = geo_type,
     geo_values = geo_values,
     reference_time = reference_time,
@@ -227,12 +238,12 @@ epidata_nowcast_archive <- function(
 #'
 #' @inheritParams nowcast_queries
 #' @param nowcaster string. `"recommended"` (default) returns the recommended
-#'   artifact of each signal across all nowcasters, which the data functions
+#'   artifact of each indicator across all nowcasters, which the data functions
 #'   use; with it, `artifact_id` must stay `"recommended"`. A nowcaster name
 #'   (e.g. `"autodelphirf"`) returns only that nowcaster's artifacts, and
 #'   `"all"` returns the artifacts of every nowcaster.
-#' @param signals character vector or `NULL`. Signals to return. `NULL`
-#'   (default) returns all signals of the source.
+#' @param indicators character vector or `NULL`. Indicators to return. `NULL`
+#'   (default) returns all indicators of the source.
 #' @param artifact_id character vector. `"recommended"` (default) returns the
 #'   recommended artifacts of the `nowcaster`: for a name or `"all"`, the
 #'   recommendation of each nowcaster. `"all"` returns every artifact.
@@ -241,7 +252,7 @@ epidata_nowcast_archive <- function(
 #'   `training_days = c(189, 365)`. Each key accepts one or more values
 #'   (matched as OR).
 #' @param columns character vector or `NULL`. Columns to return. `NULL`
-#'   (default) returns `nowcaster`, `source`, `signal`, `artifact_id`,
+#'   (default) returns `nowcaster`, `source`, `indicator`, `artifact_id`,
 #'   `created_at`, `obsolete_at`, `train_data_start`, and `train_data_end`.
 #'   `run_id`, `params` (a JSON string), and `data_hash` are also available.
 #' @inheritParams .epidatr_shared_params
@@ -264,26 +275,31 @@ epidata_nowcast_meta <- function(
   source,
   ...,
   nowcaster = "recommended",
-  signals = NULL,
+  indicators = NULL,
   artifact_id = "recommended",
+  signals = lifecycle::deprecated(),
   fetch_args = fetch_args_list()
 ) {
+  if (lifecycle::is_present(signals)) {
+    lifecycle::deprecate_warn("1.5.0", "epidata_nowcast_meta(signals)", "epidata_nowcast_meta(indicators)")
+    indicators <- signals
+  }
   assert_character_param("source", source, len = 1)
   assert_character_param("nowcaster", nowcaster, len = 1)
-  assert_character_param("signals", signals, required = FALSE)
+  assert_character_param("indicators", indicators, required = FALSE)
   call <- create_epidata_call(
     endpoint = "nowcast/metadata/",
     params = list(
       source = source,
       nowcaster = nowcaster,
-      signal = if (!is.null(signals)) split_comma_param("signals", signals),
+      indicator = if (!is.null(indicators)) split_comma_param("indicators", indicators),
       artifact_id = format_artifact_id(artifact_id),
       param_keys = .serialize_key_filters(rlang::list2(...))
     ),
     meta = list(
       create_epidata_field_info("nowcaster", "text"),
       create_epidata_field_info("source", "text"),
-      create_epidata_field_info("signal", "text"),
+      create_epidata_field_info("indicator", "text"),
       create_epidata_field_info("artifact_id", "text"),
       create_epidata_field_info("first_run_time", "datetimetz"),
       create_epidata_field_info("latest_run_time", "datetimetz"),
@@ -381,7 +397,7 @@ epidata_nowcast_runs <- function(
       create_epidata_field_info("run_id", "int"),
       create_epidata_field_info("nowcaster", "text"),
       create_epidata_field_info("source", "text"),
-      create_epidata_field_info("signal", "text"),
+      create_epidata_field_info("indicator", "text"),
       create_epidata_field_info("artifact_id", "text"),
       create_epidata_field_info("params", "text"),
       create_epidata_field_info("created_at", "datetimetz"),

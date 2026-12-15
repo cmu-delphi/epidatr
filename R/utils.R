@@ -196,19 +196,19 @@ format_geo_values <- function(geo_values) {
 
 #' Diagnose an empty (or partially empty) cast-API result.
 #'
-#' On a partial result (some rows returned), warns about the signals/geo_types
+#' On a partial result (some rows returned), warns about the indicators/geo_types
 #' that returned nothing, noting any that `epidata_meta()` says don't exist.
-#' On a fully empty result, errors on an invalid `geo_type`/`signals` and warns
+#' On a fully empty result, errors on an invalid `geo_type`/`indicators` and warns
 #' generically otherwise. No-op when `fetch_args$return_empty` is `TRUE`.
 #' @param fetched the combined server response (a data frame)
-#' @param source,signals,geo_type the query parameters, for error/warning
+#' @param source,indicators,geo_type the query parameters, for error/warning
 #'   messages and for looking up `epidata_meta()`
 #' @param fetch_args a `fetch_args` object
 #' @keywords internal
 .check_cast_empty <- function(
   fetched,
   source,
-  signals,
+  indicators,
   geo_type,
   fetch_args
 ) {
@@ -216,7 +216,7 @@ format_geo_values <- function(geo_values) {
     return(invisible(NULL))
   }
 
-  empty_signals <- setdiff(signals, fetched[["signal"]])
+  empty_indicators <- setdiff(indicators, fetched[["indicator"]])
   empty_geo_types <- if ("geo_type" %in% names(fetched)) {
     setdiff(geo_type, fetched[["geo_type"]])
   } else if (nrow(fetched) == 0) {
@@ -226,14 +226,14 @@ format_geo_values <- function(geo_values) {
     character()
   }
   meta <- NULL
-  if (length(empty_signals) > 0 || length(empty_geo_types) > 0) {
+  if (length(empty_indicators) > 0 || length(empty_geo_types) > 0) {
     meta <- tryCatch(
       epidata_meta(source, fetch_args = fetch_args),
       error = function(e) NULL
     )
   }
-  bad_signals <- if (!is.null(meta)) {
-    setdiff(empty_signals, meta$signals)
+  bad_indicators <- if (!is.null(meta)) {
+    setdiff(empty_indicators, meta$indicators)
   } else {
     character()
   }
@@ -246,10 +246,10 @@ format_geo_values <- function(geo_values) {
   if (nrow(fetched) > 0) {
     # Partial result: warn about the empty parts, but never discard returned data.
     msg <- c()
-    if (length(empty_signals) > 0) {
+    if (length(empty_indicators) > 0) {
       msg <- c(
         msg,
-        "!" = "No data returned for signal{?s} {.val {empty_signals}}."
+        "!" = "No data returned for indicator{?s} {.val {empty_indicators}}."
       )
     }
     if (length(empty_geo_types) > 0) {
@@ -258,11 +258,11 @@ format_geo_values <- function(geo_values) {
         "!" = "No data returned for geo_type{?s} {.val {empty_geo_types}}."
       )
     }
-    if (length(bad_signals) > 0) {
+    if (length(bad_indicators) > 0) {
       msg <- c(
         msg,
-        "x" = "{.val {bad_signals}} {?is/are} not {?an /}available signal{?s} for \\
-        source {.val {source}}. Available signals: {.val {meta$signals}}."
+        "x" = "{.val {bad_indicators}} {?is/are} not {?an /}available indicator{?s} for \\
+        source {.val {source}}. Available indicators: {.val {meta$indicators}}."
       )
     }
     if (length(bad_geo_types) > 0) {
@@ -273,7 +273,7 @@ format_geo_values <- function(geo_values) {
       )
     }
     if (length(msg) > 0) {
-      cli::cli_warn(msg, class = "epidatr__empty_signals")
+      cli::cli_warn(msg, class = "epidatr__empty_indicators")
     }
     return(invisible(NULL))
   }
@@ -286,11 +286,11 @@ format_geo_values <- function(geo_values) {
       class = "epidatr__epidata__invalid_geo_type"
     )
   }
-  if (length(bad_signals) > 0) {
+  if (length(bad_indicators) > 0) {
     cli::cli_abort(
-      "{.val {bad_signals}} {?is/are} not {?an /}available signal{?s} for source {.val {source}}. \\
-       Available signals: {.val {meta$signals}}.",
-      class = "epidatr__epidata__invalid_signals"
+      "{.val {bad_indicators}} {?is/are} not {?an /}available indicator{?s} for source {.val {source}}. \\
+       Available indicators: {.val {meta$indicators}}.",
+      class = "epidatr__epidata__invalid_indicators"
     )
   }
 

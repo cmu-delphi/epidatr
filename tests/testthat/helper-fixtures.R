@@ -39,7 +39,7 @@ fixture_specs <- function() {
     spec("cast-snapshot.csv", "text/csv", function(fa) {
       epidata_snapshot(
         source = "nssp",
-        signals = "pct_ed_visits_influenza",
+        indicators = "pct_ed_visits_influenza",
         geo_type = "nation",
         snapshot_date = "2025-01-01",
         fetch_args = fa
@@ -49,7 +49,7 @@ fixture_specs <- function() {
     spec("cast-archive.csv", "text/csv", function(fa) {
       epidata_archive(
         source = "nssp",
-        signals = "pct_ed_visits_influenza",
+        indicators = "pct_ed_visits_influenza",
         geo_type = "nation",
         report_time = epirange("2024-12-27", "2024-12-27"),
         fetch_args = fa

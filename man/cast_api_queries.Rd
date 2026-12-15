@@ -9,7 +9,7 @@
 \usage{
 epidata_snapshot(
   source,
-  signals,
+  indicators,
   geo_type,
   geo_values = NULL,
   reference_time = NULL,
@@ -18,12 +18,13 @@ epidata_snapshot(
   fill_method = NULL,
   snapshot_date = NULL,
   as_of = lifecycle::deprecated(),
+  signals = lifecycle::deprecated(),
   fetch_args = fetch_args_list()
 )
 
 epidata_archive(
   source,
-  signals,
+  indicators,
   geo_type,
   geo_values = NULL,
   reference_time = NULL,
@@ -32,12 +33,13 @@ epidata_archive(
   fill_method = NULL,
   report_time = "*",
   issues = lifecycle::deprecated(),
+  signals = lifecycle::deprecated(),
   fetch_args = fetch_args_list()
 )
 
 epidata(
   source,
-  signals,
+  indicators,
   geo_type,
   geo_values = NULL,
   reference_time = NULL,
@@ -48,6 +50,7 @@ epidata(
   as_of = lifecycle::deprecated(),
   report_time = NULL,
   issues = lifecycle::deprecated(),
+  signals = lifecycle::deprecated(),
   fetch_args = fetch_args_list()
 )
 }
@@ -55,16 +58,16 @@ epidata(
 \item{source}{string. The data source to query (e.g., \code{"nssp"}, \code{"nhsn"}).
 Use \code{\link[=epidata_meta]{epidata_meta()}} to discover available sources.}
 
-\item{signals}{character vector. One or more signals to query for the given
-source; comma-joined strings (e.g., \code{"sig1,sig2"}) are also accepted. Use
-\code{\link[=epidata_meta]{epidata_meta()}} to discover available signals. All signals are sent
-comma-joined in a single request per geo type (the cast-API only accepts
-one geo type per request) and the results are combined.}
+\item{indicators}{character vector. One or more indicators to query for the
+given source; comma-joined strings (e.g., \code{"ind1,ind2"}) are also accepted.
+Use \code{\link[=epidata_meta]{epidata_meta()}} to discover available indicators. All indicators are
+sent comma-joined in a single request per geo type (the cast-API only
+accepts one geo type per request) and the results are combined.}
 
 \item{geo_type}{character vector. One or more geography types to query
 (e.g., \code{"state"}, \code{"nation"}, \code{"county"}); comma-joined strings are also
 accepted. Use \code{\link[=epidata_meta]{epidata_meta()}} to discover available geo types for a given
-source and signal.}
+source and indicator.}
 
 \item{geo_values}{Optional. Geographies to return, as a character vector,
 a list, or comma-joined strings (e.g., \code{"ca,fl"}). \code{NULL} (default) or
@@ -86,7 +89,7 @@ accepts one or more values (matched as OR) and is sent server-side via the
 values for a key warns.}
 
 \item{fill_method}{string. Optional filter to an imputation method.
-The API provides alternatives of the same signal differing in how
+The API provides alternatives of the same indicator differing in how
 nulls were handled during geographic aggregation: \code{"source"} means no
 imputation or aggregation (raw source data), \code{"ave"} fills nulls with
 the average of neighboring values, and \code{"zero"} fills nulls with zero.
@@ -99,6 +102,8 @@ time of day is ignored, so \code{"2025-10-16T10:00:00Z"} and \code{"2025-10-16"}
 return the same release. \code{NULL} returns the latest available version.}
 
 \item{as_of}{\ifelse{html}{\href{https://lifecycle.r-lib.org/articles/stages.html#deprecated}{\figure{lifecycle-deprecated.svg}{options: alt='[Deprecated]'}}}{\strong{[Deprecated]}} Use \code{snapshot_date} instead.}
+
+\item{signals}{\ifelse{html}{\href{https://lifecycle.r-lib.org/articles/stages.html#deprecated}{\figure{lifecycle-deprecated.svg}{options: alt='[Deprecated]'}}}{\strong{[Deprecated]}} Use \code{indicators} instead.}
 
 \item{fetch_args}{\code{\link[=fetch_args_list]{fetch_args_list()}}. Additional arguments to pass
 to \code{fetch()}. See \code{fetch_args_list()} for details.}
@@ -124,15 +129,15 @@ controls the parsing, e.g. \code{fields} restricts the columns.
 }
 \description{
 \itemize{
-\item \code{epidata_snapshot} fetches a snapshot of signals as they appeared at a
+\item \code{epidata_snapshot} fetches a snapshot of indicators as they appeared at a
 specific date (or the latest available if \code{snapshot_date} is omitted).
-\item \code{epidata_archive} fetches the full version history of signals across all
+\item \code{epidata_archive} fetches the full version history of indicators across all
 available issues.
 \item \code{epidata} is a wrapper that routes to one of the above based
 on which versioning argument is supplied.
 }
 
-For a source's signals, geo types, and extra key columns, see its API docs,
+For a source's indicators, geo types, and extra key columns, see its API docs,
 e.g. NWSS: \url{https://cmu-delphi.github.io/delphi-epidata/api/v5-signals/nwss.html}.
 }
 \section{Data Versioning}{
@@ -145,12 +150,12 @@ supplied, \code{epidata} returns the latest available snapshot.
 
 \section{Empty results}{
 
-An invalid \code{geo_type} or \code{signals} value for the given \code{source} raises an
+An invalid \code{geo_type} or \code{indicators} value for the given \code{source} raises an
 error (class \code{epidatr__epidata__invalid_geo_type} or
-\code{epidatr__epidata__invalid_signals} respectively), looked up via
+\code{epidatr__epidata__invalid_indicators} respectively), looked up via
 \code{\link[=epidata_meta]{epidata_meta()}}. Otherwise, an empty result warns rather than failing
-silently: a warning of class \code{epidatr__empty_signals} if only some of the
-requested signals returned no data, or \code{epidatr__empty_result} if the whole
+silently: a warning of class \code{epidatr__empty_indicators} if only some of the
+requested indicators returned no data, or \code{epidatr__empty_result} if the whole
 query came back empty. Pass \code{fetch_args_list(return_empty = TRUE)} to
 suppress these errors and warnings and get an empty tibble back instead.
 }

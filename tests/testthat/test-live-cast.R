@@ -5,7 +5,7 @@
 
 # nolint start: commas_linter.
 cast_queries <- tibble::tribble(
-  ~source   , ~signal                       , ~geo_type   ,
+  ~source   , ~indicator                    , ~geo_type   ,
   "nssp"    , "pct_ed_visits_influenza"     , "state"     ,
   "nssp"    , "pct_ed_visits_influenza"     , "county"    ,
   "nhsn"    , "confirmed_admissions_flu_ew" , "state"     ,
@@ -20,7 +20,7 @@ test_that("cast versioning args reach the server (snapshot_date, report_time_que
   fa <- live_cast_fetch_args()
   snap <- epidata_snapshot(
     source = "nssp",
-    signals = "pct_ed_visits_influenza",
+    indicators = "pct_ed_visits_influenza",
     geo_type = "state",
     snapshot_date = "2025-01-01",
     fetch_args = fa
@@ -32,7 +32,7 @@ test_that("cast versioning args reach the server (snapshot_date, report_time_que
 
   arch_lt <- epidata_archive(
     source = "nssp",
-    signals = "pct_ed_visits_influenza",
+    indicators = "pct_ed_visits_influenza",
     geo_type = "state",
     report_time = "<2025-06-01",
     fetch_args = fa
@@ -44,7 +44,7 @@ test_that("cast versioning args reach the server (snapshot_date, report_time_que
   one_day <- as.Date(max(arch_lt$report_time), tz = "UTC")
   arch_eq <- epidata_archive(
     source = "nssp",
-    signals = "pct_ed_visits_influenza",
+    indicators = "pct_ed_visits_influenza",
     geo_type = "state",
     report_time = epirange(one_day, one_day),
     fetch_args = fa
@@ -55,7 +55,7 @@ test_that("cast versioning args reach the server (snapshot_date, report_time_que
   # epirange: both bounds go server-side as a "from:to" inclusive range
   arch_range <- epidata_archive(
     source = "nssp",
-    signals = "pct_ed_visits_influenza",
+    indicators = "pct_ed_visits_influenza",
     geo_type = "state",
     report_time = epirange("2025-01-01", "2025-06-01"),
     fetch_args = fa
@@ -65,13 +65,13 @@ test_that("cast versioning args reach the server (snapshot_date, report_time_que
   expect_true(all(as.Date(arch_range$report_time, tz = "UTC") <= as.Date("2025-06-01")))
 })
 
-test_that("epidata_meta returns signals + geo_types for each cast source", {
+test_that("epidata_meta returns indicators + geo_types for each cast source", {
   skip_unless_live()
   fa <- live_cast_fetch_args()
   for (src in unique(cast_queries$source)) {
     source_meta <- epidata_meta(source = src, fetch_args = fa)
     expect_type(source_meta, "list")
-    expect_true(length(source_meta$signals) > 0)
+    expect_true(length(source_meta$indicators) > 0)
     expect_true(length(source_meta$geo_types) > 0)
   }
 })
@@ -81,9 +81,9 @@ for (i in seq_len(nrow(cast_queries))) {
     row <- cast_queries[i, ]
     test_that(
       sprintf(
-        "epidata_snapshot + epidata_archive for source=%s signal=%s geo_type=%s",
+        "epidata_snapshot + epidata_archive for source=%s indicator=%s geo_type=%s",
         row$source,
-        row$signal,
+        row$indicator,
         row$geo_type
       ),
       {
@@ -91,7 +91,7 @@ for (i in seq_len(nrow(cast_queries))) {
         fa <- live_cast_fetch_args()
         snapshot <- epidata_snapshot(
           source = row$source,
-          signals = row$signal,
+          indicators = row$indicator,
           geo_type = row$geo_type,
           fetch_args = fa
         )
@@ -102,7 +102,7 @@ for (i in seq_len(nrow(cast_queries))) {
 
         archive <- epidata_archive(
           source = row$source,
-          signals = row$signal,
+          indicators = row$indicator,
           geo_type = row$geo_type,
           fetch_args = fa
         )

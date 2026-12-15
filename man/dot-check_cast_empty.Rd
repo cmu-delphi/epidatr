@@ -4,20 +4,20 @@
 \alias{.check_cast_empty}
 \title{Diagnose an empty (or partially empty) cast-API result.}
 \usage{
-.check_cast_empty(fetched, source, signals, geo_type, fetch_args)
+.check_cast_empty(fetched, source, indicators, geo_type, fetch_args)
 }
 \arguments{
 \item{fetched}{the combined server response (a data frame)}
 
-\item{source, signals, geo_type}{the query parameters, for error/warning
+\item{source, indicators, geo_type}{the query parameters, for error/warning
 messages and for looking up \code{epidata_meta()}}
 
 \item{fetch_args}{a \code{fetch_args} object}
 }
 \description{
-On a partial result (some rows returned), warns about the signals/geo_types
+On a partial result (some rows returned), warns about the indicators/geo_types
 that returned nothing, noting any that \code{epidata_meta()} says don't exist.
-On a fully empty result, errors on an invalid \code{geo_type}/\code{signals} and warns
+On a fully empty result, errors on an invalid \code{geo_type}/\code{indicators} and warns
 generically otherwise. No-op when \code{fetch_args$return_empty} is \code{TRUE}.
 }
 \keyword{internal}

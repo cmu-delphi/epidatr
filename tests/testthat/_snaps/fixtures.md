@@ -85,14 +85,14 @@
       print(vapply(result, function(col) paste(class(col), collapse = "/"), character(
         1)))
     Output
-                signal      report_time         geo_type        geo_value 
+             indicator      report_time         geo_type        geo_value 
            "character" "POSIXct/POSIXt"      "character"      "character" 
            fill_method   reference_time            value 
            "character"           "Date"        "numeric" 
     Code
       print(head(as.data.frame(result), 3))
     Output
-                         signal report_time geo_type geo_value fill_method
+                      indicator report_time geo_type geo_value fill_method
       1 pct_ed_visits_influenza  2024-12-27   nation        us      source
       2 pct_ed_visits_influenza  2024-12-27   nation        us      source
       3 pct_ed_visits_influenza  2024-12-27   nation        us      source
@@ -107,14 +107,14 @@
       print(vapply(result, function(col) paste(class(col), collapse = "/"), character(
         1)))
     Output
-                signal      report_time         geo_type        geo_value 
+             indicator      report_time         geo_type        geo_value 
            "character" "POSIXct/POSIXt"      "character"      "character" 
            fill_method   reference_time            value 
            "character"           "Date"        "numeric" 
     Code
       print(head(as.data.frame(result), 3))
     Output
-                         signal report_time geo_type geo_value fill_method
+                      indicator report_time geo_type geo_value fill_method
       1 pct_ed_visits_influenza  2024-12-27   nation        us      source
       2 pct_ed_visits_influenza  2024-12-27   nation        us      source
       3 pct_ed_visits_influenza  2024-12-27   nation        us      source
@@ -135,14 +135,14 @@
        $ reference_time_range:List of 2
         ..$ latest: chr "2026-08-15"
         ..$ first : chr "2022-10-01"
-       $ signals             : chr [1:9] "pct_ed_visits_ari" "pct_ed_visits_combined" "pct_ed_visits_covid" "pct_ed_visits_influenza" ...
+       $ indicators          : chr [1:9] "pct_ed_visits_ari" "pct_ed_visits_combined" "pct_ed_visits_covid" "pct_ed_visits_influenza" ...
        $ geo_types           : chr [1:9] "census_division" "census_region" "county" "hhs" ...
-       $ key_columns         : chr [1:6] "signal" "report_time" "geo_type" "geo_value" ...
+       $ key_columns         : chr [1:6] "indicator" "report_time" "geo_type" "geo_value" ...
        $ extra_key_columns   : list()
        $ value_columns       : chr "value"
        $ column_types        :List of 7
         ..$ report_time   : chr "timestamp without time zone"
-        ..$ signal        : chr "text"
+        ..$ indicator     : chr "text"
         ..$ geo_type      : chr "text"
         ..$ geo_value     : chr "text"
         ..$ fill_method   : chr "text"

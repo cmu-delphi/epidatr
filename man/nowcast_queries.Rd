@@ -8,7 +8,7 @@
 \usage{
 epidata_nowcast_snapshot(
   source,
-  signals,
+  indicators,
   geo_type = NULL,
   geo_values = NULL,
   reference_time = NULL,
@@ -16,12 +16,13 @@ epidata_nowcast_snapshot(
   artifact_id = "recommended",
   snapshot_date = NULL,
   columns = NULL,
+  signals = lifecycle::deprecated(),
   fetch_args = fetch_args_list()
 )
 
 epidata_nowcast_archive(
   source,
-  signals,
+  indicators,
   geo_type = NULL,
   geo_values = NULL,
   reference_time = NULL,
@@ -29,6 +30,7 @@ epidata_nowcast_archive(
   artifact_id = "recommended",
   report_time = "*",
   columns = NULL,
+  signals = lifecycle::deprecated(),
   fetch_args = fetch_args_list()
 )
 }
@@ -36,8 +38,8 @@ epidata_nowcast_archive(
 \item{source}{string. The nowcast source, one of \code{"nhsn"}, \code{"nssp"},
 \code{"claims_inpatient"}, or \code{"claims_outpatient"}.}
 
-\item{signals}{character vector. One or more signals to query; comma-joined
-strings are also accepted.}
+\item{indicators}{character vector. One or more indicators to query;
+comma-joined strings are also accepted.}
 
 \item{geo_type}{string or \code{NULL}. One geography type (e.g. \code{"state"}).
 \code{NULL} (default) returns all geography types.}
@@ -54,12 +56,12 @@ filter expressions like \code{">=2024-01-01"}, \code{"2024-01-01:2024-03-31"},
 result. \code{NULL} (default) or \code{"*"} returns all reference times.}
 
 \item{horizon}{integer vector or \code{NULL}. Horizons to return, in days or
-weeks to match the signal (e.g. \code{c(0, -1, -2)}). \code{NULL} (default) returns
+weeks to match the indicator (e.g. \code{c(0, -1, -2)}). \code{NULL} (default) returns
 all horizons.}
 
 \item{artifact_id}{character vector. Which nowcaster configurations to
 return. \code{"recommended"} (default) returns the recommended artifact of each
-signal and geo type across all nowcasters. To use another nowcaster, look
+indicator and geo type across all nowcasters. To use another nowcaster, look
 up its artifact IDs with \code{\link[=epidata_nowcast_meta]{epidata_nowcast_meta()}}. \code{"all"} returns
 every artifact. Otherwise, one or more 16-character hex artifact
 IDs.}
@@ -72,6 +74,8 @@ return the same release. \code{NULL} returns the latest available version.}
 
 \item{columns}{character vector or \code{NULL}. Columns to return. \code{NULL}
 (default) returns all columns.}
+
+\item{signals}{\ifelse{html}{\href{https://lifecycle.r-lib.org/articles/stages.html#deprecated}{\figure{lifecycle-deprecated.svg}{options: alt='[Deprecated]'}}}{\strong{[Deprecated]}} Use \code{indicators} instead.}
 
 \item{fetch_args}{\code{\link[=fetch_args_list]{fetch_args_list()}}. Additional arguments to pass
 to \code{fetch()}. See \code{fetch_args_list()} for details.}
@@ -89,10 +93,10 @@ parameter.}
 \value{
 A \code{\link[tibble:tibble]{tibble::tibble}} in long format, with columns \code{artifact_id},
 \code{nowcaster}, \code{report_time}, \code{reference_time}, \code{horizon}, \code{geo_type},
-\code{geo_value}, \code{signal}, \code{output_type}, \code{output_type_id}, and \code{value}.
+\code{geo_value}, \code{indicator}, \code{output_type}, \code{output_type_id}, and \code{value}.
 }
 \description{
-Fetch Delphi's nowcasts of signals that are still being revised, from the
+Fetch Delphi's nowcasts of indicators that are still being revised, from the
 cast-API (v5).
 Each row is one output (such as a quantile) of one nowcast, made on
 \code{report_time} for \code{reference_time}, with \code{horizon} the offset between them.
@@ -104,7 +108,7 @@ Each row is one output (such as a quantile) of one nowcast, made on
 }
 
 Each nowcaster configuration has an \code{artifact_id}.
-Use \code{\link[=epidata_nowcast_meta]{epidata_nowcast_meta()}} to find the available signals and artifacts.
+Use \code{\link[=epidata_nowcast_meta]{epidata_nowcast_meta()}} to find the available indicators and artifacts.
 }
 \section{Caching}{
 
@@ -119,7 +123,7 @@ that they are the same before it uses the cache.
 \dontrun{
 epidata_nowcast_snapshot(
   source = "nhsn",
-  signals = "confirmed_admissions_flu_ew",
+  indicators = "confirmed_admissions_flu_ew",
   geo_type = "state",
   geo_values = "pa",
   horizon = c(0, -1)

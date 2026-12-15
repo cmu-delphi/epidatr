@@ -355,7 +355,7 @@ endpoint_calls <- function(auth = "test-auth-key") {
       function(fa) {
         epidata_snapshot(
           source = "nssp",
-          signals = "pct_ed_visits_influenza",
+          indicators = "pct_ed_visits_influenza",
           geo_type = "state",
           geo_values = "pa",
           snapshot_date = "2025-01-01",
@@ -369,7 +369,7 @@ endpoint_calls <- function(auth = "test-auth-key") {
       function(fa) {
         epidata_archive(
           source = "nssp",
-          signals = "pct_ed_visits_influenza",
+          indicators = "pct_ed_visits_influenza",
           geo_type = "state",
           geo_values = "pa",
           report_time = "<2025-06-01",
@@ -396,7 +396,7 @@ endpoint_calls <- function(auth = "test-auth-key") {
       function(fa) {
         epidata_nowcast_snapshot(
           source = "nhsn",
-          signals = "confirmed_admissions_flu_ew",
+          indicators = "confirmed_admissions_flu_ew",
           geo_type = "state",
           geo_values = "pa",
           horizon = c(0, -1),
@@ -411,7 +411,7 @@ endpoint_calls <- function(auth = "test-auth-key") {
       function(fa) {
         epidata_nowcast_archive(
           source = "nhsn",
-          signals = "confirmed_admissions_flu_ew",
+          indicators = "confirmed_admissions_flu_ew",
           geo_values = "pa",
           artifact_id = "all",
           report_time = "<2026-12-01",
@@ -445,7 +445,7 @@ endpoint_calls <- function(auth = "test-auth-key") {
       function(fa) {
         epidata(
           source = "nssp",
-          signals = "pct_ed_visits_influenza",
+          indicators = "pct_ed_visits_influenza",
           geo_type = "state",
           geo_values = "pa",
           report_time = "*",

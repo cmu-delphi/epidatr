@@ -21,7 +21,7 @@ If \code{source} is specified, the metadata list for that source.
 \description{
 \code{epidata_meta} returns source-level metadata from the cast-API,
 including \code{report_time} ranges, \code{reference_time} ranges, and lists of
-available signals and geo types.
+available indicators and geo types.
 }
 \seealso{
 \code{\link[=epidata_snapshot]{epidata_snapshot()}}, \code{\link[=epidata_archive]{epidata_archive()}}, \code{\link[=epidata]{epidata()}}, \code{\link[=epirange]{epirange()}}, \code{vignette("signal-discovery")}
