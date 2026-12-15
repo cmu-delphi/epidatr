@@ -162,12 +162,27 @@ check-full-ci branch="dev":
 [group("release")]
 submit: (_stashed "_submit")
 
-# submit_cran() asks confirmation questions, so R runs interactively.
+# submit_cran() asks confirmation questions, which need an interactive R session that reads the
+# terminal. R ignores -e when started with --interactive, so a startup profile runs the call instead.
+# That profile replaces the project .Rprofile, so it sources that file to activate renv.
+# If submit_cran() fails, R stays open at its prompt.
 _submit: release-preflight
+    #!/usr/bin/env bash
+    set -euo pipefail
     git fetch origin dev
-    @test "$(git rev-parse HEAD)" = "$(git rev-parse origin/dev)" || { echo "HEAD is not origin/dev; submit from the tip of dev."; exit 1; }
-    R --interactive --no-save --no-restore -q -e "devtools::submit_cran()"
-    @echo "CRAN-SUBMISSION now records this upload. Commit it once CRAN accepts; discard it if CRAN rejects."
+    test "$(git rev-parse HEAD)" = "$(git rev-parse origin/dev)" || { echo "HEAD is not origin/dev; submit from the tip of dev."; exit 1; }
+    profile=$(mktemp)
+    trap 'rm -f "$profile"' EXIT
+    printf '%s\n' \
+        'if (file.exists(".Rprofile")) source(".Rprofile")' \
+        'devtools::submit_cran()' \
+        'quit(save = "no")' > "$profile"
+    R_PROFILE_USER="$profile" R --no-save --no-restore -q
+    if git diff --quiet CRAN-SUBMISSION; then
+        echo "Nothing was uploaded; CRAN-SUBMISSION is unchanged."
+    else
+        echo "CRAN-SUBMISSION now records this upload. Commit it once CRAN accepts; discard it if CRAN rejects."
+    fi
 
 # Rewrite CRAN-SUBMISSION by hand, e.g. `just cran-submission 1.4.0 v1.4.0`.
 [group("release")]
