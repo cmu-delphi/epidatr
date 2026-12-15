@@ -28,7 +28,9 @@ now raise an error.
   `epidata_nowcast_meta()`, and `epidata_nowcast_runs()` fetch Delphi's
   nowcasts and their model registry from the V5 `nowcast/` endpoints.
 - `fetch_args_list()` gains `access_key` (or the `DELPHI_EPIDATA_ACCESS_KEY`
-  environment variable) for restricted sources in the V5 endpoints (#477).
+  environment variable) for restricted sources in the V5 endpoints (#477). When
+  the API refuses a restricted source, the error says whether to set a key, fix
+  a rejected one, or ask for access.
 - `epidata_snapshot()`, `epidata_archive()`, and `epidata()` filter `geo_values`
   and `reference_time` on the server (cmu-delphi/cast-api#110).
 - New `epidatr.max_retry_wait` option (default 60 seconds). A request the API

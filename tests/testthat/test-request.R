@@ -484,3 +484,53 @@ test_that("a rate-limited request without an API key points to registration", {
   withr::local_envvar(DELPHI_EPIDATA_KEY = "abc")
   expect_null(api_key_hint(resp))
 })
+
+test_that("access_key_hint() explains 401 and 403 from a restricted source", {
+  unauthorized <- retry_resp(401, body = '{"detail": "Access key required.", "code": "auth_required"}')
+  forbidden <- retry_resp(403, body = '{"detail": "Access denied.", "code": "access_denied"}')
+  expect_match(access_key_hint(unauthorized, sent_access_key = FALSE), "DELPHI_EPIDATA_ACCESS_KEY", fixed = TRUE)
+  expect_match(access_key_hint(unauthorized, sent_access_key = TRUE), "rejected", fixed = TRUE)
+  expect_match(access_key_hint(forbidden, sent_access_key = TRUE), "does not grant access", fixed = TRUE)
+  expect_null(access_key_hint(retry_resp(503), sent_access_key = FALSE))
+})
+
+test_that("a V5 request rejected for a restricted source says how to set an access key", {
+  unauthorized <- create_mock_response(
+    '{"detail": "Access key required.", "code": "auth_required"}',
+    status_code = 401L
+  )
+  withr::local_envvar(DELPHI_EPIDATA_KEY = "")
+
+  err <- with_mock_perform(function(req) unauthorized, tryCatch(epidata_meta(), error = identity))
+  expect_s3_class(err, "httr2_http_401")
+  expect_match(conditionMessage(err), "Access key required.", fixed = TRUE)
+  expect_match(conditionMessage(err), "DELPHI_EPIDATA_ACCESS_KEY", fixed = TRUE)
+
+  err <- with_mock_perform(
+    function(req) unauthorized,
+    tryCatch(epidata_meta(fetch_args = fetch_args_list(access_key = "cast_x")), error = identity)
+  )
+  expect_match(conditionMessage(err), "rejected", fixed = TRUE)
+})
+
+test_that("a classic 401 does not mention access keys", {
+  unauthorized <- create_mock_response(
+    '{"message": "API key does not exist."}',
+    status_code = 401L
+  )
+  withr::local_envvar(DELPHI_EPIDATA_KEY = "")
+  err <- with_mock_perform(
+    function(req) unauthorized,
+    tryCatch(pub_delphi(system = "ec", epiweek = 201501), error = identity)
+  )
+  expect_match(conditionMessage(err), "API key does not exist.", fixed = TRUE)
+  expect_no_match(conditionMessage(err), "access key", ignore.case = TRUE)
+})
+
+test_that("a V5 request without an access key does not warn", {
+  withr::local_options(rlib_warning_verbosity = "verbose")
+  withr::local_envvar(DELPHI_EPIDATA_KEY = "abc")
+  expect_no_warning(
+    with_mock_perform(function(req) '{"nssp": {}}', try(epidata_meta(), silent = TRUE))
+  )
+})
