@@ -49,13 +49,16 @@ do_request <- function(
   }
 
   # Access key only supported for v5 api
-  if (epidata_call$api_version == "cast") {
+  is_cast <- epidata_call$api_version == "cast"
+  sent_access_key <- FALSE
+  if (is_cast) {
     if (is.null(access_key) || access_key == "") {
       # Add access key if it exists in environment variable
       access_key <- get_access_key()
     }
     if (!is.null(access_key) && access_key != "") {
       req <- req %>% httr2::req_headers(Authorization = paste("Bearer", access_key))
+      sent_access_key <- TRUE
     }
   }
 
@@ -75,7 +78,12 @@ do_request <- function(
     ) %>%
     # Use requested method.
     httr2::req_method(http_method) %>%
-    httr2::req_error(is_error = function(resp) FALSE, body = error_body_message)
+    httr2::req_error(
+      is_error = function(resp) FALSE,
+      body = function(resp) {
+        error_body_message(resp, if (is_cast) access_key_hint(resp, sent_access_key))
+      }
+    )
 
   # Do the request.
   res <- httr2::req_perform(req)
@@ -196,16 +204,37 @@ api_key_hint <- function(resp) {
   "No API key is set, so the lower anonymous rate limits apply; see `?save_api_key` to register for a key."
 }
 
+# What to do about a V5 request the API rejected for a restricted source, or
+# NULL for other responses. The V5 API answers 401 when the request has no
+# active access key and 403 when the key does not grant the source. The classic
+# API uses 401 for a bad API key, so call this for V5 responses only.
+access_key_hint <- function(resp, sent_access_key) {
+  status <- httr2::resp_status(resp)
+  if (status == 403) {
+    return("Your access key does not grant access to this source; request access at <https://delphi.cmu.edu/contact/>.")
+  }
+  if (status != 401) {
+    return(NULL)
+  }
+  if (sent_access_key) {
+    return("The access key was rejected; it may be mistyped, revoked, or expired.")
+  }
+  paste(
+    "This source is restricted and needs an access key; set `DELPHI_EPIDATA_ACCESS_KEY`",
+    "or pass `fetch_args_list(access_key = )`. See `?get_access_key`."
+  )
+}
+
 # Builds the detail shown under httr2's HTTP error message. httr2 shows a
-# single string as one bullet, so the server's message and any retry hint are
+# single string as one bullet, so the server's message and any hints are
 # combined into one string.
-error_body_message <- function(resp) {
+error_body_message <- function(resp, access_hint = NULL) {
   message <- error_body_detail(resp)
   if (length(message) > 0) {
     message <- paste(message, collapse = " ")
   }
   hint <- tryCatch(retry_hint(resp), error = function(e) NULL)
-  parts <- c(message, hint, api_key_hint(resp))
+  parts <- c(message, hint, api_key_hint(resp), access_hint)
   if (length(parts) == 0) {
     return(NULL)
   }

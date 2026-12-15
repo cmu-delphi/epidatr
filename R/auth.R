@@ -126,17 +126,5 @@ save_api_key <- function() {
 #' @rdname get_api_key
 #' @export
 get_access_key <- function() {
-  key <- Sys.getenv("DELPHI_EPIDATA_ACCESS_KEY", unset = "")
-  if (key != "") {
-    return(key)
-  }
-
-  cli::cli_warn(
-    c(
-      "No access key found. You will not be able to access private sources"
-    ),
-    .frequency = "once",
-    .frequency_id = "delphi.epidata.access.key"
-  )
-  return("")
+  Sys.getenv("DELPHI_EPIDATA_ACCESS_KEY", unset = "")
 }

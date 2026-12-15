@@ -213,7 +213,7 @@ _stashed +recipes:
 stash-extras:
     #!/usr/bin/env bash
     set -euo pipefail
-    git status --porcelain | grep '^?? ' | cut -c4- | while IFS= read -r f; do
+    git ls-files --others --exclude-standard | while IFS= read -r f; do
         echo "Stashing untracked $f"
         mkdir -p "{{ extras_dir }}/$(dirname "$f")"
         mv "$f" "{{ extras_dir }}/$f"

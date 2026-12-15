@@ -88,7 +88,7 @@ flu <- epidata_snapshot(
   geo_type = "state"
 )
 flu
-#> # A tibble: 10,905 × 7
+#> # A tibble: 11,167 × 7
 #>    signal      report_time         geo_type geo_value fill_method reference_time
 #>    <chr>       <dttm>              <chr>    <chr>     <chr>       <date>        
 #>  1 pct_ed_vis… 2024-05-03 12:00:00 state    de        source      2024-03-02    
@@ -101,7 +101,7 @@ flu
 #>  8 pct_ed_vis… 2024-05-03 12:00:00 state    nv        source      2024-02-03    
 #>  9 pct_ed_vis… 2024-05-03 12:00:00 state    pa        source      2024-03-23    
 #> 10 pct_ed_vis… 2024-05-03 12:00:00 state    ut        source      2024-01-06    
-#> # ℹ 10,895 more rows
+#> # ℹ 11,157 more rows
 #> # ℹ 1 more variable: value <dbl>
 ```
 
@@ -119,9 +119,10 @@ endpoints:
 
 - **V5 sources** serve active surveillance data through
   `epidata_snapshot()`, `epidata_archive()`, and `epidata_meta()`.
-- **V4 endpoint** `pub_covidcast()` (despite the name, it also held flu, wastewater, and other non-COVID signals) is deprecated and stopped receiving
-  new data on September 22, 2026. It remains available to query
-  historical data ingested before that date.
+- **V4 endpoint** `pub_covidcast()` (despite the name, it also held flu,
+  wastewater, and other non-COVID signals) is deprecated and stopped
+  receiving new data on September 22, 2026. It remains available to
+  query historical data ingested before that date.
 - **V3 legacy endpoints** (such as `pub_fluview()`, `pub_gft()`, and
   `pub_wiki()`) cover specific datasets that are static or no longer
   updated. Some stopped receiving new data on September 22, 2026 when
@@ -150,8 +151,8 @@ keep in mind:
 
 ## Get help and updates
 
-For questions, bug reports, data source suggestions, API key requests, or to
-join the mailing list, see the [Delphi contact
+For questions, bug reports, data source suggestions, API key requests,
+or to join the mailing list, see the [Delphi contact
 page](https://delphi.cmu.edu/contact/).
 
 ## Usage terms and citation
