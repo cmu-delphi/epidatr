@@ -62,7 +62,9 @@ explanation now raise an error.
 - [`fetch_args_list()`](https://cmu-delphi.github.io/epidatr/dev/reference/fetch_args_list.md)
   gains `access_key` (or the `DELPHI_EPIDATA_ACCESS_KEY` environment
   variable) for restricted sources in the V5 endpoints
-  ([\#477](https://github.com/cmu-delphi/epidatr/issues/477)).
+  ([\#477](https://github.com/cmu-delphi/epidatr/issues/477)). When the
+  API refuses a restricted source, the error says whether to set a key,
+  fix a rejected one, or ask for access.
 - [`epidata_snapshot()`](https://cmu-delphi.github.io/epidatr/dev/reference/v5_api_queries.md),
   [`epidata_archive()`](https://cmu-delphi.github.io/epidatr/dev/reference/v5_api_queries.md),
   and

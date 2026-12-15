@@ -80,7 +80,7 @@ flu <- epidata_snapshot(
   geo_type = "state"
 )
 flu
-#> # A tibble: 10,905 × 7
+#> # A tibble: 11,167 × 7
 #>    signal      report_time         geo_type geo_value fill_method reference_time
 #>    <chr>       <dttm>              <chr>    <chr>     <chr>       <date>        
 #>  1 pct_ed_vis… 2024-05-03 12:00:00 state    de        source      2024-03-02    
@@ -93,7 +93,7 @@ flu
 #>  8 pct_ed_vis… 2024-05-03 12:00:00 state    nv        source      2024-02-03    
 #>  9 pct_ed_vis… 2024-05-03 12:00:00 state    pa        source      2024-03-23    
 #> 10 pct_ed_vis… 2024-05-03 12:00:00 state    ut        source      2024-01-06    
-#> # ℹ 10,895 more rows
+#> # ℹ 11,157 more rows
 #> # ℹ 1 more variable: value <dbl>
 ```
 
