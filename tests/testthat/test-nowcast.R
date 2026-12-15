@@ -237,3 +237,13 @@ test_that("epidata_nowcast_meta returns an empty tibble for no artifacts", {
   expect_s3_class(res, "tbl_df")
   expect_identical(nrow(res), 0L)
 })
+
+test_that("`columns` accepts indicator or signal and sends the API's name", {
+  fa <- fetch_args_list(dry_run = TRUE)
+  for (col in c("indicator", "signal")) {
+    snap <- epidata_nowcast_snapshot("nhsn", "x", columns = c(col, "value"), fetch_args = fa)
+    runs <- epidata_nowcast_runs("nhsn", columns = c(col, "run_id"), fetch_args = fa)
+    expect_match(snap$request$url, "columns=signal%2Cvalue", fixed = TRUE)
+    expect_match(runs$request$url, "columns=signal%2Crun_id", fixed = TRUE)
+  }
+})

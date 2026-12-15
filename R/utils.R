@@ -348,3 +348,13 @@ normalize_cast_source_meta <- function(x) {
   }
   x
 }
+
+#' Spell `indicator`/`signal` in a `columns` argument the way the API expects.
+#' @keywords internal
+#' @noRd
+columns_to_api_names <- function(columns) {
+  if (is.null(columns)) {
+    return(NULL)
+  }
+  sub("^(indicator|signal)$", api_indicator_param, columns)
+}

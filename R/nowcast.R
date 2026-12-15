@@ -80,7 +80,7 @@ nowcast_data_call <- function(
         reference_times = format_time_filter(reference_time, "reference_time"),
         horizon = horizon,
         artifact_id = format_artifact_id(artifact_id),
-        columns = columns,
+        columns = columns_to_api_names(columns),
         limit = fetch_args$limit
       ),
       version_params
@@ -397,7 +397,7 @@ epidata_nowcast_runs <- function(
       nowcaster = nowcaster,
       artifact_id = format_artifact_id(artifact_id),
       param_keys = .serialize_key_filters(rlang::list2(...)),
-      columns = columns,
+      columns = columns_to_api_names(columns),
       limit = fetch_args$limit
     ),
     meta = list(
