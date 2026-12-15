@@ -1,8 +1,8 @@
-# Get cast-API source metadata
+# Get V5 API source metadata
 
-`epidata_meta` returns source-level metadata from the cast-API,
-including `report_time` ranges, `reference_time` ranges, and lists of
-available signals and geo types.
+`epidata_meta` returns source-level metadata from the V5 API, including
+`report_time` ranges, `reference_time` ranges, and lists of available
+signals and geo types.
 
 ## Usage
 
@@ -14,9 +14,9 @@ epidata_meta(source = NULL, fetch_args = fetch_args_list())
 
 - source:
 
-  string. The data source to query. If `NULL` (default), returns
-  metadata for all available sources. If specified, returns metadata for
-  the given source.
+  string. The Epidata API source identifier to query. If `NULL`
+  (default), returns metadata for all available sources. If specified,
+  returns metadata for the given source.
 
 - fetch_args:
 
@@ -34,8 +34,8 @@ list. If `source` is `NULL`, a named list of source metadata objects. If
 
 ## See also
 
-[`epidata_snapshot()`](https://cmu-delphi.github.io/epidatr/dev/reference/cast_api_queries.md),
-[`epidata_archive()`](https://cmu-delphi.github.io/epidatr/dev/reference/cast_api_queries.md),
-[`epidata()`](https://cmu-delphi.github.io/epidatr/dev/reference/cast_api_queries.md),
+[`epidata_snapshot()`](https://cmu-delphi.github.io/epidatr/dev/reference/v5_api_queries.md),
+[`epidata_archive()`](https://cmu-delphi.github.io/epidatr/dev/reference/v5_api_queries.md),
+[`epidata()`](https://cmu-delphi.github.io/epidatr/dev/reference/v5_api_queries.md),
 [`epirange()`](https://cmu-delphi.github.io/epidatr/dev/reference/epirange.md),
 [`vignette("signal-discovery")`](https://cmu-delphi.github.io/epidatr/dev/articles/signal-discovery.md)

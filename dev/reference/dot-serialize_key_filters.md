@@ -1,4 +1,4 @@
-# Serialize named key filters into the cast-API `key:value` term string.
+# Serialize named key filters into the V5 API `key:value` term string.
 
 The backend takes multiple filters per key as repeated `key:value` terms
 in a single query param, so

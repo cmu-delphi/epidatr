@@ -36,7 +36,7 @@
 <li class="active nav-item dropdown">
   <button class="nav-link dropdown-toggle" type="button" id="dropdown-articles" data-bs-toggle="dropdown" aria-expanded="false" aria-haspopup="true">Articles</button>
   <ul class="dropdown-menu" aria-labelledby="dropdown-articles">
-<li><a class="dropdown-item" href="../articles/migration-guide.html">V3/V4 to V5 Migration Guide</a></li>
+<li><a class="dropdown-item" href="../articles/migration-guide.html">Migration to V5 Guide</a></li>
     <li><a class="dropdown-item" href="../articles/signal-discovery.html">Finding data sources and signals of interest</a></li>
     <li><a class="dropdown-item" href="../articles/versioned-data.html">Understanding and accessing versioned data</a></li>
   </ul>
@@ -95,9 +95,12 @@ surveillance data.</p>
 <div class="section level3">
 <h3 id="online-documentation-and-epiportal">Online documentation and EpiPortal<a class="anchor" aria-label="anchor" href="#online-documentation-and-epiportal"></a>
 </h3>
-<p>The online documentation lists all data sources and signals available
-through the <a href="https://cmu-delphi.github.io/delphi-epidata/api/v5_signals.html" class="external-link">Delphi
-V5 API</a>.</p>
+<p>The online documentation lists all Epidata API sources and signals
+available through the <a href="https://cmu-delphi.github.io/delphi-epidata/api/v5_signals.html" class="external-link">Delphi
+V5 API</a>. In the Epidata API, a source is Delphi’s standardized
+dataset identifier (for example, <code>nssp</code> or
+<code>fluview_ilinet</code>), which is distinct from the original data
+provider that supplies the underlying data (such as the CDC).</p>
 <p>For an interactive visual exploration, the <a href="https://delphi.cmu.edu/epiportal/" class="external-link">Delphi EpiPortal</a> lets you
 filter sources and signals by disease, pathogen, geography, and date
 range, view live preview charts, and copy query code.</p>
@@ -106,7 +109,7 @@ range, view live preview charts, and copy query code.</p>
 <h3 id="exploring-metadata-with-epidata_meta">Exploring metadata with <code>epidata_meta()</code><a class="anchor" aria-label="anchor" href="#exploring-metadata-with-epidata_meta"></a>
 </h3>
 <p>For sources on the V5 API (queried with
-<code><a href="../reference/cast_api_queries.html">epidata_snapshot()</a></code> and <code><a href="../reference/cast_api_queries.html">epidata_archive()</a></code>),
+<code><a href="../reference/v5_api_queries.html">epidata_snapshot()</a></code> and <code><a href="../reference/v5_api_queries.html">epidata_archive()</a></code>),
 <code><a href="../reference/epidata_meta.html">epidata_meta()</a></code> is the primary metadata lookup.</p>
 <p>Called with no arguments, it lists all active V5 sources:</p>
 <div class="sourceCode" id="cb1"><pre class="downlit sourceCode r">
@@ -184,15 +187,15 @@ across all sources using <code>dplyr</code>:</p>
 <div class="section level3">
 <h3 id="example-queries-for-v5-sources">Example queries for V5 sources<a class="anchor" aria-label="anchor" href="#example-queries-for-v5-sources"></a>
 </h3>
-<p>The V5 API uses <code><a href="../reference/cast_api_queries.html">epidata_snapshot()</a></code> to fetch data as of a
-given moment (latest by default) and <code><a href="../reference/cast_api_queries.html">epidata_archive()</a></code> to
+<p>The V5 API uses <code><a href="../reference/v5_api_queries.html">epidata_snapshot()</a></code> to fetch data as of a
+given moment (latest by default) and <code><a href="../reference/v5_api_queries.html">epidata_archive()</a></code> to
 fetch the full revision history. See <code><a href="../articles/epidatr.html">vignette("epidatr")</a></code>
 for a general introduction to the package and its functions, and
 <code><a href="../articles/versioned-data.html">vignette("versioned-data")</a></code> for details on versioning.</p>
 <p>Here are examples across several major V5 surveillance streams:</p>
 <div class="sourceCode" id="cb4"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># NSSP: Influenza emergency department visits, across multiple states</span></span>
-<span><span class="fu"><a href="../reference/cast_api_queries.html">epidata_snapshot</a></span><span class="op">(</span></span>
+<span><span class="fu"><a href="../reference/v5_api_queries.html">epidata_snapshot</a></span><span class="op">(</span></span>
 <span>  source <span class="op">=</span> <span class="st">"nssp"</span>,</span>
 <span>  signals <span class="op">=</span> <span class="st">"pct_ed_visits_influenza"</span>,</span>
 <span>  geo_type <span class="op">=</span> <span class="st">"state"</span>,</span>
@@ -209,7 +212,7 @@ for a general introduction to the package and its functions, and
 <span><span class="co">#&gt; # ℹ 1 more variable: value &lt;dbl&gt;</span></span>
 <span></span>
 <span><span class="co"># NHSN: Confirmed hospital admissions, for multiple signals at once</span></span>
-<span><span class="fu"><a href="../reference/cast_api_queries.html">epidata_snapshot</a></span><span class="op">(</span></span>
+<span><span class="fu"><a href="../reference/v5_api_queries.html">epidata_snapshot</a></span><span class="op">(</span></span>
 <span>  source <span class="op">=</span> <span class="st">"nhsn"</span>,</span>
 <span>  signals <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"confirmed_admissions_flu_ew"</span>, <span class="st">"confirmed_admissions_covid_ew"</span><span class="op">)</span>,</span>
 <span>  geo_type <span class="op">=</span> <span class="st">"state"</span>,</span>
@@ -226,7 +229,7 @@ for a general introduction to the package and its functions, and
 <span><span class="co">#&gt; # ℹ 2 more rows</span></span>
 <span></span>
 <span><span class="co"># POPHIVE: Outpatient COVID-19 emergency visits, for a single exact reference date</span></span>
-<span><span class="fu"><a href="../reference/cast_api_queries.html">epidata_snapshot</a></span><span class="op">(</span></span>
+<span><span class="fu"><a href="../reference/v5_api_queries.html">epidata_snapshot</a></span><span class="op">(</span></span>
 <span>  source <span class="op">=</span> <span class="st">"pophive"</span>,</span>
 <span>  signals <span class="op">=</span> <span class="st">"covid_pct_ed"</span>,</span>
 <span>  geo_type <span class="op">=</span> <span class="st">"state"</span>,</span>
@@ -244,7 +247,7 @@ for a general introduction to the package and its functions, and
 <span><span class="co">#&gt; # ℹ 2 more variables: age_group &lt;chr&gt;, value &lt;dbl&gt;</span></span>
 <span></span>
 <span><span class="co"># NWSS: Wastewater SARS-CoV-2 concentrations, for a set of specific dates rather than a range</span></span>
-<span><span class="fu"><a href="../reference/cast_api_queries.html">epidata_snapshot</a></span><span class="op">(</span></span>
+<span><span class="fu"><a href="../reference/v5_api_queries.html">epidata_snapshot</a></span><span class="op">(</span></span>
 <span>  source <span class="op">=</span> <span class="st">"nwss"</span>,</span>
 <span>  signals <span class="op">=</span> <span class="st">"covid_avg_conc"</span>,</span>
 <span>  geo_type <span class="op">=</span> <span class="st">"sewershed"</span>,</span>
@@ -261,7 +264,7 @@ for a general introduction to the package and its functions, and
 <span></span>
 <span><span class="co"># Archive: Revision history for a single reference date, using a comparison</span></span>
 <span><span class="co"># operator on report_time instead of an epirange()</span></span>
-<span><span class="fu"><a href="../reference/cast_api_queries.html">epidata_archive</a></span><span class="op">(</span></span>
+<span><span class="fu"><a href="../reference/v5_api_queries.html">epidata_archive</a></span><span class="op">(</span></span>
 <span>  source <span class="op">=</span> <span class="st">"nssp"</span>,</span>
 <span>  signals <span class="op">=</span> <span class="st">"pct_ed_visits_influenza"</span>,</span>
 <span>  geo_type <span class="op">=</span> <span class="st">"state"</span>,</span>
@@ -292,9 +295,9 @@ sources.</p>
 <h3 id="exploring-legacy-covidcast-sources-with-covidcast_epidata">Exploring legacy COVIDcast sources with
 <code>covidcast_epidata()</code><a class="anchor" aria-label="anchor" href="#exploring-legacy-covidcast-sources-with-covidcast_epidata"></a>
 </h3>
-<p>For datasets still queried through the legacy
+<p>For datasets still queried through the legacy V4
 <code><a href="../reference/pub_covidcast.html">pub_covidcast()</a></code> function, <code><a href="../reference/covidcast_epidata.html">covidcast_epidata()</a></code>
-describes all available COVIDcast data sources and signals:</p>
+describes all available COVIDcast API sources and signals:</p>
 <div class="sourceCode" id="cb5"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">covid_sources</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/covidcast_epidata.html">covidcast_epidata</a></span><span class="op">(</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">head</a></span><span class="op">(</span><span class="va">covid_sources</span><span class="op">$</span><span class="va">sources</span>, n <span class="op">=</span> <span class="fl">2</span><span class="op">)</span></span>
@@ -434,8 +437,8 @@ which endpoints cover non-US locations:</p>
 </tr></thead>
 <tbody>
 <tr class="odd">
-<td align="left">cast_api_queries()</td>
-<td align="left">cast-API snapshot and archive queries</td>
+<td align="left">v5_api_queries()</td>
+<td align="left">V5 API snapshot and archive queries</td>
 </tr>
 <tr class="even">
 <td align="left">epidata_aux()</td>
@@ -443,7 +446,7 @@ which endpoints cover non-US locations:</p>
 </tr>
 <tr class="odd">
 <td align="left">epidata_meta()</td>
-<td align="left">Get cast-API source metadata</td>
+<td align="left">Get V5 API source metadata</td>
 </tr>
 <tr class="even">
 <td align="left">pub_covid_hosp_facility()</td>
@@ -563,11 +566,11 @@ South America)</td>
 </tr>
 </tbody>
 </table>
-<p><code><a href="../reference/cast_api_queries.html">cast_api_queries()</a></code> groups
-<code><a href="../reference/cast_api_queries.html">epidata_snapshot()</a></code>, <code><a href="../reference/cast_api_queries.html">epidata_archive()</a></code>, and
-<code><a href="../reference/cast_api_queries.html">epidata()</a></code>, which share a single documentation page;
-<code><a href="../reference/epidata_meta.html">epidata_meta()</a></code> and <code><a href="../reference/epidata_aux.html">epidata_aux()</a></code> each have
-their own page, so they get their own row.</p>
+<p><code><a href="../reference/v5_api_queries.html">v5_api_queries()</a></code> groups <code><a href="../reference/v5_api_queries.html">epidata_snapshot()</a></code>,
+<code><a href="../reference/v5_api_queries.html">epidata_archive()</a></code>, and <code><a href="../reference/v5_api_queries.html">epidata()</a></code>, which share
+a single documentation page; <code><a href="../reference/epidata_meta.html">epidata_meta()</a></code> and
+<code><a href="../reference/epidata_aux.html">epidata_aux()</a></code> each have their own page, so they get their
+own row.</p>
 </div>
 <div class="section level3">
 <h3 id="examples">Examples<a class="anchor" aria-label="anchor" href="#examples"></a>

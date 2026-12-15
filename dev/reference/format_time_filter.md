@@ -1,4 +1,4 @@
-# Format a cast-API time filter (`reference_times` or `report_time_query`).
+# Format a V5 API time filter (`reference_times` or `report_time_query`).
 
 Accepts `"*"` or `NULL` (no filter), an
 [`epirange()`](https://cmu-delphi.github.io/epidatr/dev/reference/epirange.md),

@@ -1,6 +1,6 @@
-# Fetch the declared aux key columns for a source from the cast-API `metadata/aux_schema/` endpoint.
+# Fetch the declared aux key columns for a source from the V5 API `metadata/aux_schema/` endpoint.
 
-Fetch the declared aux key columns for a source from the cast-API
+Fetch the declared aux key columns for a source from the V5 API
 `metadata/aux_schema/` endpoint.
 
 ## Usage

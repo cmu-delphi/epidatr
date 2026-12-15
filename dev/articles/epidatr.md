@@ -53,9 +53,9 @@ your API key.
 
 `epidatr` allows three categories of data access to the Delphi V5 API:
 
-- [`epidata_snapshot()`](https://cmu-delphi.github.io/epidatr/dev/reference/cast_api_queries.md)
+- [`epidata_snapshot()`](https://cmu-delphi.github.io/epidatr/dev/reference/v5_api_queries.md)
   provides a specific view of how a dataset looked at a point in time.
-- [`epidata_archive()`](https://cmu-delphi.github.io/epidatr/dev/reference/cast_api_queries.md)
+- [`epidata_archive()`](https://cmu-delphi.github.io/epidatr/dev/reference/v5_api_queries.md)
   fetches all versions of a dataset across time, representing the full
   revision history.
 - [`epidata_aux()`](https://cmu-delphi.github.io/epidatr/dev/reference/epidata_aux.md)
@@ -70,9 +70,9 @@ geographic granularities, and date ranges.
 
 ## Basic Usage
 
-To make a request of a particular data source at a specific point in
-time, we’ll use
-[`epidata_snapshot()`](https://cmu-delphi.github.io/epidatr/dev/reference/cast_api_queries.md).
+To make a request for a particular Epidata API source at a specific
+point in time, we’ll use
+[`epidata_snapshot()`](https://cmu-delphi.github.io/epidatr/dev/reference/v5_api_queries.md).
 This function needs the source name, signal name, and a geographic level
 in order to complete a query.
 
@@ -113,7 +113,7 @@ knitr::kable(head(epidata))
 | pct_ed_visits_influenza | 2024-04-18 12:00:00 | nation | us | source | 2023-02-18 | 0.36 |
 | pct_ed_visits_influenza | 2024-04-18 12:00:00 | nation | us | source | 2023-02-25 | 0.34 |
 
-[`epidata_snapshot()`](https://cmu-delphi.github.io/epidatr/dev/reference/cast_api_queries.md)
+[`epidata_snapshot()`](https://cmu-delphi.github.io/epidatr/dev/reference/v5_api_queries.md)
 returns a [`tibble`](https://tibble.tidyverse.org/) (a modern
 reimagining of R’s standard data frame that prints cleanly and preserves
 typed columns). (Here we’re using
@@ -203,7 +203,7 @@ epidata_snapshot(
 The Delphi V5 API stores a historical record of all data, including
 corrections and updates, which is particularly useful for accurately
 backtesting forecasting models. To retrieve versioned data in
-[`epidata_snapshot()`](https://cmu-delphi.github.io/epidatr/dev/reference/cast_api_queries.md),
+[`epidata_snapshot()`](https://cmu-delphi.github.io/epidatr/dev/reference/v5_api_queries.md),
 we can use the `snapshot_date` argument, which fetches the data as it
 was known on a specific date.
 
@@ -230,7 +230,7 @@ epidata_snapshot(
 
 To request all versions of the data issued within a specific time range,
 we use
-[`epidata_archive()`](https://cmu-delphi.github.io/epidatr/dev/reference/cast_api_queries.md)
+[`epidata_archive()`](https://cmu-delphi.github.io/epidatr/dev/reference/v5_api_queries.md)
 with the `report_time` argument. This parameter allows us to fetch
 versions using comparison operators (e.g., `"<2025-01-15"`) or an
 [`epirange()`](https://cmu-delphi.github.io/epidatr/dev/reference/epirange.md).
@@ -294,9 +294,9 @@ knitr::kable(head(aux_data))
 
 You can also attach auxiliary columns directly to a signal pull by
 passing the output of
-[`epidata_snapshot()`](https://cmu-delphi.github.io/epidatr/dev/reference/cast_api_queries.md)
+[`epidata_snapshot()`](https://cmu-delphi.github.io/epidatr/dev/reference/v5_api_queries.md)
 or
-[`epidata_archive()`](https://cmu-delphi.github.io/epidatr/dev/reference/cast_api_queries.md)
+[`epidata_archive()`](https://cmu-delphi.github.io/epidatr/dev/reference/v5_api_queries.md)
 directly to
 [`epidata_aux()`](https://cmu-delphi.github.io/epidatr/dev/reference/epidata_aux.md).
 In this workflow,
@@ -380,8 +380,8 @@ function query without actually fetching data, you can pass
 `dry_run = TRUE` via
 [`fetch_args_list()`](https://cmu-delphi.github.io/epidatr/dev/reference/fetch_args_list.md).
 This works with
-[`epidata_snapshot()`](https://cmu-delphi.github.io/epidatr/dev/reference/cast_api_queries.md),
-[`epidata_archive()`](https://cmu-delphi.github.io/epidatr/dev/reference/cast_api_queries.md),
+[`epidata_snapshot()`](https://cmu-delphi.github.io/epidatr/dev/reference/v5_api_queries.md),
+[`epidata_archive()`](https://cmu-delphi.github.io/epidatr/dev/reference/v5_api_queries.md),
 and
 [`epidata_aux()`](https://cmu-delphi.github.io/epidatr/dev/reference/epidata_aux.md):
 
@@ -480,7 +480,7 @@ week ending 2025-01-04, from NHSN.](img/epidatr-state-map-1.png)
 ### Plotting revision histories
 
 We can also visualize revision histories from
-[`epidata_archive()`](https://cmu-delphi.github.io/epidatr/dev/reference/cast_api_queries.md).
+[`epidata_archive()`](https://cmu-delphi.github.io/epidatr/dev/reference/v5_api_queries.md).
 The archive lists a row only when a value is first reported or revised,
 so to see the whole time series as it looked on each release date, keep
 the latest value of each reference date reported up to then:
@@ -531,8 +531,8 @@ values.](img/epidatr-archive-plot-1.png)
 streams:
 
 - **V5 sources** serve active surveillance data through
-  [`epidata_snapshot()`](https://cmu-delphi.github.io/epidatr/dev/reference/cast_api_queries.md),
-  [`epidata_archive()`](https://cmu-delphi.github.io/epidatr/dev/reference/cast_api_queries.md),
+  [`epidata_snapshot()`](https://cmu-delphi.github.io/epidatr/dev/reference/v5_api_queries.md),
+  [`epidata_archive()`](https://cmu-delphi.github.io/epidatr/dev/reference/v5_api_queries.md),
   and
   [`epidata_meta()`](https://cmu-delphi.github.io/epidatr/dev/reference/epidata_meta.md).
   You can discover them with

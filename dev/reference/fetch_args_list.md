@@ -97,11 +97,11 @@ fetch_args_list(
 
 - limit:
 
-  integer or `NULL`. cast-API only
-  ([`epidata_snapshot()`](https://cmu-delphi.github.io/epidatr/dev/reference/cast_api_queries.md),
-  [`epidata_archive()`](https://cmu-delphi.github.io/epidatr/dev/reference/cast_api_queries.md),
+  integer or `NULL`. V5 API only
+  ([`epidata_snapshot()`](https://cmu-delphi.github.io/epidatr/dev/reference/v5_api_queries.md),
+  [`epidata_archive()`](https://cmu-delphi.github.io/epidatr/dev/reference/v5_api_queries.md),
   [`epidata_aux()`](https://cmu-delphi.github.io/epidatr/dev/reference/epidata_aux.md),
-  [`epidata()`](https://cmu-delphi.github.io/epidatr/dev/reference/cast_api_queries.md)):
+  [`epidata()`](https://cmu-delphi.github.io/epidatr/dev/reference/v5_api_queries.md)):
   maximum number of rows to return. `NULL` (default) or `-1` requests no
   limit. The underlying query has no stable sort order, so `limit` does
   not guarantee the same rows (or even the same count) across repeated
@@ -110,11 +110,11 @@ fetch_args_list(
 
 - access_key:
 
-  string. cast-API only
-  ([`epidata_snapshot()`](https://cmu-delphi.github.io/epidatr/dev/reference/cast_api_queries.md),
-  [`epidata_archive()`](https://cmu-delphi.github.io/epidatr/dev/reference/cast_api_queries.md),
+  string. V5 API only
+  ([`epidata_snapshot()`](https://cmu-delphi.github.io/epidatr/dev/reference/v5_api_queries.md),
+  [`epidata_archive()`](https://cmu-delphi.github.io/epidatr/dev/reference/v5_api_queries.md),
   [`epidata_aux()`](https://cmu-delphi.github.io/epidatr/dev/reference/epidata_aux.md),
-  [`epidata()`](https://cmu-delphi.github.io/epidatr/dev/reference/cast_api_queries.md)):
+  [`epidata()`](https://cmu-delphi.github.io/epidatr/dev/reference/v5_api_queries.md)):
   access key of the format "cast\_..." used to access restricted sources
   and indicators.
 

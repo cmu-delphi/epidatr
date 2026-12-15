@@ -38,9 +38,9 @@ data would be gone permanently!).
 An important feature of the caching in this package is that only calls
 for a fixed past version of the data will actually cache. For V5
 endpoints, that means
-[`epidata_snapshot()`](https://cmu-delphi.github.io/epidatr/dev/reference/cast_api_queries.md)
+[`epidata_snapshot()`](https://cmu-delphi.github.io/epidatr/dev/reference/v5_api_queries.md)
 with a `snapshot_date` at least two days ago (UTC), or
-[`epidata_archive()`](https://cmu-delphi.github.io/epidatr/dev/reference/cast_api_queries.md)
+[`epidata_archive()`](https://cmu-delphi.github.io/epidatr/dev/reference/v5_api_queries.md)
 with a `report_time` range (or `"<date"`) ending at least two days ago;
 a "latest" snapshot or an open-ended archive won't cache. The extra day
 allows for data loaded after its nominal release time. For legacy
@@ -163,6 +163,6 @@ set_cache(
 )
 #> ! epidatr cache is being used (set env var EPIDATR_USE_CACHE=FALSE if not
 #>   intended).
-#> ℹ Directory: /tmp/RtmpmJB4Oo; entries expire after 14 days and the cache is
-#>   pruned above 512 MB. Log: /tmp/RtmpmJB4Oo/logs.txt
+#> ℹ Directory: /tmp/RtmpMLVofT; entries expire after 14 days and the cache is
+#>   pruned above 512 MB. Log: /tmp/RtmpMLVofT/logs.txt
 ```

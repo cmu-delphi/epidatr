@@ -21,7 +21,7 @@ so later reports can't change the result."><meta name="robots" content="noindex"
 <li class="active nav-item"><a class="nav-link" href="../reference/index.html">Reference</a></li>
 <li class="nav-item dropdown">
   <button class="nav-link dropdown-toggle" type="button" id="dropdown-articles" data-bs-toggle="dropdown" aria-expanded="false" aria-haspopup="true">Articles</button>
-  <ul class="dropdown-menu" aria-labelledby="dropdown-articles"><li><a class="dropdown-item" href="../articles/migration-guide.html">V3/V4 to V5 Migration Guide</a></li>
+  <ul class="dropdown-menu" aria-labelledby="dropdown-articles"><li><a class="dropdown-item" href="../articles/migration-guide.html">Migration to V5 Guide</a></li>
     <li><a class="dropdown-item" href="../articles/signal-discovery.html">Finding data sources and signals of interest</a></li>
     <li><a class="dropdown-item" href="../articles/versioned-data.html">Understanding and accessing versioned data</a></li>
   </ul></li>
@@ -70,8 +70,8 @@ so later reports can't change the result.</p>
 <li><p>pub_nidss_flu</p></li>
 <li><p>pub_paho_dengue</p></li>
 </ul><p>V5 endpoints, when the version is bounded by a date at least two days ago
-(UTC):</p><ul><li><p><code><a href="cast_api_queries.html">epidata_snapshot()</a></code> and <code><a href="epidata_aux.html">epidata_aux()</a></code> with <code>snapshot_date</code></p></li>
-<li><p><code><a href="cast_api_queries.html">epidata_archive()</a></code> and <code><a href="epidata_aux.html">epidata_aux()</a></code> with <code>report_time</code> given as an
+(UTC):</p><ul><li><p><code><a href="v5_api_queries.html">epidata_snapshot()</a></code> and <code><a href="epidata_aux.html">epidata_aux()</a></code> with <code>snapshot_date</code></p></li>
+<li><p><code><a href="v5_api_queries.html">epidata_archive()</a></code> and <code><a href="epidata_aux.html">epidata_aux()</a></code> with <code>report_time</code> given as an
 <code><a href="epirange.html">epirange()</a></code> or <code>"&lt;date"</code> (not <code>"&gt;date"</code>, <code>"*"</code>, or omitted, which are
 open-ended)</p></li>
 </ul><p>V5 calls with a row <code>limit</code> are never cached, since the rows returned are

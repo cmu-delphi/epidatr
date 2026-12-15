@@ -17,9 +17,13 @@ surveillance data.
 
 ### Online documentation and EpiPortal
 
-The online documentation lists all data sources and signals available
-through the [Delphi V5
+The online documentation lists all Epidata API sources and signals
+available through the [Delphi V5
 API](https://cmu-delphi.github.io/delphi-epidata/api/v5_signals.html).
+In the Epidata API, a source is Delphi’s standardized dataset identifier
+(for example, `nssp` or `fluview_ilinet`), which is distinct from the
+original data provider that supplies the underlying data (such as the
+CDC).
 
 For an interactive visual exploration, the [Delphi
 EpiPortal](https://delphi.cmu.edu/epiportal/) lets you filter sources
@@ -29,9 +33,9 @@ preview charts, and copy query code.
 ### Exploring metadata with `epidata_meta()`
 
 For sources on the V5 API (queried with
-[`epidata_snapshot()`](https://cmu-delphi.github.io/epidatr/dev/reference/cast_api_queries.md)
+[`epidata_snapshot()`](https://cmu-delphi.github.io/epidatr/dev/reference/v5_api_queries.md)
 and
-[`epidata_archive()`](https://cmu-delphi.github.io/epidatr/dev/reference/cast_api_queries.md)),
+[`epidata_archive()`](https://cmu-delphi.github.io/epidatr/dev/reference/v5_api_queries.md)),
 [`epidata_meta()`](https://cmu-delphi.github.io/epidatr/dev/reference/epidata_meta.md)
 is the primary metadata lookup.
 
@@ -121,9 +125,9 @@ signals_df %>%
 ### Example queries for V5 sources
 
 The V5 API uses
-[`epidata_snapshot()`](https://cmu-delphi.github.io/epidatr/dev/reference/cast_api_queries.md)
+[`epidata_snapshot()`](https://cmu-delphi.github.io/epidatr/dev/reference/v5_api_queries.md)
 to fetch data as of a given moment (latest by default) and
-[`epidata_archive()`](https://cmu-delphi.github.io/epidatr/dev/reference/cast_api_queries.md)
+[`epidata_archive()`](https://cmu-delphi.github.io/epidatr/dev/reference/v5_api_queries.md)
 to fetch the full revision history. See
 [`vignette("epidatr")`](https://cmu-delphi.github.io/epidatr/dev/articles/epidatr.md)
 for a general introduction to the package and its functions, and
@@ -238,11 +242,11 @@ frozen historical sources.
 
 ### Exploring legacy COVIDcast sources with `covidcast_epidata()`
 
-For datasets still queried through the legacy
+For datasets still queried through the legacy V4
 [`pub_covidcast()`](https://cmu-delphi.github.io/epidatr/dev/reference/pub_covidcast.md)
 function,
 [`covidcast_epidata()`](https://cmu-delphi.github.io/epidatr/dev/reference/covidcast_epidata.md)
-describes all available COVIDcast data sources and signals:
+describes all available COVIDcast API sources and signals:
 
 ``` r
 
@@ -399,9 +403,9 @@ avail_endpoints()
 
 | Endpoint | Description |
 |:---|:---|
-| cast_api_queries() | cast-API snapshot and archive queries |
+| v5_api_queries() | V5 API snapshot and archive queries |
 | epidata_aux() | Fetch V5 auxiliary data |
-| epidata_meta() | Get cast-API source metadata |
+| epidata_meta() | Get V5 API source metadata |
 | pub_covid_hosp_facility() | COVID hospitalizations by facility |
 | pub_covid_hosp_facility_lookup() | Helper for finding COVID hospitalization facilities |
 | pub_covid_hosp_state_timeseries() | COVID hospitalizations by state |
@@ -431,12 +435,12 @@ avail_endpoints()
 | pvt_sensors() | Influenza and dengue digital surveillance sensors |
 | pvt_twitter() | HealthTweets total and influenza-related tweets |
 
-[`cast_api_queries()`](https://cmu-delphi.github.io/epidatr/dev/reference/cast_api_queries.md)
+[`v5_api_queries()`](https://cmu-delphi.github.io/epidatr/dev/reference/v5_api_queries.md)
 groups
-[`epidata_snapshot()`](https://cmu-delphi.github.io/epidatr/dev/reference/cast_api_queries.md),
-[`epidata_archive()`](https://cmu-delphi.github.io/epidatr/dev/reference/cast_api_queries.md),
+[`epidata_snapshot()`](https://cmu-delphi.github.io/epidatr/dev/reference/v5_api_queries.md),
+[`epidata_archive()`](https://cmu-delphi.github.io/epidatr/dev/reference/v5_api_queries.md),
 and
-[`epidata()`](https://cmu-delphi.github.io/epidatr/dev/reference/cast_api_queries.md),
+[`epidata()`](https://cmu-delphi.github.io/epidatr/dev/reference/v5_api_queries.md),
 which share a single documentation page;
 [`epidata_meta()`](https://cmu-delphi.github.io/epidatr/dev/reference/epidata_meta.md)
 and

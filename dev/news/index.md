@@ -12,9 +12,9 @@ explanation now raise an error.
   responses and generic API errors instead of returning (and caching)
   partial data
   ([\#384](https://github.com/cmu-delphi/epidatr/issues/384)).
-- [`epidata_snapshot()`](https://cmu-delphi.github.io/epidatr/dev/reference/cast_api_queries.md)
+- [`epidata_snapshot()`](https://cmu-delphi.github.io/epidatr/dev/reference/v5_api_queries.md)
   and
-  [`epidata_archive()`](https://cmu-delphi.github.io/epidatr/dev/reference/cast_api_queries.md)
+  [`epidata_archive()`](https://cmu-delphi.github.io/epidatr/dev/reference/v5_api_queries.md)
   error on a `reference_time` or `report_time` filter with more than 128
   terms. Use one
   [`epirange()`](https://cmu-delphi.github.io/epidatr/dev/reference/epirange.md)
@@ -25,7 +25,7 @@ explanation now raise an error.
   reject epiweeks that don’t exist, such as `202453`, which used to roll
   over into the next year
   ([\#475](https://github.com/cmu-delphi/epidatr/issues/475)).
-- [`epidata_snapshot()`](https://cmu-delphi.github.io/epidatr/dev/reference/cast_api_queries.md)
+- [`epidata_snapshot()`](https://cmu-delphi.github.io/epidatr/dev/reference/v5_api_queries.md)
   and
   [`epidata_aux()`](https://cmu-delphi.github.io/epidatr/dev/reference/epidata_aux.md)
   error on a `snapshot_date` they can’t format, instead of sending
@@ -63,10 +63,10 @@ explanation now raise an error.
   gains `access_key` (or the `DELPHI_EPIDATA_ACCESS_KEY` environment
   variable) for restricted sources in the V5 endpoints
   ([\#477](https://github.com/cmu-delphi/epidatr/issues/477)).
-- [`epidata_snapshot()`](https://cmu-delphi.github.io/epidatr/dev/reference/cast_api_queries.md),
-  [`epidata_archive()`](https://cmu-delphi.github.io/epidatr/dev/reference/cast_api_queries.md),
+- [`epidata_snapshot()`](https://cmu-delphi.github.io/epidatr/dev/reference/v5_api_queries.md),
+  [`epidata_archive()`](https://cmu-delphi.github.io/epidatr/dev/reference/v5_api_queries.md),
   and
-  [`epidata()`](https://cmu-delphi.github.io/epidatr/dev/reference/cast_api_queries.md)
+  [`epidata()`](https://cmu-delphi.github.io/epidatr/dev/reference/v5_api_queries.md)
   filter `geo_values` and `reference_time` on the server
   (cmu-delphi/cast-api#110).
 - New `epidatr.max_retry_wait` option (default 60 seconds). A request
@@ -145,6 +145,9 @@ explanation now raise an error.
 
 ### Documentation
 
+- Rename `?cast_api_queries` to
+  [`?v5_api_queries`](https://cmu-delphi.github.io/epidatr/dev/reference/v5_api_queries.md)
+  and use “V5 API” consistently across documentation and messages.
 - Vignettes: fixed the reporting-lag example, the
   [`pub_dengue_nowcast()`](https://cmu-delphi.github.io/epidatr/dev/reference/pub_dengue_nowcast.md)
   dates, and the revision-history plot, and re-rendered all of them.
@@ -178,8 +181,8 @@ CRAN release: 2026-09-21
   **September 22, 2026**. Legacy `pub_*` and `pvt_*` endpoints continue
   to serve historical data for unmigrated sources, while all active
   datasets are now served by V5 endpoints
-  ([`epidata_snapshot()`](https://cmu-delphi.github.io/epidatr/dev/reference/cast_api_queries.md),
-  [`epidata_archive()`](https://cmu-delphi.github.io/epidatr/dev/reference/cast_api_queries.md),
+  ([`epidata_snapshot()`](https://cmu-delphi.github.io/epidatr/dev/reference/v5_api_queries.md),
+  [`epidata_archive()`](https://cmu-delphi.github.io/epidatr/dev/reference/v5_api_queries.md),
   [`epidata_aux()`](https://cmu-delphi.github.io/epidatr/dev/reference/epidata_aux.md),
   and
   [`epidata_meta()`](https://cmu-delphi.github.io/epidatr/dev/reference/epidata_meta.md)).
@@ -222,27 +225,27 @@ CRAN release: 2026-09-21
 ### Patches
 
 - API errors now surface the server’s actual message for both the V4
-  (classic) and V5 (cast) APIs.
+  (classic) and V5 APIs.
 
 ### Changes
 
-- [`epidata_snapshot()`](https://cmu-delphi.github.io/epidatr/dev/reference/cast_api_queries.md)
+- [`epidata_snapshot()`](https://cmu-delphi.github.io/epidatr/dev/reference/v5_api_queries.md)
   and
-  [`epidata_archive()`](https://cmu-delphi.github.io/epidatr/dev/reference/cast_api_queries.md)
+  [`epidata_archive()`](https://cmu-delphi.github.io/epidatr/dev/reference/v5_api_queries.md)
   now send multiple `signals` comma-joined in a single request per
   `geo_type`, instead of issuing a separate request per signal
   (cmu-delphi/cast-api#103).
 
 ### Breaking changes
 
-- [`epidata_archive()`](https://cmu-delphi.github.io/epidatr/dev/reference/cast_api_queries.md)
+- [`epidata_archive()`](https://cmu-delphi.github.io/epidatr/dev/reference/v5_api_queries.md)
   and
   [`epidata_aux()`](https://cmu-delphi.github.io/epidatr/dev/reference/epidata_aux.md):
   passing a bare date or the `"="` operator to `report_time` now errors.
   Use a comparison operator (e.g. `"<2025-01-01"`) or an
   [`epirange()`](https://cmu-delphi.github.io/epidatr/dev/reference/epirange.md)
   instead.
-- The cast-API’s `report_time` column and the `report_time_range` in
+- The V5 API’s `report_time` column and the `report_time_range` in
   [`epidata_meta()`](https://cmu-delphi.github.io/epidatr/dev/reference/epidata_meta.md)
   are now UTC timestamps (e.g. `2025-10-16T13:45:00Z`) rather than
   dates, so `report_time` now parses to a `POSIXct`. `report_time` and
@@ -256,21 +259,21 @@ CRAN release: 2026-09-21
   gains a `snapshot_date` argument (date, `"latest"`, or `NULL`) for
   retrieving auxiliary data as it appeared on a specific date. Mutually
   exclusive with `report_time`.
-- [`epidata_archive()`](https://cmu-delphi.github.io/epidatr/dev/reference/cast_api_queries.md)
+- [`epidata_archive()`](https://cmu-delphi.github.io/epidatr/dev/reference/v5_api_queries.md)
   and
   [`epidata_aux()`](https://cmu-delphi.github.io/epidatr/dev/reference/epidata_aux.md):
   [`epirange()`](https://cmu-delphi.github.io/epidatr/dev/reference/epirange.md)
-  values for `report_time` are now filtered server-side using the
-  cast-API’s inclusive range syntax; the local lower-bound filter has
-  been removed.
+  values for `report_time` are now filtered server-side using the V5
+  API’s inclusive range syntax; the local lower-bound filter has been
+  removed.
 - [`fetch_args_list()`](https://cmu-delphi.github.io/epidatr/dev/reference/fetch_args_list.md)
-  gains a `limit` argument, capping the number of rows the cast-API
+  gains a `limit` argument, capping the number of rows the V5 API
   returns for
-  [`epidata_snapshot()`](https://cmu-delphi.github.io/epidatr/dev/reference/cast_api_queries.md),
-  [`epidata_archive()`](https://cmu-delphi.github.io/epidatr/dev/reference/cast_api_queries.md),
+  [`epidata_snapshot()`](https://cmu-delphi.github.io/epidatr/dev/reference/v5_api_queries.md),
+  [`epidata_archive()`](https://cmu-delphi.github.io/epidatr/dev/reference/v5_api_queries.md),
   [`epidata_aux()`](https://cmu-delphi.github.io/epidatr/dev/reference/epidata_aux.md),
   and
-  [`epidata()`](https://cmu-delphi.github.io/epidatr/dev/reference/cast_api_queries.md).
+  [`epidata()`](https://cmu-delphi.github.io/epidatr/dev/reference/v5_api_queries.md).
   Defaults to `NULL` (no limit); `-1` has the same effect. The
   underlying query has no stable sort order, so `limit` does not
   guarantee the same rows (or count) across repeated calls. Use it only
@@ -326,11 +329,11 @@ CRAN release: 2026-08-28
 
 ### Patches
 
-- [`epidata_snapshot()`](https://cmu-delphi.github.io/epidatr/dev/reference/cast_api_queries.md)
+- [`epidata_snapshot()`](https://cmu-delphi.github.io/epidatr/dev/reference/v5_api_queries.md)
   and
-  [`epidata_archive()`](https://cmu-delphi.github.io/epidatr/dev/reference/cast_api_queries.md)
+  [`epidata_archive()`](https://cmu-delphi.github.io/epidatr/dev/reference/v5_api_queries.md)
   now issue one request per signal instead of joining `signals` with a
-  comma, which the cast-API server silently matched against nothing
+  comma, which the V5 API server silently matched against nothing
   ([\#354](https://github.com/cmu-delphi/epidatr/issues/354)).
 - `epidata_archive(report_time = ...)` now sends the `report_time_query`
   API parameter; the server renamed it from `version_query`, which it
@@ -360,13 +363,13 @@ CRAN release: 2026-06-02
   [`epidata_aux()`](https://cmu-delphi.github.io/epidatr/dev/reference/epidata_aux.md)
   to fetch V5-API auxiliary data, either directly by source or by
   merging it onto
-  [`epidata_snapshot()`](https://cmu-delphi.github.io/epidatr/dev/reference/cast_api_queries.md)/[`epidata_archive()`](https://cmu-delphi.github.io/epidatr/dev/reference/cast_api_queries.md)
+  [`epidata_snapshot()`](https://cmu-delphi.github.io/epidatr/dev/reference/v5_api_queries.md)/[`epidata_archive()`](https://cmu-delphi.github.io/epidatr/dev/reference/v5_api_queries.md)
   output via a version-aware left join. When no key filters are
   supplied, it infers them from the base to keep the pull small.
 - [`epidata_aux()`](https://cmu-delphi.github.io/epidatr/dev/reference/epidata_aux.md),
-  [`epidata_snapshot()`](https://cmu-delphi.github.io/epidatr/dev/reference/cast_api_queries.md),
+  [`epidata_snapshot()`](https://cmu-delphi.github.io/epidatr/dev/reference/v5_api_queries.md),
   and
-  [`epidata_archive()`](https://cmu-delphi.github.io/epidatr/dev/reference/cast_api_queries.md)
+  [`epidata_archive()`](https://cmu-delphi.github.io/epidatr/dev/reference/v5_api_queries.md)
   now accept per-key filters as named `...` arguments. Each key takes
   one or more values, sent server-side to shrink the download.
 - Improve documentation, including descriptions for

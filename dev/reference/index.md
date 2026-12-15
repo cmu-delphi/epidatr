@@ -4,14 +4,14 @@
 
 The current API. See
 [`vignette("migration-guide")`](https://cmu-delphi.github.io/epidatr/dev/articles/migration-guide.md)
-for how to update covidcast queries.
+for how to update V3 and V4 queries.
 
 - [`epidata_meta()`](https://cmu-delphi.github.io/epidatr/dev/reference/epidata_meta.md)
-  : Get cast-API source metadata
-- [`epidata_snapshot()`](https://cmu-delphi.github.io/epidatr/dev/reference/cast_api_queries.md)
-  [`epidata_archive()`](https://cmu-delphi.github.io/epidatr/dev/reference/cast_api_queries.md)
-  [`epidata()`](https://cmu-delphi.github.io/epidatr/dev/reference/cast_api_queries.md)
-  : cast-API snapshot and archive queries
+  : Get V5 API source metadata
+- [`epidata_snapshot()`](https://cmu-delphi.github.io/epidatr/dev/reference/v5_api_queries.md)
+  [`epidata_archive()`](https://cmu-delphi.github.io/epidatr/dev/reference/v5_api_queries.md)
+  [`epidata()`](https://cmu-delphi.github.io/epidatr/dev/reference/v5_api_queries.md)
+  : V5 API snapshot and archive queries
 - [`epidata_aux()`](https://cmu-delphi.github.io/epidatr/dev/reference/epidata_aux.md)
   : Fetch V5 auxiliary data
 

@@ -4,14 +4,14 @@
 <meta charset="UTF-8">
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
 <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-<title>V3/V4 to V5 Migration Guide • epidatr</title>
+<title>Migration to V5 Guide • epidatr</title>
 <script src="../lightswitch.js"></script><script src="../deps/jquery-3.6.0/jquery-3.6.0.min.js"></script><meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
 <link href="../deps/bootstrap-5.3.8/bootstrap.min.css" rel="stylesheet">
 <script src="../deps/bootstrap-5.3.8/bootstrap.bundle.min.js"></script><link href="../deps/Open_Sans-0.5.0/font.css" rel="stylesheet">
 <link href="../deps/Source_Serif_Pro-0.5.0/font.css" rel="stylesheet">
 <link href="../deps/font-awesome-6.5.2/css/all.min.css" rel="stylesheet">
 <link href="../deps/font-awesome-6.5.2/css/v4-shims.min.css" rel="stylesheet">
-<script src="../deps/headroom-0.11.0/headroom.min.js"></script><script src="../deps/headroom-0.11.0/jQuery.headroom.min.js"></script><script src="../deps/bootstrap-toc-1.0.1/bootstrap-toc.min.js"></script><script src="../deps/clipboard.js-2.0.11/clipboard.min.js"></script><script src="../deps/search-1.0.0/autocomplete.jquery.min.js"></script><script src="../deps/search-1.0.0/fuse.min.js"></script><script src="../deps/search-1.0.0/mark.min.js"></script><!-- pkgdown --><script src="../pkgdown.js"></script><meta property="og:title" content="V3/V4 to V5 Migration Guide">
+<script src="../deps/headroom-0.11.0/headroom.min.js"></script><script src="../deps/headroom-0.11.0/jQuery.headroom.min.js"></script><script src="../deps/bootstrap-toc-1.0.1/bootstrap-toc.min.js"></script><script src="../deps/clipboard.js-2.0.11/clipboard.min.js"></script><script src="../deps/search-1.0.0/autocomplete.jquery.min.js"></script><script src="../deps/search-1.0.0/fuse.min.js"></script><script src="../deps/search-1.0.0/mark.min.js"></script><!-- pkgdown --><script src="../pkgdown.js"></script><meta property="og:title" content="Migration to V5 Guide">
 <meta name="robots" content="noindex">
 </head>
 <body>
@@ -36,7 +36,7 @@
 <li class="active nav-item dropdown">
   <button class="nav-link dropdown-toggle" type="button" id="dropdown-articles" data-bs-toggle="dropdown" aria-expanded="false" aria-haspopup="true">Articles</button>
   <ul class="dropdown-menu" aria-labelledby="dropdown-articles">
-<li><a class="dropdown-item" href="../articles/migration-guide.html">V3/V4 to V5 Migration Guide</a></li>
+<li><a class="dropdown-item" href="../articles/migration-guide.html">Migration to V5 Guide</a></li>
     <li><a class="dropdown-item" href="../articles/signal-discovery.html">Finding data sources and signals of interest</a></li>
     <li><a class="dropdown-item" href="../articles/versioned-data.html">Understanding and accessing versioned data</a></li>
   </ul>
@@ -69,7 +69,7 @@
 <div class="row">
   <main id="main" class="col-md-9"><div class="page-header">
 
-      <h1>V3/V4 to V5 Migration Guide</h1>
+      <h1>Migration to V5 Guide</h1>
             
       
       <small class="dont-index">Source: <a href="https://github.com/cmu-delphi/epidatr/blob/dev/vignettes/migration-guide.Rmd" class="external-link"><code>vignettes/migration-guide.Rmd</code></a></small>
@@ -84,9 +84,13 @@
 <p>The Delphi Epidata API has transitioned from its V4 endpoint
 (<code><a href="../reference/pub_covidcast.html">pub_covidcast()</a></code>) and legacy V3 endpoints (such as
 <code><a href="../reference/pub_fluview.html">pub_fluview()</a></code>, <code><a href="../reference/pub_flusurv.html">pub_flusurv()</a></code>, and
-<code><a href="../reference/pvt_quidel.html">pvt_quidel()</a></code>) to a new set of V5 endpoints, served by
-<code><a href="../reference/cast_api_queries.html">epidata_snapshot()</a></code>, <code><a href="../reference/cast_api_queries.html">epidata_archive()</a></code>,
-<code><a href="../reference/epidata_aux.html">epidata_aux()</a></code>, and <code><a href="../reference/epidata_meta.html">epidata_meta()</a></code>.</p>
+<code><a href="../reference/pvt_quidel.html">pvt_quidel()</a></code>) to the <a href="https://cmu-delphi.github.io/delphi-epidata/api/v5.html" class="external-link">V5
+API</a>, served by <code><a href="../reference/v5_api_queries.html">epidata_snapshot()</a></code>,
+<code><a href="../reference/v5_api_queries.html">epidata_archive()</a></code>, <code><a href="../reference/epidata_aux.html">epidata_aux()</a></code>, and
+<code><a href="../reference/epidata_meta.html">epidata_meta()</a></code>. V3 covers source-specific endpoints with
+custom schemas, V4 is the unified <code>covidcast</code> endpoint, and
+V5 is the current <code>/epidata/v5/</code> API with operation-based
+endpoints and a streamlined schema.</p>
 <p>Despite its name, <code><a href="../reference/pub_covidcast.html">pub_covidcast()</a></code> was not COVID-only: it
 also served influenza, wastewater, and other signals, so use
 <code><a href="../reference/covidcast_epidata.html">covidcast_epidata()</a></code> or <code><a href="../reference/epidata_meta.html">epidata_meta()</a></code> to find
@@ -136,14 +140,14 @@ Refer to each endpoint’s documentation for specific behavior:</p>
 <code>as_of</code>)</td>
 <td>Endpoint-specific (<code><a href="../reference/pub_fluview.html">pub_fluview()</a></code> has no
 <code>as_of</code>)</td>
-<td><code><a href="../reference/cast_api_queries.html">epidata_snapshot()</a></code></td>
+<td><code><a href="../reference/v5_api_queries.html">epidata_snapshot()</a></code></td>
 </tr>
 <tr class="even">
 <td>Fetch full revision history for a signal</td>
 <td><code>pub_covidcast(issues = ...)</code></td>
 <td>Supported by some (<code><a href="../reference/pub_fluview.html">pub_fluview()</a></code>,
 <code><a href="../reference/pub_flusurv.html">pub_flusurv()</a></code> with <code>issues</code>)</td>
-<td><code><a href="../reference/cast_api_queries.html">epidata_archive()</a></code></td>
+<td><code><a href="../reference/v5_api_queries.html">epidata_archive()</a></code></td>
 </tr>
 <tr class="odd">
 <td>Discover sources, signals, geo types, and date ranges</td>
@@ -170,9 +174,9 @@ days)</td>
 </tr>
 </tbody>
 </table>
-<p><code><a href="../reference/cast_api_queries.html">epidata()</a></code> is a convenience wrapper that routes to
-<code><a href="../reference/cast_api_queries.html">epidata_archive()</a></code> if you pass <code>report_time</code>, or
-to <code><a href="../reference/cast_api_queries.html">epidata_snapshot()</a></code> if you pass
+<p><code><a href="../reference/v5_api_queries.html">epidata()</a></code> is a convenience wrapper that routes to
+<code><a href="../reference/v5_api_queries.html">epidata_archive()</a></code> if you pass <code>report_time</code>, or
+to <code><a href="../reference/v5_api_queries.html">epidata_snapshot()</a></code> if you pass
 <code>snapshot_date</code> (or neither).</p>
 </div>
 <div class="section level2">
@@ -203,8 +207,8 @@ but consult each endpoint’s documentation for details:</p>
 <td>not exposed (identified by function name
 <code><a href="../reference/pub_fluview.html">pub_fluview()</a></code>)</td>
 <td><code>source</code></td>
-<td>Identifies the source dataset in V5 (replaces V4 <code>source</code>
-and V3 endpoint names).</td>
+<td>Identifies the Epidata API source dataset in V5 (replaces V4
+<code>source</code> and V3 endpoint names).</td>
 </tr>
 <tr class="even">
 <td><code>signals</code></td>
@@ -250,7 +254,7 @@ parameter.</td>
 <td><code>as_of</code></td>
 <td>none (<code><a href="../reference/pub_fluview.html">pub_fluview()</a></code> has no <code>as_of</code>)</td>
 <td><code>snapshot_date</code></td>
-<td>In V5, used only in <code><a href="../reference/cast_api_queries.html">epidata_snapshot()</a></code> to fetch data
+<td>In V5, used only in <code><a href="../reference/v5_api_queries.html">epidata_snapshot()</a></code> to fetch data
 known as of a past date. <code>NULL</code> returns the latest data.</td>
 </tr>
 <tr class="even">
@@ -258,10 +262,10 @@ known as of a past date. <code>NULL</code> returns the latest data.</td>
 <td>
 <code>issues</code> (where supported)</td>
 <td><code>report_time</code></td>
-<td>In V5, used only in <code><a href="../reference/cast_api_queries.html">epidata_archive()</a></code>. Accepts
+<td>In V5, used only in <code><a href="../reference/v5_api_queries.html">epidata_archive()</a></code>. Accepts
 operators like <code>"&lt;2025-10-16"</code>, or
 <code><a href="../reference/epirange.html">epirange()</a></code>. (For a single date, use
-<code><a href="../reference/cast_api_queries.html">epidata_snapshot()</a></code>).</td>
+<code><a href="../reference/v5_api_queries.html">epidata_snapshot()</a></code>).</td>
 </tr>
 <tr class="odd">
 <td><code>lag</code></td>
@@ -269,7 +273,7 @@ operators like <code>"&lt;2025-10-16"</code>, or
 <code>lag</code> (where supported)</td>
 <td>none</td>
 <td>Removed in V5. You can compute it yourself: fetch from
-<code><a href="../reference/cast_api_queries.html">epidata_archive()</a></code> and filter by
+<code><a href="../reference/v5_api_queries.html">epidata_archive()</a></code> and filter by
 <code>as.Date(report_time) - reference_time</code>. See <a href="#lag">filtering by lag</a>.</td>
 </tr>
 <tr class="even">
@@ -490,7 +494,7 @@ data looked on January 1, 2025:</p>
 <span><span class="co">#&gt; # ℹ 7 more variables: lag &lt;dbl&gt;, missing_value &lt;dbl&gt;, missing_stderr &lt;dbl&gt;,</span></span>
 <span><span class="co">#&gt; #   missing_sample_size &lt;dbl&gt;, value &lt;dbl&gt;, stderr &lt;dbl&gt;, sample_size &lt;dbl&gt;</span></span></code></pre></div>
 <div class="sourceCode" id="cb4"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="va">new</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/cast_api_queries.html">epidata_snapshot</a></span><span class="op">(</span></span>
+<code class="sourceCode R"><span><span class="va">new</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/v5_api_queries.html">epidata_snapshot</a></span><span class="op">(</span></span>
 <span>  source <span class="op">=</span> <span class="st">"nssp"</span>,</span>
 <span>  signals <span class="op">=</span> <span class="st">"pct_ed_visits_influenza"</span>,</span>
 <span>  geo_type <span class="op">=</span> <span class="st">"state"</span>,</span>
@@ -554,7 +558,7 @@ single <code>value</code> column:</p>
 <span><span class="co">#&gt; 5 2026-10-09   nat    2024-10-27  2.32  2.23</span></span>
 <span><span class="co">#&gt; 6 2026-10-09   nat    2024-11-03  2.47  2.39</span></span></code></pre></div>
 <div class="sourceCode" id="cb7"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="va">new_flu</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/cast_api_queries.html">epidata_snapshot</a></span><span class="op">(</span></span>
+<code class="sourceCode R"><span><span class="va">new_flu</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/v5_api_queries.html">epidata_snapshot</a></span><span class="op">(</span></span>
 <span>  source <span class="op">=</span> <span class="st">"fluview_ilinet"</span>,</span>
 <span>  signals <span class="op">=</span> <span class="st">"wili"</span>,</span>
 <span>  geo_type <span class="op">=</span> <span class="st">"nation"</span>,</span>
@@ -578,7 +582,7 @@ single <code>value</code> column:</p>
 <h2 id="revision-history-queries">Revision history queries<a class="anchor" aria-label="anchor" href="#revision-history-queries"></a>
 </h2>
 <p>Where you pass <code>issues</code> to <code><a href="../reference/pub_covidcast.html">pub_covidcast()</a></code>,
-use <code><a href="../reference/cast_api_queries.html">epidata_archive()</a></code> with <code>report_time</code>:</p>
+use <code><a href="../reference/v5_api_queries.html">epidata_archive()</a></code> with <code>report_time</code>:</p>
 <div class="sourceCode" id="cb8"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">old_revisions</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/pub_covidcast.html">pub_covidcast</a></span><span class="op">(</span></span>
 <span>  source <span class="op">=</span> <span class="st">"nssp"</span>,</span>
@@ -602,7 +606,7 @@ use <code><a href="../reference/cast_api_queries.html">epidata_archive()</a></co
 <span><span class="co">#&gt; # ℹ 7 more variables: lag &lt;dbl&gt;, missing_value &lt;dbl&gt;, missing_stderr &lt;dbl&gt;,</span></span>
 <span><span class="co">#&gt; #   missing_sample_size &lt;dbl&gt;, value &lt;dbl&gt;, stderr &lt;dbl&gt;, sample_size &lt;dbl&gt;</span></span></code></pre></div>
 <div class="sourceCode" id="cb9"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="va">revisions</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/cast_api_queries.html">epidata_archive</a></span><span class="op">(</span></span>
+<code class="sourceCode R"><span><span class="va">revisions</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/v5_api_queries.html">epidata_archive</a></span><span class="op">(</span></span>
 <span>  source <span class="op">=</span> <span class="st">"nssp"</span>,</span>
 <span>  signals <span class="op">=</span> <span class="st">"pct_ed_visits_influenza"</span>,</span>
 <span>  geo_type <span class="op">=</span> <span class="st">"state"</span>,</span>
@@ -623,7 +627,7 @@ use <code><a href="../reference/cast_api_queries.html">epidata_archive()</a></co
 <span><span class="co">#&gt; # ℹ 1 more variable: value &lt;dbl&gt;</span></span></code></pre></div>
 <p><a id="lag"></a></p>
 <p>If you filtered by <code>lag</code>, fetch the archive with
-<code><a href="../reference/cast_api_queries.html">epidata_archive()</a></code> and filter afterwards. The
+<code><a href="../reference/v5_api_queries.html">epidata_archive()</a></code> and filter afterwards. The
 <code>lag_days</code> column below always counts days. V4’s
 <code>lag</code> counted in the signal’s time unit, so for a weekly
 signal like this one, V4’s <code>lag = 1</code> meant one week, not one
@@ -734,11 +738,11 @@ are listed below.</p>
 <div class="section level2">
 <h2 id="endpoints-kept-for-historical-reference">Endpoints kept for historical reference<a class="anchor" aria-label="anchor" href="#endpoints-kept-for-historical-reference"></a>
 </h2>
-<p>Not every V4 endpoint is moving to V5. The functions below cover data
-sources whose collection has already ended (e.g. Google Flu Trends, the
-Twitter/HealthTweets signal, the various nowcasts). They are not part of
-the V4-to-V5 transition, so they are not deprecated and will keep
-working. The historical data they return is frozen and will remain
+<p>Not every legacy V3 or V4 dataset is moving to V5. The functions
+below cover datasets whose collection has already ended (e.g. Google Flu
+Trends, the Twitter/HealthTweets signal, the various nowcasts). They are
+not part of the transition to V5, so they are not deprecated and will
+keep working. The historical data they return is frozen and will remain
 available. They will just no longer receive new data.</p>
 <table class="table">
 <colgroup>

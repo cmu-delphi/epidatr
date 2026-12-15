@@ -1,4 +1,4 @@
-# Diagnose an empty (or partially empty) cast-API result.
+# Diagnose an empty (or partially empty) V5 API result.
 
 On a partial result (some rows returned), warns about the
 signals/geo_types that returned nothing, noting any that

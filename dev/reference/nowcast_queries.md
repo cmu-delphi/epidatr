@@ -1,9 +1,9 @@
 # Nowcast snapshot and archive queries
 
 Fetch Delphi's nowcasts of signals that are still being revised, from
-the cast-API (v5). Each row is one output (such as a quantile) of one
-nowcast, made on `report_time` for `reference_time`, with `horizon` the
-offset between them.
+the V5 API. Each row is one output (such as a quantile) of one nowcast,
+made on `report_time` for `reference_time`, with `horizon` the offset
+between them.
 
 - `epidata_nowcast_snapshot` returns only the latest nowcast run as of
   `snapshot_date`.

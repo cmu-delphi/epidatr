@@ -1,4 +1,4 @@
-# Parses a cast-API report time, which is either a UTC timestamp or a bare date
+# Parses a V5 API report time, which is either a UTC timestamp or a bare date
 
 Timestamps go through
 [`parse_api_datetimetz()`](https://cmu-delphi.github.io/epidatr/dev/reference/parse_api_datetimetz.md)

@@ -1,6 +1,6 @@
-# Warn that `access_key` has no effect outside the V5 cast-API endpoints
+# Warn that `access_key` has no effect outside the V5 API endpoints
 
-Warn that `access_key` has no effect outside the V5 cast-API endpoints
+Warn that `access_key` has no effect outside the V5 API endpoints
 
 ## Usage
 

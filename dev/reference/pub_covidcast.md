@@ -6,8 +6,8 @@ This is a V3/V4 endpoint. **As of September 22, 2026, the V3 and V4 APIs
 no longer receive new data.** They still serve the historical data they
 already have, but current data is only added to the V5 API, accessed via
 the
-[`epidata_snapshot()`](https://cmu-delphi.github.io/epidatr/dev/reference/cast_api_queries.md),
-[`epidata_archive()`](https://cmu-delphi.github.io/epidatr/dev/reference/cast_api_queries.md),
+[`epidata_snapshot()`](https://cmu-delphi.github.io/epidatr/dev/reference/v5_api_queries.md),
+[`epidata_archive()`](https://cmu-delphi.github.io/epidatr/dev/reference/v5_api_queries.md),
 and
 [`epidata_meta()`](https://cmu-delphi.github.io/epidatr/dev/reference/epidata_meta.md)
 functions. For more details on the changes, refer to
@@ -52,7 +52,7 @@ pub_covidcast(
 
 - source:
 
-  string. The data source to query (see:
+  string. The Epidata API source identifier to query (see:
   <https://cmu-delphi.github.io/delphi-epidata/api/covidcast_signals.html>).
 
 - signals:

@@ -4,7 +4,7 @@
 
 - [Get started with
   epidatr](https://cmu-delphi.github.io/epidatr/dev/articles/epidatr.md):
-- [V3/V4 to V5 Migration
+- [Migration to V5
   Guide](https://cmu-delphi.github.io/epidatr/dev/articles/migration-guide.md):
 - [Finding data sources and signals of
   interest](https://cmu-delphi.github.io/epidatr/dev/articles/signal-discovery.md):

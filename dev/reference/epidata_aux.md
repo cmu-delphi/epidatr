@@ -1,12 +1,12 @@
 # Fetch V5 auxiliary data
 
-Fetch auxiliary data associated with a cast signal.
+Fetch auxiliary data associated with a V5 API signal.
 
 You can pass a source string to fetch the auxiliary data directly.
 Alternatively, you can pass the output of
-[`epidata_snapshot()`](https://cmu-delphi.github.io/epidatr/dev/reference/cast_api_queries.md)
+[`epidata_snapshot()`](https://cmu-delphi.github.io/epidatr/dev/reference/v5_api_queries.md)
 or
-[`epidata_archive()`](https://cmu-delphi.github.io/epidatr/dev/reference/cast_api_queries.md).
+[`epidata_archive()`](https://cmu-delphi.github.io/epidatr/dev/reference/v5_api_queries.md).
 In this case, `epidata_aux` automatically retrieves the source from the
 object, fetches the matching auxiliary data, and performs a
 version-aware left join onto the base data.
@@ -41,11 +41,11 @@ epidata_aux(source, ..., columns = NULL, fetch_args = fetch_args_list())
 
 - source:
 
-  A source string to retrieve auxiliary data directly, or a tibble
-  returned by
-  [`epidata_snapshot()`](https://cmu-delphi.github.io/epidatr/dev/reference/cast_api_queries.md)
+  An Epidata API source identifier string to retrieve auxiliary data
+  directly, or a tibble returned by
+  [`epidata_snapshot()`](https://cmu-delphi.github.io/epidatr/dev/reference/v5_api_queries.md)
   or
-  [`epidata_archive()`](https://cmu-delphi.github.io/epidatr/dev/reference/cast_api_queries.md)
+  [`epidata_archive()`](https://cmu-delphi.github.io/epidatr/dev/reference/v5_api_queries.md)
   to merge the data onto (its source is recovered automatically).
 
 - ...:
@@ -121,6 +121,6 @@ A
 
 ## See also
 
-[`epidata_snapshot()`](https://cmu-delphi.github.io/epidatr/dev/reference/cast_api_queries.md),
-[`epidata_archive()`](https://cmu-delphi.github.io/epidatr/dev/reference/cast_api_queries.md),
+[`epidata_snapshot()`](https://cmu-delphi.github.io/epidatr/dev/reference/v5_api_queries.md),
+[`epidata_archive()`](https://cmu-delphi.github.io/epidatr/dev/reference/v5_api_queries.md),
 [`epidata_meta()`](https://cmu-delphi.github.io/epidatr/dev/reference/epidata_meta.md)

@@ -36,7 +36,7 @@
 <li class="active nav-item dropdown">
   <button class="nav-link dropdown-toggle" type="button" id="dropdown-articles" data-bs-toggle="dropdown" aria-expanded="false" aria-haspopup="true">Articles</button>
   <ul class="dropdown-menu" aria-labelledby="dropdown-articles">
-<li><a class="dropdown-item" href="../articles/migration-guide.html">V3/V4 to V5 Migration Guide</a></li>
+<li><a class="dropdown-item" href="../articles/migration-guide.html">Migration to V5 Guide</a></li>
     <li><a class="dropdown-item" href="../articles/signal-discovery.html">Finding data sources and signals of interest</a></li>
     <li><a class="dropdown-item" href="../articles/versioned-data.html">Understanding and accessing versioned data</a></li>
   </ul>
@@ -103,14 +103,14 @@ Let’s walk through how to look at that below.</p>
 This is the best option for users who simply want to graph the latest
 data or construct dashboards. But if we are interested in knowing
 <em>when</em> data was reported, we can request specific data versions
-using <code>snapshot_date</code> in <code><a href="../reference/cast_api_queries.html">epidata_snapshot()</a></code>.</p>
+using <code>snapshot_date</code> in <code><a href="../reference/v5_api_queries.html">epidata_snapshot()</a></code>.</p>
 <p>First, we can request the data that was available <em>as of</em> a
 specific date, using the <code>snapshot_date</code> argument with
-<code><a href="../reference/cast_api_queries.html">epidata_snapshot()</a></code>:</p>
+<code><a href="../reference/v5_api_queries.html">epidata_snapshot()</a></code>:</p>
 <div class="sourceCode" id="cb1"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># The percent of ED visits due to influenza from the NSSP source, for</span></span>
 <span><span class="co"># 2024-12-07, as of 2024-12-14</span></span>
-<span><span class="va">past_snapshot</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/cast_api_queries.html">epidata_snapshot</a></span><span class="op">(</span></span>
+<span><span class="va">past_snapshot</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/v5_api_queries.html">epidata_snapshot</a></span><span class="op">(</span></span>
 <span>  source <span class="op">=</span> <span class="st">"nssp"</span>,</span>
 <span>  signals <span class="op">=</span> <span class="st">"pct_ed_visits_influenza"</span>,</span>
 <span>  geo_type <span class="op">=</span> <span class="st">"state"</span>,</span>
@@ -152,7 +152,7 @@ specific date, using the <code>snapshot_date</code> argument with
 14. If we don’t specify <code>snapshot_date</code>, we get the most
 recent estimate available:</p>
 <div class="sourceCode" id="cb2"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="va">latest_snapshot</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/cast_api_queries.html">epidata_snapshot</a></span><span class="op">(</span></span>
+<code class="sourceCode R"><span><span class="va">latest_snapshot</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/v5_api_queries.html">epidata_snapshot</a></span><span class="op">(</span></span>
 <span>  source <span class="op">=</span> <span class="st">"nssp"</span>,</span>
 <span>  signals <span class="op">=</span> <span class="st">"pct_ed_visits_influenza"</span>,</span>
 <span>  geo_type <span class="op">=</span> <span class="st">"state"</span>,</span>
@@ -200,8 +200,8 @@ data that arrived much later.</strong></p>
 <div class="section level3">
 <h3 id="multiple-versions-and-revision-histories">Multiple versions and revision histories<a class="anchor" aria-label="anchor" href="#multiple-versions-and-revision-histories"></a>
 </h3>
-<p>Unlike <code><a href="../reference/cast_api_queries.html">epidata_snapshot()</a></code>,
-<code><a href="../reference/cast_api_queries.html">epidata_archive()</a></code> does not default to the latest data: by
+<p>Unlike <code><a href="../reference/v5_api_queries.html">epidata_snapshot()</a></code>,
+<code><a href="../reference/v5_api_queries.html">epidata_archive()</a></code> does not default to the latest data: by
 using it with the <code>report_time</code> argument, we can request all
 versions reported in a certain time period, and if
 <code>report_time</code> is omitted entirely, we get every version ever
@@ -209,7 +209,7 @@ reported.</p>
 <div class="sourceCode" id="cb3"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># All versions of the percent of ED visits due to influenza from the NSSP</span></span>
 <span><span class="co"># source, for 2024-12-07, reported between 2024-12-01 and 2025-01-15</span></span>
-<span><span class="va">archive_data</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/cast_api_queries.html">epidata_archive</a></span><span class="op">(</span></span>
+<span><span class="va">archive_data</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/v5_api_queries.html">epidata_archive</a></span><span class="op">(</span></span>
 <span>  source <span class="op">=</span> <span class="st">"nssp"</span>,</span>
 <span>  signals <span class="op">=</span> <span class="st">"pct_ed_visits_influenza"</span>,</span>
 <span>  geo_type <span class="op">=</span> <span class="st">"state"</span>,</span>
@@ -269,12 +269,12 @@ outside this range, a query for reports between 2024-12-01 and
 <p>The <code>report_time</code> parameter also accepts comparison
 operators (<code>&lt;</code> and <code>&gt;</code>, each strictly
 exclusive of the given date) or a range with <code><a href="../reference/epirange.html">epirange()</a></code>.
-(Note: exact dates are not supported on <code><a href="../reference/cast_api_queries.html">epidata_archive()</a></code>;
+(Note: exact dates are not supported on <code><a href="../reference/v5_api_queries.html">epidata_archive()</a></code>;
 use <code>epidata_snapshot(snapshot_date = ...)</code> if you need data
 as of a single date.)</p>
 <div class="sourceCode" id="cb4"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># Versions reported strictly before 2025-01-01</span></span>
-<span><span class="fu"><a href="../reference/cast_api_queries.html">epidata_archive</a></span><span class="op">(</span></span>
+<span><span class="fu"><a href="../reference/v5_api_queries.html">epidata_archive</a></span><span class="op">(</span></span>
 <span>  source <span class="op">=</span> <span class="st">"nssp"</span>,</span>
 <span>  signals <span class="op">=</span> <span class="st">"pct_ed_visits_influenza"</span>,</span>
 <span>  geo_type <span class="op">=</span> <span class="st">"state"</span>,</span>
@@ -289,7 +289,7 @@ as of a single date.)</p>
 <span><span class="co">#&gt; 2 pct_e… 2024-12-13 12:00:00 state    pa        source      2024-12-07     0.550</span></span>
 <span></span>
 <span><span class="co"># Versions reported strictly after 2024-12-13</span></span>
-<span><span class="fu"><a href="../reference/cast_api_queries.html">epidata_archive</a></span><span class="op">(</span></span>
+<span><span class="fu"><a href="../reference/v5_api_queries.html">epidata_archive</a></span><span class="op">(</span></span>
 <span>  source <span class="op">=</span> <span class="st">"nssp"</span>,</span>
 <span>  signals <span class="op">=</span> <span class="st">"pct_ed_visits_influenza"</span>,</span>
 <span>  geo_type <span class="op">=</span> <span class="st">"state"</span>,</span>

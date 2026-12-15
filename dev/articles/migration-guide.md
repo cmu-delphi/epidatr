@@ -1,4 +1,4 @@
-# V3/V4 to V5 Migration Guide
+# Migration to V5 Guide
 
 ``` r
 
@@ -13,12 +13,16 @@ and legacy V3 endpoints (such as
 [`pub_flusurv()`](https://cmu-delphi.github.io/epidatr/dev/reference/pub_flusurv.md),
 and
 [`pvt_quidel()`](https://cmu-delphi.github.io/epidatr/dev/reference/pvt_quidel.md))
-to a new set of V5 endpoints, served by
-[`epidata_snapshot()`](https://cmu-delphi.github.io/epidatr/dev/reference/cast_api_queries.md),
-[`epidata_archive()`](https://cmu-delphi.github.io/epidatr/dev/reference/cast_api_queries.md),
+to the [V5
+API](https://cmu-delphi.github.io/delphi-epidata/api/v5.html), served by
+[`epidata_snapshot()`](https://cmu-delphi.github.io/epidatr/dev/reference/v5_api_queries.md),
+[`epidata_archive()`](https://cmu-delphi.github.io/epidatr/dev/reference/v5_api_queries.md),
 [`epidata_aux()`](https://cmu-delphi.github.io/epidatr/dev/reference/epidata_aux.md),
 and
 [`epidata_meta()`](https://cmu-delphi.github.io/epidatr/dev/reference/epidata_meta.md).
+V3 covers source-specific endpoints with custom schemas, V4 is the
+unified `covidcast` endpoint, and V5 is the current `/epidata/v5/` API
+with operation-based endpoints and a streamlined schema.
 
 Despite its name,
 [`pub_covidcast()`](https://cmu-delphi.github.io/epidatr/dev/reference/pub_covidcast.md)
@@ -65,17 +69,17 @@ documentation for specific behavior:
 
 | Task | V4 (`pub_covidcast`) | V3 (Other Endpoints) | V5 Equivalent |
 |----|----|----|----|
-| Fetch latest data or snapshot as of a past date | [`pub_covidcast()`](https://cmu-delphi.github.io/epidatr/dev/reference/pub_covidcast.md) (default or with `as_of`) | Endpoint-specific ([`pub_fluview()`](https://cmu-delphi.github.io/epidatr/dev/reference/pub_fluview.md) has no `as_of`) | [`epidata_snapshot()`](https://cmu-delphi.github.io/epidatr/dev/reference/cast_api_queries.md) |
-| Fetch full revision history for a signal | `pub_covidcast(issues = ...)` | Supported by some ([`pub_fluview()`](https://cmu-delphi.github.io/epidatr/dev/reference/pub_fluview.md), [`pub_flusurv()`](https://cmu-delphi.github.io/epidatr/dev/reference/pub_flusurv.md) with `issues`) | [`epidata_archive()`](https://cmu-delphi.github.io/epidatr/dev/reference/cast_api_queries.md) |
+| Fetch latest data or snapshot as of a past date | [`pub_covidcast()`](https://cmu-delphi.github.io/epidatr/dev/reference/pub_covidcast.md) (default or with `as_of`) | Endpoint-specific ([`pub_fluview()`](https://cmu-delphi.github.io/epidatr/dev/reference/pub_fluview.md) has no `as_of`) | [`epidata_snapshot()`](https://cmu-delphi.github.io/epidatr/dev/reference/v5_api_queries.md) |
+| Fetch full revision history for a signal | `pub_covidcast(issues = ...)` | Supported by some ([`pub_fluview()`](https://cmu-delphi.github.io/epidatr/dev/reference/pub_fluview.md), [`pub_flusurv()`](https://cmu-delphi.github.io/epidatr/dev/reference/pub_flusurv.md) with `issues`) | [`epidata_archive()`](https://cmu-delphi.github.io/epidatr/dev/reference/v5_api_queries.md) |
 | Discover sources, signals, geo types, and date ranges | [`pub_covidcast_meta()`](https://cmu-delphi.github.io/epidatr/dev/reference/pub_covidcast_meta.md), [`covidcast_epidata()`](https://cmu-delphi.github.io/epidatr/dev/reference/covidcast_epidata.md) | Shared meta for some ([`pub_fluview_meta()`](https://cmu-delphi.github.io/epidatr/dev/reference/pub_fluview_meta.md)) | [`epidata_meta()`](https://cmu-delphi.github.io/epidatr/dev/reference/epidata_meta.md) |
 | Access source-specific auxiliary tables | none | none | [`epidata_aux()`](https://cmu-delphi.github.io/epidatr/dev/reference/epidata_aux.md) |
 | Filter by publication lag | `pub_covidcast(lag = ...)` | Supported by some ([`pub_fluview()`](https://cmu-delphi.github.io/epidatr/dev/reference/pub_fluview.md), [`pub_flusurv()`](https://cmu-delphi.github.io/epidatr/dev/reference/pub_flusurv.md)) | none (compute `as.Date(report_time) - reference_time`, in days) |
 
-[`epidata()`](https://cmu-delphi.github.io/epidatr/dev/reference/cast_api_queries.md)
+[`epidata()`](https://cmu-delphi.github.io/epidatr/dev/reference/v5_api_queries.md)
 is a convenience wrapper that routes to
-[`epidata_archive()`](https://cmu-delphi.github.io/epidatr/dev/reference/cast_api_queries.md)
+[`epidata_archive()`](https://cmu-delphi.github.io/epidatr/dev/reference/v5_api_queries.md)
 if you pass `report_time`, or to
-[`epidata_snapshot()`](https://cmu-delphi.github.io/epidatr/dev/reference/cast_api_queries.md)
+[`epidata_snapshot()`](https://cmu-delphi.github.io/epidatr/dev/reference/v5_api_queries.md)
 if you pass `snapshot_date` (or neither).
 
 ## Argument changes
@@ -93,15 +97,15 @@ for details:
 
 | V4 argument (`pub_covidcast`) | V3 (`pub_fluview`) | V5 argument | Notes |
 |----|----|----|----|
-| `source` (`data_source`) | not exposed (identified by function name [`pub_fluview()`](https://cmu-delphi.github.io/epidatr/dev/reference/pub_fluview.md)) | `source` | Identifies the source dataset in V5 (replaces V4 `source` and V3 endpoint names). |
+| `source` (`data_source`) | not exposed (identified by function name [`pub_fluview()`](https://cmu-delphi.github.io/epidatr/dev/reference/pub_fluview.md)) | `source` | Identifies the Epidata API source dataset in V5 (replaces V4 `source` and V3 endpoint names). |
 | `signals` | none (implicit from endpoint) | `signals` | Identifies the specific signal name within the source. |
 | `geo_type` | not exposed ([`pub_fluview()`](https://cmu-delphi.github.io/epidatr/dev/reference/pub_fluview.md) supports only `regions`) | `geo_type` | Specifies geographic resolution (e.g., `state`, `county`, `hhs`, `nation`). |
 | `geo_values` | `regions` for [`pub_fluview()`](https://cmu-delphi.github.io/epidatr/dev/reference/pub_fluview.md) | `geo_values` | Filtered server-side via the `geo_value` API parameter. |
 | `time_type` | not exposed ([`pub_fluview()`](https://cmu-delphi.github.io/epidatr/dev/reference/pub_fluview.md) is always `epiweeks`) | none | Dropped. All V5 endpoints use standard calendar dates (`Date`). |
 | `time_values` | `epiweeks` for [`pub_fluview()`](https://cmu-delphi.github.io/epidatr/dev/reference/pub_fluview.md) | `reference_time` | Filtered server-side via the `reference_times` API parameter. |
-| `as_of` | none ([`pub_fluview()`](https://cmu-delphi.github.io/epidatr/dev/reference/pub_fluview.md) has no `as_of`) | `snapshot_date` | In V5, used only in [`epidata_snapshot()`](https://cmu-delphi.github.io/epidatr/dev/reference/cast_api_queries.md) to fetch data known as of a past date. `NULL` returns the latest data. |
-| `issues` | `issues` (where supported) | `report_time` | In V5, used only in [`epidata_archive()`](https://cmu-delphi.github.io/epidatr/dev/reference/cast_api_queries.md). Accepts operators like `"<2025-10-16"`, or [`epirange()`](https://cmu-delphi.github.io/epidatr/dev/reference/epirange.md). (For a single date, use [`epidata_snapshot()`](https://cmu-delphi.github.io/epidatr/dev/reference/cast_api_queries.md)). |
-| `lag` | `lag` (where supported) | none | Removed in V5. You can compute it yourself: fetch from [`epidata_archive()`](https://cmu-delphi.github.io/epidatr/dev/reference/cast_api_queries.md) and filter by `as.Date(report_time) - reference_time`. See [filtering by lag](#lag). |
+| `as_of` | none ([`pub_fluview()`](https://cmu-delphi.github.io/epidatr/dev/reference/pub_fluview.md) has no `as_of`) | `snapshot_date` | In V5, used only in [`epidata_snapshot()`](https://cmu-delphi.github.io/epidatr/dev/reference/v5_api_queries.md) to fetch data known as of a past date. `NULL` returns the latest data. |
+| `issues` | `issues` (where supported) | `report_time` | In V5, used only in [`epidata_archive()`](https://cmu-delphi.github.io/epidatr/dev/reference/v5_api_queries.md). Accepts operators like `"<2025-10-16"`, or [`epirange()`](https://cmu-delphi.github.io/epidatr/dev/reference/epirange.md). (For a single date, use [`epidata_snapshot()`](https://cmu-delphi.github.io/epidatr/dev/reference/v5_api_queries.md)). |
+| `lag` | `lag` (where supported) | none | Removed in V5. You can compute it yourself: fetch from [`epidata_archive()`](https://cmu-delphi.github.io/epidatr/dev/reference/v5_api_queries.md) and filter by `as.Date(report_time) - reference_time`. See [filtering by lag](#lag). |
 | none | none | `fill_method` | New in V5. Selects the imputation method when aggregating sub-geographies (`"source"`, `"ave"`, or `"zero"`). See [below](#fill-method). |
 | none | none | `...` | New in V5. Filters on source-specific dimensions (such as `age_group` or `nwss_source`). |
 
@@ -306,7 +310,7 @@ head(new_flu)
 Where you pass `issues` to
 [`pub_covidcast()`](https://cmu-delphi.github.io/epidatr/dev/reference/pub_covidcast.md),
 use
-[`epidata_archive()`](https://cmu-delphi.github.io/epidatr/dev/reference/cast_api_queries.md)
+[`epidata_archive()`](https://cmu-delphi.github.io/epidatr/dev/reference/v5_api_queries.md)
 with `report_time`:
 
 ``` r
@@ -358,7 +362,7 @@ head(revisions)
 ```
 
 If you filtered by `lag`, fetch the archive with
-[`epidata_archive()`](https://cmu-delphi.github.io/epidatr/dev/reference/cast_api_queries.md)
+[`epidata_archive()`](https://cmu-delphi.github.io/epidatr/dev/reference/v5_api_queries.md)
 and filter afterwards. The `lag_days` column below always counts days.
 V4’s `lag` counted in the signal’s time unit, so for a weekly signal
 like this one, V4’s `lag = 1` meant one week, not one day. V4 also dated
@@ -476,11 +480,11 @@ stopped updating before the transition. Those are listed below.
 
 ## Endpoints kept for historical reference
 
-Not every V4 endpoint is moving to V5. The functions below cover data
-sources whose collection has already ended (e.g. Google Flu Trends, the
-Twitter/HealthTweets signal, the various nowcasts). They are not part of
-the V4-to-V5 transition, so they are not deprecated and will keep
-working. The historical data they return is frozen and will remain
+Not every legacy V3 or V4 dataset is moving to V5. The functions below
+cover datasets whose collection has already ended (e.g. Google Flu
+Trends, the Twitter/HealthTweets signal, the various nowcasts). They are
+not part of the transition to V5, so they are not deprecated and will
+keep working. The historical data they return is frozen and will remain
 available. They will just no longer receive new data.
 
 | Function | Data source |

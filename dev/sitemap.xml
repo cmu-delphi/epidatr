@@ -25,7 +25,6 @@
 <url><loc>https://cmu-delphi.github.io/epidatr/dev/reference/avail_endpoints.html</loc></url>
 <url><loc>https://cmu-delphi.github.io/epidatr/dev/reference/cache_info.html</loc></url>
 <url><loc>https://cmu-delphi.github.io/epidatr/dev/reference/cache_key.html</loc></url>
-<url><loc>https://cmu-delphi.github.io/epidatr/dev/reference/cast_api_queries.html</loc></url>
 <url><loc>https://cmu-delphi.github.io/epidatr/dev/reference/check_epidata_result.html</loc></url>
 <url><loc>https://cmu-delphi.github.io/epidatr/dev/reference/check_for_cache_warnings.html</loc></url>
 <url><loc>https://cmu-delphi.github.io/epidatr/dev/reference/check_is_cachable.html</loc></url>
@@ -109,6 +108,7 @@
 <url><loc>https://cmu-delphi.github.io/epidatr/dev/reference/timeset.html</loc></url>
 <url><loc>https://cmu-delphi.github.io/epidatr/dev/reference/timeset_granularity.html</loc></url>
 <url><loc>https://cmu-delphi.github.io/epidatr/dev/reference/utc_today.html</loc></url>
+<url><loc>https://cmu-delphi.github.io/epidatr/dev/reference/v5_api_queries.html</loc></url>
 <url><loc>https://cmu-delphi.github.io/epidatr/dev/reference/validate_date_input.html</loc></url>
 <url><loc>https://cmu-delphi.github.io/epidatr/dev/reference/validate_timeset_input.html</loc></url>
 <url><loc>https://cmu-delphi.github.io/epidatr/dev/reference/version_date_tokens.html</loc></url>

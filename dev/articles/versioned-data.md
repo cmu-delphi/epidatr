@@ -26,11 +26,11 @@ This is the best option for users who simply want to graph the latest
 data or construct dashboards. But if we are interested in knowing *when*
 data was reported, we can request specific data versions using
 `snapshot_date` in
-[`epidata_snapshot()`](https://cmu-delphi.github.io/epidatr/dev/reference/cast_api_queries.md).
+[`epidata_snapshot()`](https://cmu-delphi.github.io/epidatr/dev/reference/v5_api_queries.md).
 
 First, we can request the data that was available *as of* a specific
 date, using the `snapshot_date` argument with
-[`epidata_snapshot()`](https://cmu-delphi.github.io/epidatr/dev/reference/cast_api_queries.md):
+[`epidata_snapshot()`](https://cmu-delphi.github.io/epidatr/dev/reference/v5_api_queries.md):
 
 ``` r
 
@@ -82,8 +82,8 @@ that arrived much later.**
 ### Multiple versions and revision histories
 
 Unlike
-[`epidata_snapshot()`](https://cmu-delphi.github.io/epidatr/dev/reference/cast_api_queries.md),
-[`epidata_archive()`](https://cmu-delphi.github.io/epidatr/dev/reference/cast_api_queries.md)
+[`epidata_snapshot()`](https://cmu-delphi.github.io/epidatr/dev/reference/v5_api_queries.md),
+[`epidata_archive()`](https://cmu-delphi.github.io/epidatr/dev/reference/v5_api_queries.md)
 does not default to the latest data: by using it with the `report_time`
 argument, we can request all versions reported in a certain time period,
 and if `report_time` is omitted entirely, we get every version ever
@@ -123,7 +123,7 @@ The `report_time` parameter also accepts comparison operators (`<` and
 `>`, each strictly exclusive of the given date) or a range with
 [`epirange()`](https://cmu-delphi.github.io/epidatr/dev/reference/epirange.md).
 (Note: exact dates are not supported on
-[`epidata_archive()`](https://cmu-delphi.github.io/epidatr/dev/reference/cast_api_queries.md);
+[`epidata_archive()`](https://cmu-delphi.github.io/epidatr/dev/reference/v5_api_queries.md);
 use `epidata_snapshot(snapshot_date = ...)` if you need data as of a
 single date.)
 

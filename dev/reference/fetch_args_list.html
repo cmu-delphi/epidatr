@@ -23,7 +23,7 @@ makes calls to the Epidata API."><meta name="robots" content="noindex"></head><b
 <li class="active nav-item"><a class="nav-link" href="../reference/index.html">Reference</a></li>
 <li class="nav-item dropdown">
   <button class="nav-link dropdown-toggle" type="button" id="dropdown-articles" data-bs-toggle="dropdown" aria-expanded="false" aria-haspopup="true">Articles</button>
-  <ul class="dropdown-menu" aria-labelledby="dropdown-articles"><li><a class="dropdown-item" href="../articles/migration-guide.html">V3/V4 to V5 Migration Guide</a></li>
+  <ul class="dropdown-menu" aria-labelledby="dropdown-articles"><li><a class="dropdown-item" href="../articles/migration-guide.html">Migration to V5 Guide</a></li>
     <li><a class="dropdown-item" href="../articles/signal-discovery.html">Finding data sources and signals of interest</a></li>
     <li><a class="dropdown-item" href="../articles/versioned-data.html">Understanding and accessing versioned data</a></li>
   </ul></li>
@@ -149,8 +149,8 @@ Defaults to 1 Sunday (the first day of the week).</p></dd>
 
 
 <dt id="arg-limit">limit<a class="anchor" aria-label="anchor" href="#arg-limit"></a></dt>
-<dd><p>integer or <code>NULL</code>. cast-API only (<code><a href="cast_api_queries.html">epidata_snapshot()</a></code>,
-<code><a href="cast_api_queries.html">epidata_archive()</a></code>, <code><a href="epidata_aux.html">epidata_aux()</a></code>, <code><a href="cast_api_queries.html">epidata()</a></code>): maximum number of rows
+<dd><p>integer or <code>NULL</code>. V5 API only (<code><a href="v5_api_queries.html">epidata_snapshot()</a></code>,
+<code><a href="v5_api_queries.html">epidata_archive()</a></code>, <code><a href="epidata_aux.html">epidata_aux()</a></code>, <code><a href="v5_api_queries.html">epidata()</a></code>): maximum number of rows
 to return. <code>NULL</code> (default) or <code>-1</code> requests no limit. The underlying
 query has no stable sort order, so <code>limit</code> does not guarantee the same
 rows (or even the same count) across repeated calls; use it only to
@@ -158,8 +158,8 @@ preview or debug a query, never as a substitute for filtering.</p></dd>
 
 
 <dt id="arg-access-key">access_key<a class="anchor" aria-label="anchor" href="#arg-access-key"></a></dt>
-<dd><p>string. cast-API only (<code><a href="cast_api_queries.html">epidata_snapshot()</a></code>,
-<code><a href="cast_api_queries.html">epidata_archive()</a></code>, <code><a href="epidata_aux.html">epidata_aux()</a></code>, <code><a href="cast_api_queries.html">epidata()</a></code>): access key of the format
+<dd><p>string. V5 API only (<code><a href="v5_api_queries.html">epidata_snapshot()</a></code>,
+<code><a href="v5_api_queries.html">epidata_archive()</a></code>, <code><a href="epidata_aux.html">epidata_aux()</a></code>, <code><a href="v5_api_queries.html">epidata()</a></code>): access key of the format
 "cast_..." used to access restricted sources and indicators.</p></dd>
 
 </dl></div>

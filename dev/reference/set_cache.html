@@ -169,7 +169,7 @@ the nested-list &quot;json&quot; endpoints are never cached."><meta name="robots
 <li class="active nav-item"><a class="nav-link" href="../reference/index.html">Reference</a></li>
 <li class="nav-item dropdown">
   <button class="nav-link dropdown-toggle" type="button" id="dropdown-articles" data-bs-toggle="dropdown" aria-expanded="false" aria-haspopup="true">Articles</button>
-  <ul class="dropdown-menu" aria-labelledby="dropdown-articles"><li><a class="dropdown-item" href="../articles/migration-guide.html">V3/V4 to V5 Migration Guide</a></li>
+  <ul class="dropdown-menu" aria-labelledby="dropdown-articles"><li><a class="dropdown-item" href="../articles/migration-guide.html">Migration to V5 Guide</a></li>
     <li><a class="dropdown-item" href="../articles/signal-discovery.html">Finding data sources and signals of interest</a></li>
     <li><a class="dropdown-item" href="../articles/versioned-data.html">Understanding and accessing versioned data</a></li>
   </ul></li>
@@ -221,8 +221,8 @@ In both cases, these changes would only last for a single session (though the
 deleted data would be gone permanently!).</p>
 <p>An important feature of the caching in this package is that only calls for
 a fixed past version of the data will actually cache. For V5 endpoints, that
-means <code><a href="cast_api_queries.html">epidata_snapshot()</a></code> with a <code>snapshot_date</code> at least two days ago
-(UTC), or <code><a href="cast_api_queries.html">epidata_archive()</a></code> with a <code>report_time</code> range (or <code>"&lt;date"</code>)
+means <code><a href="v5_api_queries.html">epidata_snapshot()</a></code> with a <code>snapshot_date</code> at least two days ago
+(UTC), or <code><a href="v5_api_queries.html">epidata_archive()</a></code> with a <code>report_time</code> range (or <code>"&lt;date"</code>)
 ending at least two days ago; a "latest" snapshot or an open-ended archive
 won't cache. The extra day allows for data loaded after its nominal
 release time. For legacy
@@ -337,8 +337,8 @@ environment</p>
 <span class="r-in"><span><span class="op">)</span></span></span>
 <span class="r-msg co"><span class="r-pr">#&gt;</span> <span style="color: #BBBB00;">!</span> epidatr cache is being used (set env var EPIDATR_USE_CACHE=FALSE if not</span>
 <span class="r-msg co"><span class="r-pr">#&gt;</span>   intended).</span>
-<span class="r-msg co"><span class="r-pr">#&gt;</span> <span style="color: #00BBBB;">ℹ</span> Directory: /tmp/RtmpmJB4Oo; entries expire after 14 days and the cache is</span>
-<span class="r-msg co"><span class="r-pr">#&gt;</span>   pruned above 512 MB. Log: /tmp/RtmpmJB4Oo/logs.txt</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> <span style="color: #00BBBB;">ℹ</span> Directory: /tmp/RtmpMLVofT; entries expire after 14 days and the cache is</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span>   pruned above 512 MB. Log: /tmp/RtmpMLVofT/logs.txt</span>
 <span class="r-in"><span></span></span>
 </code></pre></div>
     </div>

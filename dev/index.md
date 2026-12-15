@@ -111,8 +111,8 @@ The Delphi Epidata API provides access through three generations of
 endpoints:
 
 - **V5 sources** serve active surveillance data through
-  [`epidata_snapshot()`](https://cmu-delphi.github.io/epidatr/dev/reference/cast_api_queries.md),
-  [`epidata_archive()`](https://cmu-delphi.github.io/epidatr/dev/reference/cast_api_queries.md),
+  [`epidata_snapshot()`](https://cmu-delphi.github.io/epidatr/dev/reference/v5_api_queries.md),
+  [`epidata_archive()`](https://cmu-delphi.github.io/epidatr/dev/reference/v5_api_queries.md),
   and
   [`epidata_meta()`](https://cmu-delphi.github.io/epidatr/dev/reference/epidata_meta.md).
 - **V4 endpoint**
@@ -132,7 +132,7 @@ endpoints:
 
 If you have existing
 [`pub_covidcast()`](https://cmu-delphi.github.io/epidatr/dev/reference/pub_covidcast.md)
-code, see
+or legacy V3 endpoint code, see
 [`vignette("migration-guide")`](https://cmu-delphi.github.io/epidatr/dev/articles/migration-guide.md)
 for the argument and column mapping to the V5 functions.
 
@@ -148,13 +148,13 @@ keep in mind:
 - From V3/V4 endpoints to the V5 API. Within `epidatr`,
   [`pub_covidcast()`](https://cmu-delphi.github.io/epidatr/dev/reference/pub_covidcast.md)
   and other V3/V4 endpoints are deprecated as of September 22, 2026. See
-  the [migration
-  guide](https://cmu-delphi.github.io/epidatr/articles/migration-guide.html)
+  the [Migration to V5
+  Guide](https://cmu-delphi.github.io/epidatr/articles/migration-guide.html)
   (or
   [`vignette("migration-guide")`](https://cmu-delphi.github.io/epidatr/dev/articles/migration-guide.md)).
   New code should use the current V5 functions
-  ([`epidata_snapshot()`](https://cmu-delphi.github.io/epidatr/dev/reference/cast_api_queries.md),
-  [`epidata_archive()`](https://cmu-delphi.github.io/epidatr/dev/reference/cast_api_queries.md),
+  ([`epidata_snapshot()`](https://cmu-delphi.github.io/epidatr/dev/reference/v5_api_queries.md),
+  [`epidata_archive()`](https://cmu-delphi.github.io/epidatr/dev/reference/v5_api_queries.md),
   and
   [`epidata_meta()`](https://cmu-delphi.github.io/epidatr/dev/reference/epidata_meta.md)).
 

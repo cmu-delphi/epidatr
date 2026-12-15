@@ -30,37 +30,37 @@ avail_endpoints()
 #> # A tibble: 33 × 2
 #>    Endpoint                          Description                                
 #>    <chr>                             <chr>                                      
-#>  1 cast_api_queries()                cast-API snapshot and archive queries      
-#>  2 epidata_aux()                     Fetch V5 auxiliary data                    
-#>  3 epidata_meta()                    Get cast-API source metadata               
-#>  4 epidata_nowcast_meta()            Nowcast model registry                     
-#>  5 nowcast_queries()                 Nowcast snapshot and archive queries       
-#>  6 pub_covid_hosp_facility()         COVID hospitalizations by facility         
-#>  7 pub_covid_hosp_facility_lookup()  Helper for finding COVID hospitalization f…
-#>  8 pub_covid_hosp_state_timeseries() COVID hospitalizations by state            
-#>  9 pub_covidcast()                   Various COVID and flu signals via the COVI…
-#> 10 pub_covidcast_meta()              Metadata for the COVIDcast endpoint        
-#> 11 pub_delphi()                      Delphi's ILINet outpatient doctor visits f…
-#> 12 pub_dengue_nowcast()              Delphi's PAHO dengue nowcasts (North and S…
-#> 13 pub_ecdc_ili()                    ECDC ILI incidence (Europe)                
-#> 14 pub_flusurv()                     CDC FluSurv flu hospitalizations           
-#> 15 pub_fluview()                     CDC FluView ILINet outpatient doctor visits
-#> 16 pub_fluview_clinical()            CDC FluView flu tests from clinical labs   
-#> 17 pub_fluview_meta()                Metadata for the FluView endpoint          
-#> 18 pub_gft()                         Google Flu Trends flu search volume        
-#> 19 pub_kcdc_ili()                    KCDC ILI incidence (Korea)                 
-#> 20 pub_meta()                        Metadata for the Delphi Epidata API        
-#> 21 pub_nidss_dengue()                NIDSS dengue cases (Taiwan)                
-#> 22 pub_nidss_flu()                   NIDSS flu doctor visits (Taiwan)           
-#> 23 pub_nowcast()                     Delphi's ILI Nearby nowcasts               
-#> 24 pub_paho_dengue()                 PAHO dengue data (North and South America) 
-#> 25 pub_wiki()                        Wikipedia webpage counts by article        
-#> 26 pvt_cdc()                         CDC total and by topic webpage visits      
-#> 27 pvt_dengue_sensors()              PAHO dengue digital surveillance sensors (…
-#> 28 pvt_ght()                         Google Health Trends health topics search …
-#> 29 pvt_meta_norostat()               Metadata for the NoroSTAT endpoint         
-#> 30 pvt_norostat()                    CDC NoroSTAT norovirus outbreaks           
-#> 31 pvt_quidel()                      Quidel COVID-19 and influenza testing data 
-#> 32 pvt_sensors()                     Influenza and dengue digital surveillance …
-#> 33 pvt_twitter()                     HealthTweets total and influenza-related t…
+#>  1 epidata_aux()                     Fetch V5 auxiliary data                    
+#>  2 epidata_meta()                    Get V5 API source metadata                 
+#>  3 epidata_nowcast_meta()            Nowcast model registry                     
+#>  4 nowcast_queries()                 Nowcast snapshot and archive queries       
+#>  5 pub_covid_hosp_facility()         COVID hospitalizations by facility         
+#>  6 pub_covid_hosp_facility_lookup()  Helper for finding COVID hospitalization f…
+#>  7 pub_covid_hosp_state_timeseries() COVID hospitalizations by state            
+#>  8 pub_covidcast()                   Various COVID and flu signals via the COVI…
+#>  9 pub_covidcast_meta()              Metadata for the COVIDcast endpoint        
+#> 10 pub_delphi()                      Delphi's ILINet outpatient doctor visits f…
+#> 11 pub_dengue_nowcast()              Delphi's PAHO dengue nowcasts (North and S…
+#> 12 pub_ecdc_ili()                    ECDC ILI incidence (Europe)                
+#> 13 pub_flusurv()                     CDC FluSurv flu hospitalizations           
+#> 14 pub_fluview()                     CDC FluView ILINet outpatient doctor visits
+#> 15 pub_fluview_clinical()            CDC FluView flu tests from clinical labs   
+#> 16 pub_fluview_meta()                Metadata for the FluView endpoint          
+#> 17 pub_gft()                         Google Flu Trends flu search volume        
+#> 18 pub_kcdc_ili()                    KCDC ILI incidence (Korea)                 
+#> 19 pub_meta()                        Metadata for the Delphi Epidata API        
+#> 20 pub_nidss_dengue()                NIDSS dengue cases (Taiwan)                
+#> 21 pub_nidss_flu()                   NIDSS flu doctor visits (Taiwan)           
+#> 22 pub_nowcast()                     Delphi's ILI Nearby nowcasts               
+#> 23 pub_paho_dengue()                 PAHO dengue data (North and South America) 
+#> 24 pub_wiki()                        Wikipedia webpage counts by article        
+#> 25 pvt_cdc()                         CDC total and by topic webpage visits      
+#> 26 pvt_dengue_sensors()              PAHO dengue digital surveillance sensors (…
+#> 27 pvt_ght()                         Google Health Trends health topics search …
+#> 28 pvt_meta_norostat()               Metadata for the NoroSTAT endpoint         
+#> 29 pvt_norostat()                    CDC NoroSTAT norovirus outbreaks           
+#> 30 pvt_quidel()                      Quidel COVID-19 and influenza testing data 
+#> 31 pvt_sensors()                     Influenza and dengue digital surveillance …
+#> 32 pvt_twitter()                     HealthTweets total and influenza-related t…
+#> 33 v5_api_queries()                  V5 API snapshot and archive queries        
 ```

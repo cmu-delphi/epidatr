@@ -36,7 +36,7 @@
 <li class="nav-item dropdown">
   <button class="nav-link dropdown-toggle" type="button" id="dropdown-articles" data-bs-toggle="dropdown" aria-expanded="false" aria-haspopup="true">Articles</button>
   <ul class="dropdown-menu" aria-labelledby="dropdown-articles">
-<li><a class="dropdown-item" href="../articles/migration-guide.html">V3/V4 to V5 Migration Guide</a></li>
+<li><a class="dropdown-item" href="../articles/migration-guide.html">Migration to V5 Guide</a></li>
     <li><a class="dropdown-item" href="../articles/signal-discovery.html">Finding data sources and signals of interest</a></li>
     <li><a class="dropdown-item" href="../articles/versioned-data.html">Understanding and accessing versioned data</a></li>
   </ul>
@@ -125,10 +125,10 @@ to use your API key.</p>
 Delphi V5 API:</p>
 <ul>
 <li>
-<code><a href="../reference/cast_api_queries.html">epidata_snapshot()</a></code> provides a specific view of how a
+<code><a href="../reference/v5_api_queries.html">epidata_snapshot()</a></code> provides a specific view of how a
 dataset looked at a point in time.</li>
 <li>
-<code><a href="../reference/cast_api_queries.html">epidata_archive()</a></code> fetches all versions of a dataset
+<code><a href="../reference/v5_api_queries.html">epidata_archive()</a></code> fetches all versions of a dataset
 across time, representing the full revision history.</li>
 <li>
 <code><a href="../reference/epidata_aux.html">epidata_aux()</a></code> accesses source-specific auxiliary tables
@@ -142,10 +142,10 @@ and date ranges.</p>
 <div class="section level2">
 <h2 id="basic-usage">Basic Usage<a class="anchor" aria-label="anchor" href="#basic-usage"></a>
 </h2>
-<p>To make a request of a particular data source at a specific point in
-time, we’ll use <code><a href="../reference/cast_api_queries.html">epidata_snapshot()</a></code>. This function needs the
-source name, signal name, and a geographic level in order to complete a
-query.</p>
+<p>To make a request for a particular Epidata API source at a specific
+point in time, we’ll use <code><a href="../reference/v5_api_queries.html">epidata_snapshot()</a></code>. This function
+needs the source name, signal name, and a geographic level in order to
+complete a query.</p>
 <p>Suppose we are interested in the <code>nssp</code> source, which
 provides access to a <a href="https://cmu-delphi.github.io/delphi-epidata/api/v5-signals/nssp.html" class="external-link">wide
 range of</a> emergency department visits data:</p>
@@ -163,7 +163,7 @@ range of</a> emergency department visits data:</p>
 <span></span>
 <span><span class="co"># Obtain the latest snapshot of the influenza ED-visit percentage</span></span>
 <span><span class="co"># from the NSSP source for the US</span></span>
-<span><span class="va">epidata</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/cast_api_queries.html">epidata_snapshot</a></span><span class="op">(</span></span>
+<span><span class="va">epidata</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/v5_api_queries.html">epidata_snapshot</a></span><span class="op">(</span></span>
 <span>  source <span class="op">=</span> <span class="st">"nssp"</span>,</span>
 <span>  signals <span class="op">=</span> <span class="st">"pct_ed_visits_influenza"</span>,</span>
 <span>  geo_type <span class="op">=</span> <span class="st">"nation"</span></span>
@@ -245,7 +245,7 @@ range of</a> emergency department visits data:</p>
 </tr>
 </tbody>
 </table>
-<p><code><a href="../reference/cast_api_queries.html">epidata_snapshot()</a></code> returns a <a href="https://tibble.tidyverse.org/" class="external-link"><code>tibble</code></a> (a modern
+<p><code><a href="../reference/v5_api_queries.html">epidata_snapshot()</a></code> returns a <a href="https://tibble.tidyverse.org/" class="external-link"><code>tibble</code></a> (a modern
 reimagining of R’s standard data frame that prints cleanly and preserves
 typed columns). (Here we’re using <code><a href="https://rdrr.io/pkg/knitr/man/kable.html" class="external-link">knitr::kable()</a></code> to make it
 more readable.) Each row represents one observation for the US on one
@@ -262,7 +262,7 @@ available data for that geo type:</p>
 <div class="sourceCode" id="cb4"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># Obtain the latest snapshot of the influenza ED-visit percentage</span></span>
 <span><span class="co"># from the NSSP source across all available dates and states</span></span>
-<span><span class="fu"><a href="../reference/cast_api_queries.html">epidata_snapshot</a></span><span class="op">(</span></span>
+<span><span class="fu"><a href="../reference/v5_api_queries.html">epidata_snapshot</a></span><span class="op">(</span></span>
 <span>  source <span class="op">=</span> <span class="st">"nssp"</span>,</span>
 <span>  signals <span class="op">=</span> <span class="st">"pct_ed_visits_influenza"</span>,</span>
 <span>  geo_type <span class="op">=</span> <span class="st">"state"</span></span>
@@ -279,7 +279,7 @@ available data for that geo type:</p>
 vector to <code>signals</code>:</p>
 <div class="sourceCode" id="cb5"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># Obtain both influenza and COVID-19 ED-visit percentages in a single query</span></span>
-<span><span class="fu"><a href="../reference/cast_api_queries.html">epidata_snapshot</a></span><span class="op">(</span></span>
+<span><span class="fu"><a href="../reference/v5_api_queries.html">epidata_snapshot</a></span><span class="op">(</span></span>
 <span>  source <span class="op">=</span> <span class="st">"nssp"</span>,</span>
 <span>  signals <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"pct_ed_visits_influenza"</span>, <span class="st">"pct_ed_visits_covid"</span><span class="op">)</span>,</span>
 <span>  geo_type <span class="op">=</span> <span class="st">"state"</span>,</span>
@@ -301,7 +301,7 @@ and reference dates by listing out the desired locations in the
 <code class="sourceCode R"><span><span class="co"># Obtain the data from January 1st, 2024 to January 1st, 2025</span></span>
 <span><span class="co"># of the influenza ED-visit percentage from the NSSP source for </span></span>
 <span><span class="co"># Pennsylvania, California, and Florida</span></span>
-<span><span class="fu"><a href="../reference/cast_api_queries.html">epidata_snapshot</a></span><span class="op">(</span></span>
+<span><span class="fu"><a href="../reference/v5_api_queries.html">epidata_snapshot</a></span><span class="op">(</span></span>
 <span>  source <span class="op">=</span> <span class="st">"nssp"</span>,</span>
 <span>  signals <span class="op">=</span> <span class="st">"pct_ed_visits_influenza"</span>,</span>
 <span>  geo_type <span class="op">=</span> <span class="st">"state"</span>,</span>
@@ -323,13 +323,13 @@ and reference dates by listing out the desired locations in the
 <p>The Delphi V5 API stores a historical record of all data, including
 corrections and updates, which is particularly useful for accurately
 backtesting forecasting models. To retrieve versioned data in
-<code><a href="../reference/cast_api_queries.html">epidata_snapshot()</a></code>, we can use the
+<code><a href="../reference/v5_api_queries.html">epidata_snapshot()</a></code>, we can use the
 <code>snapshot_date</code> argument, which fetches the data as it was
 known on a specific date.</p>
 <div class="sourceCode" id="cb7"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># Obtain the influenza ED-visit percentage from NSSP for Pennsylvania</span></span>
 <span><span class="co"># as it was known on 2025-01-01</span></span>
-<span><span class="fu"><a href="../reference/cast_api_queries.html">epidata_snapshot</a></span><span class="op">(</span></span>
+<span><span class="fu"><a href="../reference/v5_api_queries.html">epidata_snapshot</a></span><span class="op">(</span></span>
 <span>  source <span class="op">=</span> <span class="st">"nssp"</span>,</span>
 <span>  signals <span class="op">=</span> <span class="st">"pct_ed_visits_influenza"</span>,</span>
 <span>  geo_type <span class="op">=</span> <span class="st">"state"</span>,</span>
@@ -345,14 +345,14 @@ known on a specific date.</p>
 <span><span class="co">#&gt; 4 pct_e… 2024-04-18 12:00:00 state    pa        source      2022-10-22     0.330</span></span>
 <span><span class="co">#&gt; # ℹ 113 more rows</span></span></code></pre></div>
 <p>To request all versions of the data issued within a specific time
-range, we use <code><a href="../reference/cast_api_queries.html">epidata_archive()</a></code> with the
+range, we use <code><a href="../reference/v5_api_queries.html">epidata_archive()</a></code> with the
 <code>report_time</code> argument. This parameter allows us to fetch
 versions using comparison operators (e.g.,
 <code>"&lt;2025-01-15"</code>) or an <code><a href="../reference/epirange.html">epirange()</a></code>.</p>
 <div class="sourceCode" id="cb8"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># See how the estimate for a SINGLE reference date (2024-12-07) evolved</span></span>
 <span><span class="co"># by fetching all reports issued in December 2024 and early January 2025</span></span>
-<span><span class="fu"><a href="../reference/cast_api_queries.html">epidata_archive</a></span><span class="op">(</span></span>
+<span><span class="fu"><a href="../reference/v5_api_queries.html">epidata_archive</a></span><span class="op">(</span></span>
 <span>  source <span class="op">=</span> <span class="st">"nssp"</span>,</span>
 <span>  signals <span class="op">=</span> <span class="st">"pct_ed_visits_influenza"</span>,</span>
 <span>  geo_type <span class="op">=</span> <span class="st">"state"</span>,</span>
@@ -703,13 +703,13 @@ kit</td>
 </tbody>
 </table>
 <p>You can also attach auxiliary columns directly to a signal pull by
-passing the output of <code><a href="../reference/cast_api_queries.html">epidata_snapshot()</a></code> or
-<code><a href="../reference/cast_api_queries.html">epidata_archive()</a></code> directly to <code><a href="../reference/epidata_aux.html">epidata_aux()</a></code>.
+passing the output of <code><a href="../reference/v5_api_queries.html">epidata_snapshot()</a></code> or
+<code><a href="../reference/v5_api_queries.html">epidata_archive()</a></code> directly to <code><a href="../reference/epidata_aux.html">epidata_aux()</a></code>.
 In this workflow, <code><a href="../reference/epidata_aux.html">epidata_aux()</a></code> fetches the matching
 auxiliary data and left-joins it onto the shared key columns:</p>
 <div class="sourceCode" id="cb10"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># Fetch signal data for a specific sewershed</span></span>
-<span><span class="va">nwss_data</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/cast_api_queries.html">epidata_snapshot</a></span><span class="op">(</span></span>
+<span><span class="va">nwss_data</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/v5_api_queries.html">epidata_snapshot</a></span><span class="op">(</span></span>
 <span>  source <span class="op">=</span> <span class="st">"nwss"</span>,</span>
 <span>  signals <span class="op">=</span> <span class="st">"covid_avg_conc"</span>,</span>
 <span>  geo_type <span class="op">=</span> <span class="st">"sewershed"</span>,</span>
@@ -764,7 +764,7 @@ source, consult that source’s page in the <a href="https://cmu-delphi.github.i
 signals documentation</a>. You can pass these extra dimensions directly
 as named parameters to filter the query server-side:</p>
 <div class="sourceCode" id="cb11"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="fu"><a href="../reference/cast_api_queries.html">epidata_snapshot</a></span><span class="op">(</span></span>
+<code class="sourceCode R"><span><span class="fu"><a href="../reference/v5_api_queries.html">epidata_snapshot</a></span><span class="op">(</span></span>
 <span>  source <span class="op">=</span> <span class="st">"nwss"</span>,</span>
 <span>  signals <span class="op">=</span> <span class="st">"pcr_conc_smoothed"</span>,</span>
 <span>  geo_type <span class="op">=</span> <span class="st">"county"</span>,</span>
@@ -777,10 +777,10 @@ as named parameters to filter the query server-side:</p>
 <p>If you want to inspect the generated API request URL underlying each
 function query without actually fetching data, you can pass
 <code>dry_run = TRUE</code> via <code><a href="../reference/fetch_args_list.html">fetch_args_list()</a></code>. This
-works with <code><a href="../reference/cast_api_queries.html">epidata_snapshot()</a></code>,
-<code><a href="../reference/cast_api_queries.html">epidata_archive()</a></code>, and <code><a href="../reference/epidata_aux.html">epidata_aux()</a></code>:</p>
+works with <code><a href="../reference/v5_api_queries.html">epidata_snapshot()</a></code>,
+<code><a href="../reference/v5_api_queries.html">epidata_archive()</a></code>, and <code><a href="../reference/epidata_aux.html">epidata_aux()</a></code>:</p>
 <div class="sourceCode" id="cb12"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="va">dry_run_call</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/cast_api_queries.html">epidata_snapshot</a></span><span class="op">(</span></span>
+<code class="sourceCode R"><span><span class="va">dry_run_call</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/v5_api_queries.html">epidata_snapshot</a></span><span class="op">(</span></span>
 <span>  source <span class="op">=</span> <span class="st">"nssp"</span>,</span>
 <span>  signals <span class="op">=</span> <span class="st">"pct_ed_visits_influenza"</span>,</span>
 <span>  geo_type <span class="op">=</span> <span class="st">"state"</span>,</span>
@@ -825,7 +825,7 @@ choropleths</a>:</p>
 <span></span>
 <span><span class="co"># Obtain the latest snapshot of confirmed flu hospital admissions</span></span>
 <span><span class="co"># from NHSN for all states on a single reference date</span></span>
-<span><span class="va">nhsn_states</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/cast_api_queries.html">epidata_snapshot</a></span><span class="op">(</span></span>
+<span><span class="va">nhsn_states</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/v5_api_queries.html">epidata_snapshot</a></span><span class="op">(</span></span>
 <span>  source <span class="op">=</span> <span class="st">"nhsn"</span>,</span>
 <span>  signals <span class="op">=</span> <span class="st">"confirmed_admissions_flu_ew"</span>,</span>
 <span>  geo_type <span class="op">=</span> <span class="st">"state"</span>,</span>
@@ -864,13 +864,13 @@ choropleths</a>:</p>
 <h3 id="plotting-revision-histories">Plotting revision histories<a class="anchor" aria-label="anchor" href="#plotting-revision-histories"></a>
 </h3>
 <p>We can also visualize revision histories from
-<code><a href="../reference/cast_api_queries.html">epidata_archive()</a></code>. The archive lists a row only when a
+<code><a href="../reference/v5_api_queries.html">epidata_archive()</a></code>. The archive lists a row only when a
 value is first reported or revised, so to see the whole time series as
 it looked on each release date, keep the latest value of each reference
 date reported up to then:</p>
 <div class="sourceCode" id="cb15"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># Fetch every version of Pennsylvania influenza ED visits reported before 2025</span></span>
-<span><span class="va">pa_revisions</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/cast_api_queries.html">epidata_archive</a></span><span class="op">(</span></span>
+<span><span class="va">pa_revisions</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/v5_api_queries.html">epidata_archive</a></span><span class="op">(</span></span>
 <span>  source <span class="op">=</span> <span class="st">"nssp"</span>,</span>
 <span>  signals <span class="op">=</span> <span class="st">"pct_ed_visits_influenza"</span>,</span>
 <span>  geo_type <span class="op">=</span> <span class="st">"state"</span>,</span>
@@ -911,7 +911,7 @@ epidemiological data streams:</p>
 <ul>
 <li>
 <strong>V5 sources</strong> serve active surveillance data through
-<code><a href="../reference/cast_api_queries.html">epidata_snapshot()</a></code>, <code><a href="../reference/cast_api_queries.html">epidata_archive()</a></code>, and
+<code><a href="../reference/v5_api_queries.html">epidata_snapshot()</a></code>, <code><a href="../reference/v5_api_queries.html">epidata_archive()</a></code>, and
 <code><a href="../reference/epidata_meta.html">epidata_meta()</a></code>. You can discover them with
 <code><a href="../reference/epidata_meta.html">epidata_meta()</a></code> or interactively on the <a href="https://delphi.cmu.edu/epiportal/" class="external-link">Delphi EpiPortal</a>.</li>
 <li>

@@ -38,7 +38,7 @@
 <li class="nav-item dropdown">
   <button class="nav-link dropdown-toggle" type="button" id="dropdown-articles" data-bs-toggle="dropdown" aria-expanded="false" aria-haspopup="true">Articles</button>
   <ul class="dropdown-menu" aria-labelledby="dropdown-articles">
-<li><a class="dropdown-item" href="articles/migration-guide.html">V3/V4 to V5 Migration Guide</a></li>
+<li><a class="dropdown-item" href="articles/migration-guide.html">Migration to V5 Guide</a></li>
     <li><a class="dropdown-item" href="articles/signal-discovery.html">Finding data sources and signals of interest</a></li>
     <li><a class="dropdown-item" href="articles/versioned-data.html">Understanding and accessing versioned data</a></li>
   </ul>
@@ -104,7 +104,7 @@
 <span><span class="co">#&gt; [9] "smoothed_pct_ed_visits_rsv"</span></span>
 <span></span>
 <span><span class="co"># Fetch the latest snapshot of NSSP influenza ED visit percentages by state</span></span>
-<span><span class="va">flu</span> <span class="op">&lt;-</span> <span class="fu"><a href="reference/cast_api_queries.html">epidata_snapshot</a></span><span class="op">(</span></span>
+<span><span class="va">flu</span> <span class="op">&lt;-</span> <span class="fu"><a href="reference/v5_api_queries.html">epidata_snapshot</a></span><span class="op">(</span></span>
 <span>  source <span class="op">=</span> <span class="st">"nssp"</span>,</span>
 <span>  signals <span class="op">=</span> <span class="st">"pct_ed_visits_influenza"</span>,</span>
 <span>  geo_type <span class="op">=</span> <span class="st">"state"</span></span>
@@ -133,13 +133,13 @@
 <p>The Delphi Epidata API provides access through three generations of endpoints:</p>
 <ul>
 <li>
-<strong>V5 sources</strong> serve active surveillance data through <code><a href="reference/cast_api_queries.html">epidata_snapshot()</a></code>, <code><a href="reference/cast_api_queries.html">epidata_archive()</a></code>, and <code><a href="reference/epidata_meta.html">epidata_meta()</a></code>.</li>
+<strong>V5 sources</strong> serve active surveillance data through <code><a href="reference/v5_api_queries.html">epidata_snapshot()</a></code>, <code><a href="reference/v5_api_queries.html">epidata_archive()</a></code>, and <code><a href="reference/epidata_meta.html">epidata_meta()</a></code>.</li>
 <li>
 <strong>V4 endpoint</strong> <code><a href="reference/pub_covidcast.html">pub_covidcast()</a></code> (despite the name, it also held flu, wastewater, and other non-COVID signals) is deprecated and stopped receiving new data on September 22, 2026. It remains available to query historical data ingested before that date.</li>
 <li>
 <strong>V3 legacy endpoints</strong> (such as <code><a href="reference/pub_fluview.html">pub_fluview()</a></code>, <code><a href="reference/pub_gft.html">pub_gft()</a></code>, and <code><a href="reference/pub_wiki.html">pub_wiki()</a></code>) cover specific datasets that are static or no longer updated. Some stopped receiving new data on September 22, 2026 when active sources moved to V5, while others stopped updating earlier.</li>
 </ul>
-<p>If you have existing <code><a href="reference/pub_covidcast.html">pub_covidcast()</a></code> code, see <code><a href="articles/migration-guide.html">vignette("migration-guide")</a></code> for the argument and column mapping to the V5 functions.</p>
+<p>If you have existing <code><a href="reference/pub_covidcast.html">pub_covidcast()</a></code> or legacy V3 endpoint code, see <code><a href="articles/migration-guide.html">vignette("migration-guide")</a></code> for the argument and column mapping to the V5 functions.</p>
 </div>
 <div class="section level2">
 <h2 id="migrating-from-covidcast-and-to-the-v5-api">Migrating from covidcast and to the V5 API<a class="anchor" aria-label="anchor" href="#migrating-from-covidcast-and-to-the-v5-api"></a>
@@ -147,7 +147,7 @@
 <p>If you are migrating existing workflows, there are two transitions to keep in mind:</p>
 <ul>
 <li>From the <code>covidcast</code> package to <code>epidatr</code>. The standalone <a href="https://cmu-delphi.github.io/covidcast/covidcastR/" class="external-link"><code>covidcast</code> package</a> is deprecated and superseded by <code>epidatr</code>, which is a complete rewrite offering better speed, reliability, and broader endpoint support.</li>
-<li>From V3/V4 endpoints to the V5 API. Within <code>epidatr</code>, <code><a href="reference/pub_covidcast.html">pub_covidcast()</a></code> and other V3/V4 endpoints are deprecated as of September 22, 2026. See the <a href="https://cmu-delphi.github.io/epidatr/articles/migration-guide.html">migration guide</a> (or <code><a href="articles/migration-guide.html">vignette("migration-guide")</a></code>). New code should use the current V5 functions (<code><a href="reference/cast_api_queries.html">epidata_snapshot()</a></code>, <code><a href="reference/cast_api_queries.html">epidata_archive()</a></code>, and <code><a href="reference/epidata_meta.html">epidata_meta()</a></code>).</li>
+<li>From V3/V4 endpoints to the V5 API. Within <code>epidatr</code>, <code><a href="reference/pub_covidcast.html">pub_covidcast()</a></code> and other V3/V4 endpoints are deprecated as of September 22, 2026. See the <a href="https://cmu-delphi.github.io/epidatr/articles/migration-guide.html">Migration to V5 Guide</a> (or <code><a href="articles/migration-guide.html">vignette("migration-guide")</a></code>). New code should use the current V5 functions (<code><a href="reference/v5_api_queries.html">epidata_snapshot()</a></code>, <code><a href="reference/v5_api_queries.html">epidata_archive()</a></code>, and <code><a href="reference/epidata_meta.html">epidata_meta()</a></code>).</li>
 </ul>
 </div>
 <div class="section level2">
