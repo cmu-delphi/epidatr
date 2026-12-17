@@ -2,6 +2,8 @@
 
 ## epidatr 1.5.0
 
+CRAN release: 2026-12-15
+
 ### Breaking changes
 
 Several inputs that used to return empty or wrong results without
